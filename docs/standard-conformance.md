@@ -1,11 +1,11 @@
 # haak3 Standard Conformance
 
 Standard:
-https://github.com/ChristianHaake/DEV-Memory/tree/main/standards/haak3-webapps
+https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
 Standard version: `1.1.0-draft`
 
-The current adoption uses the DEV-Memory copy of the standard.
+The current adoption uses the Agent-Memory copy of the standard.
 
 Last reviewed: `2026-11-26`
 
