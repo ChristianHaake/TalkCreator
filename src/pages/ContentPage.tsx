@@ -11,6 +11,7 @@ import { resolveContentPage } from './contentPages';
 function ContentLink({ href, children, node: _node, ...props }: ComponentProps<'a'> & { node?: unknown }) {
   const { t } = useTranslation();
   const external = href?.startsWith('https://') || href?.startsWith('http://');
+  if (href?.startsWith('/')) return <Link to={href} {...props}>{children}</Link>;
   return (
     <a {...props} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
       {children}
@@ -23,8 +24,10 @@ function ContentLink({ href, children, node: _node, ...props }: ComponentProps<'
 }
 
 export function ContentPage() {
-  const { pageId } = useParams<{ pageId: string }>();
-  const { locale, t } = useTranslation();
+  const { pageId, routeLocale } = useParams<{ pageId: string; routeLocale?: string }>();
+  const { t, locale: uiLocale } = useTranslation();
+  const locale: Locale = routeLocale && ['en', 'fr', 'es', 'nl'].includes(routeLocale) ? routeLocale as Locale : 'de';
+  const invalidLocaleRoute = Boolean(routeLocale && (['agb', 'datenschutz', 'impressum'].includes(pageId ?? '') || !['en', 'fr', 'es', 'nl'].includes(routeLocale)));
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const articleRef = useRef<HTMLElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(
@@ -47,7 +50,7 @@ export function ContentPage() {
       setIsGermanFallback(false);
       setContentLanguage(locale);
 
-      const resolvedPage = resolveContentPage(pageId, locale);
+      const resolvedPage = invalidLocaleRoute ? undefined : resolveContentPage(pageId, locale);
       if (!resolvedPage) {
         setError(true);
         setLoading(false);
@@ -73,11 +76,50 @@ export function ContentPage() {
     return () => {
       cancelled = true;
     };
-  }, [locale, pageId]);
+  }, [locale, pageId, invalidLocaleRoute]);
 
   useEffect(() => {
     if (!loading) (headingRef.current ?? articleRef.current)?.focus();
   }, [loading, pageId]);
+
+  useEffect(() => {
+    if (loading || error || !pageId) return;
+    const title = content.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? 'TalkCreator';
+    const description = content.split(/\n\s*\n/).map((part) => part.trim())
+      .find((part) => part && !part.startsWith('#') && !part.startsWith('**Entwurf') && !part.startsWith('**Redaktioneller'))
+      ?.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').replace(/\s+/g, ' ').slice(0, 160) ?? title;
+    const path = routeLocale ? `/${routeLocale}/${pageId}` : `/${pageId}`;
+    document.documentElement.lang = locale;
+    document.title = `${title} | TalkCreator`;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://talkcreator.haak3.de${path}`);
+    document.querySelectorAll('link[data-seo-alternate]').forEach((link) => link.remove());
+    document.querySelector('meta[data-seo-robots]')?.remove();
+    if (['agb', 'datenschutz', 'impressum'].includes(pageId)) {
+      const robots = document.createElement('meta');
+      robots.name = 'robots';
+      robots.content = 'noindex, follow';
+      robots.dataset.seoRobots = 'true';
+      document.head.append(robots);
+    }
+    if (['hilfe', 'beispiele', 'ueber', 'unterstuetzung'].includes(pageId)) {
+      for (const language of ['de', 'en', 'fr', 'es', 'nl']) {
+        const link = document.createElement('link');
+        link.rel = 'alternate';
+        link.hreflang = language;
+        link.href = `https://talkcreator.haak3.de${language === 'de' ? '' : `/${language}`}/${pageId}`;
+        link.dataset.seoAlternate = 'true';
+        document.head.append(link);
+      }
+    }
+    return () => {
+      document.title = `${t('app.title')} – ${t('app.metaDescription')}`;
+      document.documentElement.lang = uiLocale;
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://talkcreator.haak3.de/');
+      document.querySelectorAll('link[data-seo-alternate]').forEach((link) => link.remove());
+      document.querySelector('meta[data-seo-robots]')?.remove();
+    };
+  }, [loading, error, content, pageId, locale, routeLocale, uiLocale, t]);
 
   const restoreFocusAfterReturn = () => {
     const previousTarget = returnFocusRef.current;

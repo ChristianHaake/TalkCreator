@@ -77,7 +77,7 @@ for (const language of languageCases) {
     await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Sprachtest");
 
     for (const route of ["hilfe", "beispiele", "unterstuetzung"]) {
-      await page.goto(`/${route}`);
+      await page.goto(language.locale === 'de' ? `/${route}` : `/${language.locale}/${route}`);
       await expect(page.getByRole("article")).toHaveAttribute("lang", language.locale);
       await expect(page.locator("article h1")).toBeVisible();
     }
@@ -85,7 +85,7 @@ for (const language of languageCases) {
       await page.goto(`/${route}`);
       await expect(page.getByRole("article")).toHaveAttribute("lang", "de");
       await expect(page.locator("article h1")).toBeVisible();
-      if (language.locale !== "de") await expect(page.getByText(language.notice)).toHaveAttribute("lang", language.locale);
+      await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     }
     await page.goto("/");
     await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Sprachtest");
@@ -233,7 +233,7 @@ test("direct content routes retain the plan", async ({ page }) => {
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor Seitenwechsel");
   await page.getByRole("button", { name: "Fertig" }).first().click();
   await page.getByRole("link", { name: "Hilfe" }).click();
-  await page.getByRole("link", { name: "Zurück zum Editor" }).click();
+  await page.getByRole("link", { name: /Editor/ }).first().click();
   await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Plan vor Seitenwechsel");
   for (const route of ["hilfe", "beispiele", "ueber", "unterstuetzung", "agb", "datenschutz", "impressum"]) {
     await page.goto(`/${route}`);

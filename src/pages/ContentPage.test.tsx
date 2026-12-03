@@ -9,40 +9,23 @@ import { ContentPage } from "./ContentPage";
 
 class MemoryStorage implements Storage {
   private items = new Map<string, string>();
-
-  get length() {
-    return this.items.size;
-  }
-
-  clear() {
-    this.items.clear();
-  }
-
-  getItem(key: string) {
-    return this.items.get(key) ?? null;
-  }
-
-  key(index: number) {
-    return Array.from(this.items.keys())[index] ?? null;
-  }
-
-  removeItem(key: string) {
-    this.items.delete(key);
-  }
-
-  setItem(key: string, value: string) {
-    this.items.set(key, value);
-  }
+  get length() { return this.items.size; }
+  clear() { this.items.clear(); }
+  getItem(key: string) { return this.items.get(key) ?? null; }
+  key(index: number) { return Array.from(this.items.keys())[index] ?? null; }
+  removeItem(key: string) { this.items.delete(key); }
+  setItem(key: string, value: string) { this.items.set(key, value); }
 }
 
-function renderContentPage(locale: Locale, pageId: string) {
-  window.localStorage.setItem("interview-creator-locale", locale);
-
+function renderContentPage(storedLocale: Locale, pageId: string, routeLocale?: string) {
+  window.localStorage.setItem("interview-creator-locale", storedLocale);
+  const path = routeLocale ? `/${routeLocale}/${pageId}` : `/${pageId}`;
   return render(
     <LocaleProvider>
-      <MemoryRouter initialEntries={[`/${pageId}`]}>
+      <MemoryRouter initialEntries={[path]}>
         <Routes>
           <Route path="/:pageId" element={<ContentPage />} />
+          <Route path="/:routeLocale/:pageId" element={<ContentPage />} />
         </Routes>
       </MemoryRouter>
     </LocaleProvider>,
@@ -50,10 +33,7 @@ function renderContentPage(locale: Locale, pageId: string) {
 }
 
 beforeEach(() => {
-  Object.defineProperty(window, "localStorage", {
-    configurable: true,
-    value: new MemoryStorage(),
-  });
+  Object.defineProperty(window, "localStorage", { configurable: true, value: new MemoryStorage() });
 });
 
 afterEach(() => {
@@ -61,35 +41,34 @@ afterEach(() => {
   window.localStorage.clear();
 });
 
-describe("localized content pages", () => {
+describe("fixed-route content pages", () => {
   it.each([
-    ["de", "beispiele", "Beispiele"],
-    ["en", "beispiele", "Examples"],
-    ["fr", "beispiele", "Exemples"],
-    ["es", "beispiele", "Ejemplos"],
-    ["nl", "beispiele", "Voorbeelden"],
-    ["de", "unterstuetzung", "TalkCreator unterstützen"],
-    ["en", "unterstuetzung", "Support TalkCreator"],
-    ["fr", "unterstuetzung", "Soutenir TalkCreator"],
-    ["es", "unterstuetzung", "Apoyar TalkCreator"],
-    ["nl", "unterstuetzung", "TalkCreator ondersteunen"],
-    ["de", "hilfe", "Hilfe"],
-    ["en", "hilfe", "Help"],
-    ["fr", "hilfe", "Aide"],
-    ["es", "hilfe", "Ayuda"],
-    ["nl", "hilfe", "Hulp"],
-    ["de", "ueber", "Über TalkCreator"],
-    ["en", "ueber", "About TalkCreator"],
-    ["fr", "ueber", "À propos de TalkCreator"],
-    ["es", "ueber", "Acerca de TalkCreator"],
-    ["nl", "ueber", "Over TalkCreator"],
-  ] satisfies Array<[Locale, string, string]>)(
-    "renders %s /%s content in the selected language",
-    async (locale, pageId, heading) => {
-      renderContentPage(locale, pageId);
-
+    ["en", undefined, "beispiele", "Gesprächsbeispiele und Startpunkte", "de"],
+    ["fr", "en", "beispiele", "Examples", "en"],
+    ["de", "fr", "beispiele", "Exemples", "fr"],
+    ["nl", "es", "beispiele", "Ejemplos", "es"],
+    ["en", "nl", "beispiele", "Voorbeelden", "nl"],
+    ["fr", undefined, "unterstuetzung", "TalkCreator unterstützen", "de"],
+    ["de", "en", "unterstuetzung", "Support TalkCreator", "en"],
+    ["es", "fr", "unterstuetzung", "Soutenir TalkCreator", "fr"],
+    ["nl", "es", "unterstuetzung", "Apoyar TalkCreator", "es"],
+    ["en", "nl", "unterstuetzung", "TalkCreator ondersteunen", "nl"],
+    ["fr", undefined, "hilfe", "Hilfe", "de"],
+    ["de", "en", "hilfe", "Help", "en"],
+    ["es", "fr", "hilfe", "Aide", "fr"],
+    ["nl", "es", "hilfe", "Ayuda", "es"],
+    ["en", "nl", "hilfe", "Hulp", "nl"],
+    ["fr", undefined, "ueber", "Über TalkCreator", "de"],
+    ["de", "en", "ueber", "About TalkCreator", "en"],
+    ["es", "fr", "ueber", "À propos de TalkCreator", "fr"],
+    ["nl", "es", "ueber", "Acerca de TalkCreator", "es"],
+    ["en", "nl", "ueber", "Over TalkCreator", "nl"],
+  ] satisfies Array<[Locale, Locale | undefined, string, string, Locale]>)(
+    "renders the fixed %s route regardless of stored locale",
+    async (storedLocale, routeLocale, pageId, heading, contentLocale) => {
+      renderContentPage(storedLocale, pageId, routeLocale);
       expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-      expect(screen.getByRole("article")).toHaveAttribute("lang", locale);
+      expect(screen.getByRole("article")).toHaveAttribute("lang", contentLocale);
       expect(screen.queryByText(/authoritative|maßgeblich|fait foi|referencia|leidend/i)).not.toBeInTheDocument();
     },
   );
@@ -98,42 +77,28 @@ describe("localized content pages", () => {
     ["agb", "Nutzungsbedingungen"],
     ["datenschutz", "Datenschutzhinweise"],
     ["impressum", "Impressum"],
-  ])("renders German /%s content without a fallback notice", async (pageId, heading) => {
-    renderContentPage("de", pageId);
-
+  ])("renders German /%s legal content", async (pageId, heading) => {
+    renderContentPage("en", pageId);
     expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
     expect(screen.getByRole("article")).toHaveAttribute("lang", "de");
     expect(screen.queryByText("Die deutsche Fassung ist für diese Rechtsseite maßgeblich. Der Text ist noch nicht freigegeben.")).not.toBeInTheDocument();
   });
 
-  it.each(([
-    ["en", "Only the German version of this legal page is authoritative. This draft has not been approved yet."],
-    ["fr", "Seule la version allemande de cette page juridique fait foi. Ce projet de texte n’est pas encore approuvé."],
-    ["es", "Solo la versión alemana de esta página legal es la versión de referencia. Este borrador aún no está aprobado."],
-    ["nl", "Alleen de Duitse versie van deze juridische pagina is leidend. Deze concepttekst is nog niet goedgekeurd."],
-  ] satisfies Array<[Locale, string]>).flatMap(([locale, notice]) => [
-    [locale, "agb", "Nutzungsbedingungen", notice],
-    [locale, "datenschutz", "Datenschutzhinweise", notice],
-    [locale, "impressum", "Impressum", notice],
-  ] as Array<[Locale, string, string, string]>))(
-    "marks %s /%s as German fallback content",
-    async (locale, pageId, heading, notice) => {
-      renderContentPage(locale, pageId);
-
-      expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-      expect(screen.getByRole("article")).toHaveAttribute("lang", "de");
-      expect(screen.getByText(notice)).toHaveAttribute("lang", locale);
-    },
-  );
+  it.each(["en", "fr", "es", "nl"] satisfies Locale[])("rejects legal content at /%s/agb", async (locale) => {
+    renderContentPage("en", "agb", locale);
+    expect(await screen.findByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
+  });
 
   it("keeps unknown content routes on the localized not-found state", async () => {
-    renderContentPage("en", "unknown");
-
-    expect(
-      await screen.findByRole("heading", { level: 1, name: "Page not found" }),
-    ).toBeInTheDocument();
+    renderContentPage("en", "unknown", "en");
+    expect(await screen.findByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
     expect(screen.getByRole("article")).toHaveAttribute("lang", "en");
     expect(document.activeElement).toBe(screen.getByRole("heading", { level: 1, name: "Page not found" }));
+  });
+
+  it("rejects unsupported locale prefixes", async () => {
+    renderContentPage("en", "hilfe", "de");
+    expect(await screen.findByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
   });
 
   it("moves focus to content and restores the opening link when returning to the editor", async () => {
@@ -141,28 +106,27 @@ describe("localized content pages", () => {
     render(
       <LocaleProvider>
         <MemoryRouter initialEntries={["/"]}>
-          <Link to="/hilfe">Open help</Link>
+          <Link to="/en/hilfe">Open help</Link>
           <Routes>
             <Route path="/" element={<h1>Editor</h1>} />
             <Route path="/:pageId" element={<ContentPage />} />
+            <Route path="/:routeLocale/:pageId" element={<ContentPage />} />
           </Routes>
         </MemoryRouter>
       </LocaleProvider>,
     );
-
     const openingLink = screen.getByRole("link", { name: "Open help" });
     openingLink.focus();
     fireEvent.click(openingLink);
     const heading = await screen.findByRole("heading", { level: 1, name: "Help" });
     await waitFor(() => expect(document.activeElement).toBe(heading));
-
     fireEvent.click(screen.getByRole("link", { name: "Back to editor" }));
     await waitFor(() => expect(document.activeElement).toBe(openingLink));
   });
 
   it("opens external content links safely in a new tab", async () => {
-    renderContentPage("en", "unterstuetzung");
-    const coffee = await screen.findByRole("link", { name: /Support TalkCreator through Buy Me a Coffee.*opens in a new tab/ });
+    renderContentPage("de", "unterstuetzung", "en");
+    const coffee = await screen.findByRole("link", { name: /Support TalkCreator through Buy Me a Coffee/ });
     expect(coffee).toHaveAttribute("href", "https://www.buymeacoffee.com/Haake");
     expect(coffee).toHaveAttribute("target", "_blank");
     expect(coffee).toHaveAttribute("rel", "noopener noreferrer");

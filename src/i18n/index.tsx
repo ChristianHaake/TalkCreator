@@ -13,6 +13,11 @@ const dictionaries: Record<Locale, Partial<Record<TranslationKey, string>>> = { 
 const storageKey = "interview-creator-locale";
 
 function detectLocale(): Locale {
+  const routeLocale = window.location.pathname.match(/^\/(en|fr|es|nl)\/(hilfe|beispiele|ueber|unterstuetzung)$/)?.[1];
+  if (routeLocale) return routeLocale as Locale;
+  if (/^\/(hilfe|beispiele|ueber|unterstuetzung|agb|datenschutz|impressum)$/.test(window.location.pathname)) return 'de';
+  const queryLocale = new URLSearchParams(window.location.search).get('lang');
+  if (queryLocale && ['de', 'en', 'fr', 'es', 'nl'].includes(queryLocale)) return queryLocale as Locale;
   try {
     const stored = window.localStorage.getItem(storageKey);
     if (stored && ["de", "en", "fr", "es", "nl"].includes(stored)) return stored as Locale;
@@ -43,18 +48,29 @@ const LocaleContext = createContext<LocaleContextValue | null>(null);
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [locale, setLocale] = useState<Locale>(detectLocale);
 
+  const chooseLocale = (next: Locale) => {
+    const match = window.location.pathname.match(/^\/(?:en\/|fr\/|es\/|nl\/)?(hilfe|beispiele|ueber|unterstuetzung)$/);
+    try { window.localStorage.setItem(storageKey, next); } catch {}
+    if (match) {
+      const path = next === 'de' ? `/${match[1]}` : `/${next}/${match[1]}`;
+      window.location.assign(path);
+      return;
+    }
+    setLocale(next);
+  };
+
   useEffect(() => {
     try {
       window.localStorage.setItem(storageKey, locale);
     } catch {}
     document.documentElement.lang = locale;
-    document.title = translate(locale, "app.title");
+    document.title = `${translate(locale, "app.title")} – ${translate(locale, "app.metaDescription")}`;
     document.querySelector('meta[name="description"]')?.setAttribute("content", translate(locale, "app.metaDescription"));
   }, [locale]);
 
   const value = useMemo(() => ({
     locale,
-    setLocale,
+    setLocale: chooseLocale,
     t: (key: TranslationKey, params?: Params) => translate(locale, key, params),
   }), [locale]);
 

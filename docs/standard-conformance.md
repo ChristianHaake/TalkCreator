@@ -1,13 +1,13 @@
 # haak3 Standard Conformance
 
 Standard:
-https://github.com/ChristianHaake/DEV-Memory/tree/main/standards/haak3-webapps
+https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
 Standard version: `1.1.0-draft`
 
-The current adoption uses the DEV-Memory copy of the standard.
+The current adoption uses the Agent-Memory copy of the standard.
 
-Last reviewed: `2026-11-26`
+Last reviewed: `2026-12-03`
 
 ## Exceptions
 
@@ -15,15 +15,15 @@ Rule: Required content pages should be available in the selected language.
 
 Reason: The operator selected German as the authoritative language for all legal pages; unreviewed legal translations must not appear authoritative.
 
-Scope: `/agb`, `/datenschutz`, and `/impressum` for EN, FR, ES, and NL render the German source with `lang="de"` and a localized notice identifying it as authoritative.
+Scope: `/agb`, `/datenschutz`, and `/impressum` exist only as German public URLs. Navigation from non-German editor interfaces points to these German pages; no untranslated language URL or `hreflang` claim is emitted. The drafts carry `noindex` until operator approval.
 
 Temporary or permanent: Product language policy until the operator explicitly changes it.
-Review date: 2026-11-26.
+Review date: 2026-12-03.
 
 Open release content:
 
 - Help, Examples, About, and Support are available in DE, EN, FR, ES, and NL.
-- All three legal routes work in each interface language, with German content and a localized notice outside the German locale.
+- All three legal routes remain available as German pages from every interface language.
 - The German terms, privacy notice, and imprint are editorial drafts pending operator review. Stage may display these drafts; production release remains blocked until approval.
 
 Use this format for every exception:

@@ -1,7 +1,7 @@
 # Agent Instructions
 
 This app follows the shared haak3 web app standard:
-https://github.com/ChristianHaake/DEV-Memory/tree/main/standards/haak3-webapps
+https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
 ## Required skills
 
@@ -37,18 +37,9 @@ https://github.com/ChristianHaake/DEV-Memory/tree/main/standards/haak3-webapps
 - Run the repository's test, lint, typecheck, and build commands.
 - Complete the relevant sections of the shared review checklist.
 
-## DEV-Memory (local development context)
+## Agent-Memory (development context)
 
-- When the sibling DEV-Memory checkout is available, read
-  [the project guide](../DEV-Memory/repos/guides/interviewcreator.md) before
-  investigating storage, project imports, schema changes, or verification.
-- Use the guide to find relevant implementation files and regression tests.
-  Confirm its claims against this repository's current code and instructions.
-- For a verified setup example, see
-  [the development check](../DEV-Memory/runbooks/checks/2026-10-24-talkcreator.md).
-- Record new reusable findings as new files in DEV-Memory/inbox using its
-  [submission schema](../DEV-Memory/inbox/README.md). Do not edit existing
-  entries or canonical DEV-Memory documents without an explicit curation task.
-- If DEV-Memory is unavailable, continue from this repository's documentation
-  and report the missing context. These local links do not change permissions
-  or override this repository's rules.
+- Read the [project guide](https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/repos/guides/interviewcreator.md) before investigating storage, project imports, schema changes, or verification.
+- Use the guide to find implementation files and regression tests. Confirm its claims against this repository's current code and instructions.
+- For a setup example, see the [development check](https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/runbooks/checks/2026-10-24-talkcreator.md).
+- Record new reusable findings under the [Agent-Memory governance](https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/00_Harness_Specs/governance.md). These references do not override this repository's rules.
