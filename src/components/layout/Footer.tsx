@@ -1,10 +1,10 @@
-import { Link } from 'react-router';
 import { Coffee } from 'lucide-react';
 import styles from './Footer.module.css';
 import { useTranslation } from '../../i18n';
 
 export function Footer() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
+  const contentPath = (pageId: string) => locale === 'de' ? `/${pageId}` : `/${locale}/${pageId}`;
 
   return (
     <footer className={styles.footer}>
@@ -13,9 +13,9 @@ export function Footer() {
         
         <div className={styles.footerRight}>
           <nav className={styles.nav} aria-label={t("footer.navigation")}>
-            <Link to="/hilfe">{t("footer.help")}</Link>
-            <Link to="/beispiele">{t("footer.examples")}</Link>
-            <Link to="/ueber">{t("footer.about")}</Link>
+            <Link to={contentPath('hilfe')}>{t("footer.help")}</Link>
+            <Link to={contentPath('beispiele')}>{t("footer.examples")}</Link>
+            <Link to={contentPath('ueber')}>{t("footer.about")}</Link>
             <Link to="/agb">{t("footer.terms")}</Link>
             <Link to="/datenschutz">{t("footer.privacy")}</Link>
             <Link to="/impressum">{t("footer.legal")}</Link>
@@ -24,7 +24,7 @@ export function Footer() {
           <div className={styles.footerActions}>
           <Link
             className={styles.coffeeLink}
-            to="/unterstuetzung"
+            to={contentPath('unterstuetzung')}
           >
             <Coffee aria-hidden="true" size={16} strokeWidth={2.5} />
             <span>{t("footer.support")}</span>
@@ -60,3 +60,4 @@ export function Footer() {
     </footer>
   );
 }
+import { Link } from 'react-router';

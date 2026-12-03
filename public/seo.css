@@ -1,0 +1,26 @@
+.seo-site, .seo-fallback { color: #24211f; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
+.seo-site { margin: 0; background: #faf8f4; }
+.seo-site a, .seo-fallback a { color: #9c3e00; text-underline-offset: .15em; }
+.seo-site a:hover, .seo-fallback a:hover { color: #6f2d00; }
+.seo-site a:focus-visible, .seo-fallback a:focus-visible { outline: 3px solid #b84a00; outline-offset: 3px; }
+.seo-skip { position: absolute; left: -9999px; top: .5rem; background: white; padding: .5rem; }
+.seo-skip:focus { left: .5rem; z-index: 5; }
+.seo-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem max(1rem, calc((100% - 70rem)/2)); border-bottom: 1px solid #e8dfd3; background: white; }
+.seo-brand img { display: block; width: 150px; height: auto; }
+.seo-languages { display: flex; gap: .75rem; flex-wrap: wrap; }
+.seo-languages a, .seo-footer a, .seo-back a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
+.seo-languages [aria-current="page"] { font-weight: 700; text-decoration-thickness: 2px; }
+.seo-main, .seo-fallback { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; overflow-wrap: anywhere; }
+.seo-main h1, .seo-fallback h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin: 1rem 0 1.5rem; }
+.seo-main h2 { font-size: 1.5rem; line-height: 1.25; margin: 2.5rem 0 1rem; }
+.seo-main h3 { font-size: 1.2rem; line-height: 1.3; margin-top: 2rem; }
+.seo-main p, .seo-main li { max-width: 70ch; }
+.seo-main li { margin-bottom: .35rem; }
+.seo-main .seo-back { margin: 0 0 1.5rem; }
+.seo-cta { margin-top: 2.5rem; }
+.seo-cta a { display: inline-block; padding: .7rem 1.1rem; border-radius: .5rem; background: #a94300; color: white; font-weight: 700; text-decoration: none; }
+.seo-cta a:hover { background: #773000; color: white; }
+.seo-footer { display: flex; flex-wrap: wrap; gap: 2rem 4rem; padding: 2rem max(1rem, calc((100% - 70rem)/2)); border-top: 1px solid #e8dfd3; background: white; }
+.seo-footer nav { display: flex; flex-direction: column; align-items: flex-start; }
+.seo-fallback nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
+@media (max-width: 600px) { .seo-header { align-items: flex-start; flex-direction: column; } .seo-main { padding-top: 1.25rem; } }

@@ -15,6 +15,7 @@ createRoot(document.getElementById('root')!).render(
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/:pageId" element={<ContentPage />} />
+            <Route path="/:routeLocale/:pageId" element={<ContentPage />} />
           </Routes>
         </Layout>
       </BrowserRouter>

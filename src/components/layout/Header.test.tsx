@@ -33,6 +33,6 @@ describe("language selection", () => {
 
     expect(select).toHaveValue("fr");
     expect(document.documentElement).toHaveAttribute("lang", "fr");
-    expect(document.title).toBe("TalkCreator");
+    expect(document.title).toBe("TalkCreator – Outil de planification pour entretiens, débats, podcasts ou cours.");
   });
 });

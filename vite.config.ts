@@ -8,6 +8,10 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // Only the editor uses the app shell; public pages and 404s use server responses.
+        navigateFallbackAllowlist: [/^\/(?:\?.*)?$/],
+      },
       manifest: {
         name: 'TalkCreator',
         short_name: 'TalkCreator',

@@ -11,7 +11,7 @@
 
 - React 19 with TypeScript for the editable talk-canvas workflow.
 - Vite builds the static application and PWA assets.
-- React Router provides direct routes for the editor and bundled content pages.
+- React Router handles editor and in-app navigation; the build generates independent HTML for direct public content URLs.
 - `idb-keyval` stores the autosaved interview project in IndexedDB.
 - `@hello-pangea/dnd` provides pointer and keyboard drag-and-drop behavior.
 - `lucide-react` provides interface icons.
@@ -26,7 +26,9 @@
 - `src/components/layout/`: app shell, header, footer, and navigation.
 - `src/pages/`: editor home page and bundled Markdown content page.
 - `src/i18n/`: static UI dictionaries and locale provider.
-- `content/`: German source pages plus lazy-loaded EN, FR, ES, and NL Help/About translations.
+- `content/`: German source pages and EN, FR, ES, and NL translations of Help, Examples, About, and Support.
+- `scripts/generate-static-pages.mjs`: renders Markdown to static HTML, canonical and language links, sitemap, and 404 page after Vite builds the editor.
+- `worker/index.ts`: serves static assets and applies Stage-only indexing restrictions.
 
 ## State
 
@@ -65,11 +67,14 @@
 - Production network destinations are limited to static app assets from the hosting origin plus user-initiated external links.
 - Hosting-provider request metadata may be processed by Cloudflare Pages and must be described in the privacy page before release.
 
-## Content localization
+## Content localization and search
 
-- Help and About are bundled in DE, EN, FR, ES, and NL and loaded lazily for the selected locale.
-- Terms, Privacy, and Imprint use the German source as the operator-selected authoritative version.
-- Non-German legal routes identify the article as German and show a localized authoritative-language notice.
+- Help, Examples, About, and Support have stable DE, EN, FR, ES, and NL URLs. Direct requests return complete HTML without JavaScript and reciprocal `hreflang` links.
+- Four planning guides and the legal pages currently exist only in German. The legal drafts carry `noindex` and are excluded from the sitemap until approved.
+- Editor navigation to a public page stays in the React session, preserving pending local changes; direct requests receive the generated static page.
+- The PWA navigation fallback is limited to `/` so its service worker cannot replace public pages or genuine 404 responses with the editor shell.
+- The service worker script alone permits same-origin `connect-src` so Workbox can precache assets; other responses retain the stricter page CSP.
+- The sitemap contains only canonical production URLs. Private project data is never included.
 
 ## Deployment
 
@@ -77,7 +82,8 @@
 - The `stage` Worker environment is configured for `stage.talkcreator.haak3.de`; its deployment requires an authenticated operator account.
 - Build command: `npm run build`.
 - Output directory: `dist`.
-- SPA fallback: configured through `wrangler.jsonc` with `not_found_handling: single-page-application`.
+- Asset routing: `not_found_handling: 404-page`; unmatched paths return HTTP 404. Both Workers Static Assets and Pages use `dist/404.html`.
+- Stage sends `X-Robots-Tag: noindex, nofollow` on every response and allows crawling so bots can observe that header; production serves the public robots file.
 - Security headers are defined in `public/_headers`.
 - HTML and route fallbacks revalidate. Fingerprinted assets are cached immutably for one year.
 
