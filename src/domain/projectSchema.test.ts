@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   MAX_CHECKLIST_ITEMS,
   MAX_ESTIMATED_MINUTES,
+  MAX_PROJECT_FILE_BYTES,
   MAX_QUESTIONS_PER_PHASE,
   MAX_SOURCES,
   MAX_TEXT_LENGTH,
@@ -30,6 +31,15 @@ function currentProject(overrides: Record<string, unknown> = {}) {
 }
 
 describe("project schema", () => {
+  it("keeps every project the app can create importable", () => {
+    const maxContentBytes =
+      3 * MAX_QUESTIONS_PER_PHASE * (2 * MAX_TEXT_LENGTH + 128) +
+      MAX_CHECKLIST_ITEMS * (MAX_TEXT_LENGTH + 128) +
+      MAX_SOURCES * (2 * MAX_TEXT_LENGTH + 256);
+
+    expect(MAX_PROJECT_FILE_BYTES).toBeGreaterThan(maxContentBytes);
+  });
+
   it("accepts and normalizes a current project file", () => {
     const result = parseInterviewProject(currentProject({
       created_at: "2026-06-30T10:00:00.000Z",

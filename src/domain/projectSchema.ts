@@ -9,12 +9,20 @@ import {
 
 export const PROJECT_SCHEMA_VERSION = 1;
 export const STORAGE_KEY = "interview-creator-session";
-export const MAX_PROJECT_FILE_BYTES = 512 * 1024;
 export const MAX_TEXT_LENGTH = 5000;
 export const MAX_QUESTIONS_PER_PHASE = 100;
 export const MAX_CHECKLIST_ITEMS = 100;
 export const MAX_SOURCES = 50;
 export const MAX_ESTIMATED_MINUTES = 480;
+
+// A project that the app can create must stay importable, so the file limit
+// covers the largest possible content of all phases, checklist items, and
+// sources including UTF-8 overhead.
+export const MAX_PROJECT_FILE_BYTES =
+  2 *
+  (3 * MAX_QUESTIONS_PER_PHASE * (2 * MAX_TEXT_LENGTH + 128) +
+    MAX_CHECKLIST_ITEMS * (MAX_TEXT_LENGTH + 128) +
+    MAX_SOURCES * (2 * MAX_TEXT_LENGTH + 256));
 
 type ParseSuccess = {
   ok: true;
