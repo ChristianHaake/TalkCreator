@@ -2,10 +2,12 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Link, MemoryRouter, Route, Routes } from "react-router";
+import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Locale } from "../domain/types";
 import { LocaleProvider } from "../i18n";
 import { ContentPage } from "./ContentPage";
+import { Header } from "../components/layout/Header";
 
 class MemoryStorage implements Storage {
   private items = new Map<string, string>();
@@ -146,6 +148,27 @@ describe("localized content pages", () => {
       expect(screen.getByRole("link", { name: link })).toHaveAttribute("href", `/${pageId}?lang=de`);
     },
   );
+
+  it("returns to the selected language when the reader switches language on a German version link", async () => {
+    window.localStorage.setItem("interview-creator-locale", "en");
+    render(
+      <LocaleProvider>
+        <MemoryRouter initialEntries={["/agb?lang=de"]}>
+          <Header />
+          <Routes>
+            <Route path="/:pageId" element={<ContentPage />} />
+          </Routes>
+        </MemoryRouter>
+      </LocaleProvider>,
+    );
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Nutzungsbedingungen" })).toBeInTheDocument();
+
+    await userEvent.selectOptions(screen.getByRole("combobox"), "fr");
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Conditions d'utilisation" })).toBeInTheDocument();
+    expect(screen.getByRole("article")).toHaveAttribute("lang", "fr");
+  });
 
   it("keeps unknown content routes on the localized not-found state", async () => {
     renderContentPage("en", "unknown");

@@ -27,13 +27,14 @@ function ContentLink({ href, children, node: _node, ...props }: ComponentProps<"
 export function ContentPage() {
   const { pageId } = useParams<{ pageId: string }>();
   const { locale, t } = useTranslation();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const requestedLanguage = searchParams.get("lang");
   const isLegalPage = pageId !== undefined && legalPageIds.has(pageId as ContentPageId);
   const contentLocale: Locale =
     isLegalPage && locales.includes(requestedLanguage as Locale)
       ? (requestedLanguage as Locale)
       : locale;
+  const previousLocale = useRef(locale);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const articleRef = useRef<HTMLElement | null>(null);
   const returnFocusRef = useRef<HTMLElement | null>(
@@ -87,6 +88,17 @@ export function ContentPage() {
   useEffect(() => {
     if (!loading) (headingRef.current ?? articleRef.current)?.focus();
   }, [loading, pageId]);
+
+  // An explicit request for the German version applies until the reader picks
+  // another interface language; then the page follows that language again.
+  useEffect(() => {
+    if (previousLocale.current === locale) return;
+    previousLocale.current = locale;
+    if (!searchParams.has("lang")) return;
+    const next = new URLSearchParams(searchParams);
+    next.delete("lang");
+    setSearchParams(next, { replace: true });
+  }, [locale, searchParams, setSearchParams]);
 
   const restoreFocusAfterReturn = () => {
     const previousTarget = returnFocusRef.current;
