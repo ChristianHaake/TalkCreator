@@ -25,7 +25,7 @@ export function Footer() {
               <span>{t("footer.moreApps")}</span>
               <span className="visually-hidden"> {t("footer.moreAppsContext")}</span>
               <ExternalLink aria-hidden="true" size={14} />
-              <span className="visually-hidden">{t("content.opensNewTab")}</span>
+              <span className="visually-hidden"> {t("content.opensNewTab")}</span>
             </a>
           </nav>
 
