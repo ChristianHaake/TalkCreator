@@ -56,3 +56,41 @@ test("legal content reflows at 320 CSS pixels", async ({ page }) => {
   await expect(page.locator("article h1")).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("the other school apps link stays visible and reachable on small screens", async ({ page }) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto("/");
+
+    const link = page.getByRole("link", { name: /Weitere Apps/ });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "https://haak3.de/apps-fur-die-schule/");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+
+    const box = await link.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test("the other school apps link is localized in every offered language", async ({ page }) => {
+  await page.goto("/");
+
+  for (const [locale, label] of [
+    ["de", "Weitere Apps"],
+    ["en", "More apps"],
+    ["fr", "Plus d’applications"],
+    ["es", "Más aplicaciones"],
+    ["nl", "Meer apps"],
+  ] as const) {
+    await page.getByRole("combobox").selectOption(locale);
+    await expect(page.locator("html")).toHaveAttribute("lang", locale);
+    await expect(page.getByRole("link", { name: new RegExp(label) })).toHaveAttribute(
+      "href",
+      "https://haak3.de/apps-fur-die-schule/",
+    );
+  }
+});

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Coffee } from 'lucide-react';
+import { Coffee, ExternalLink } from 'lucide-react';
 import styles from './Footer.module.css';
 import { useTranslation } from '../../i18n';
 
@@ -16,6 +16,20 @@ export function Footer() {
             <Link to="/hilfe">{t("footer.help")}</Link>
             <Link to="/beispiele">{t("footer.examples")}</Link>
             <Link to="/ueber">{t("footer.about")}</Link>
+            <a
+              className={styles.moreAppsLink}
+              href="https://haak3.de/apps-fur-die-schule/"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span>{t("footer.moreApps")}</span>
+              <span className="visually-hidden"> {t("footer.moreAppsContext")}</span>
+              <ExternalLink aria-hidden="true" size={14} />
+              <span className="visually-hidden">{t("content.opensNewTab")}</span>
+            </a>
+          </nav>
+
+          <nav className={styles.legalNav} aria-label={t("footer.legalNavigation")}>
             <Link to="/agb">{t("footer.terms")}</Link>
             <Link to="/datenschutz">{t("footer.privacy")}</Link>
             <Link to="/impressum">{t("footer.legal")}</Link>

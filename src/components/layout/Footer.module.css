@@ -77,6 +77,36 @@
   text-decoration: underline;
 }
 
+.legalNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.legalNav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  transition: color 0.15s ease;
+}
+
+.legalNav a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.moreAppsLink {
+  gap: 4px;
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
 .coffeeLink {
   position: relative;
   display: inline-flex;
@@ -153,6 +183,7 @@
 
 @media (max-width: 900px) {
   .nav a,
+  .legalNav a,
   .coffeeLink {
     min-width: 44px;
     min-height: 44px;

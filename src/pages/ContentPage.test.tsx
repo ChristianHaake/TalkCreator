@@ -98,31 +98,52 @@ describe("localized content pages", () => {
     ["agb", "Nutzungsbedingungen"],
     ["datenschutz", "Datenschutzhinweise"],
     ["impressum", "Impressum"],
-  ])("renders German /%s content without a fallback notice", async (pageId, heading) => {
+  ])("renders German /%s content without a translation notice", async (pageId, heading) => {
     renderContentPage("de", pageId);
 
     expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
     expect(screen.getByRole("article")).toHaveAttribute("lang", "de");
-    expect(screen.queryByText("Die deutsche Fassung ist für diese Rechtsseite maßgeblich. Der Text ist noch nicht freigegeben.")).not.toBeInTheDocument();
+    expect(screen.queryByText(/mithilfe von KI|AI assistance|à l’aide de l’IA|con ayuda de una IA|AI-hulp/)).not.toBeInTheDocument();
   });
 
-  it.each(([
-    ["en", "Only the German version of this legal page is authoritative. This draft has not been approved yet."],
-    ["fr", "Seule la version allemande de cette page juridique fait foi. Ce projet de texte n’est pas encore approuvé."],
-    ["es", "Solo la versión alemana de esta página legal es la versión de referencia. Este borrador aún no está aprobado."],
-    ["nl", "Alleen de Duitse versie van deze juridische pagina is leidend. Deze concepttekst is nog niet goedgekeurd."],
-  ] satisfies Array<[Locale, string]>).flatMap(([locale, notice]) => [
-    [locale, "agb", "Nutzungsbedingungen", notice],
-    [locale, "datenschutz", "Datenschutzhinweise", notice],
-    [locale, "impressum", "Impressum", notice],
-  ] as Array<[Locale, string, string, string]>))(
-    "marks %s /%s as German fallback content",
-    async (locale, pageId, heading, notice) => {
+  it("shows the German legal version when the German version link is used", async () => {
+    render(
+      <LocaleProvider>
+        <MemoryRouter initialEntries={["/agb?lang=de"]}>
+          <Routes>
+            <Route path="/:pageId" element={<ContentPage />} />
+          </Routes>
+        </MemoryRouter>
+      </LocaleProvider>,
+    );
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Nutzungsbedingungen" })).toBeInTheDocument();
+    expect(screen.getByRole("article")).toHaveAttribute("lang", "de");
+    expect(screen.queryByText(/AI assistance/)).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["en", "agb", "Terms of Use", "This text was translated with AI assistance. The German version is authoritative and has not been approved yet.", "Go to the German version"],
+    ["en", "datenschutz", "Privacy Notice", "This text was translated with AI assistance. The German version is authoritative and has not been approved yet.", "Go to the German version"],
+    ["en", "impressum", "Legal Notice", "This text was translated with AI assistance. The German version is authoritative and has not been approved yet.", "Go to the German version"],
+    ["fr", "agb", "Conditions d'utilisation", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi et n’est pas encore approuvée.", "Aller à la version allemande"],
+    ["fr", "datenschutz", "Informations sur la protection des données", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi et n’est pas encore approuvée.", "Aller à la version allemande"],
+    ["fr", "impressum", "Mentions légales", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi et n’est pas encore approuvée.", "Aller à la version allemande"],
+    ["es", "agb", "Condiciones de uso", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia y aún no está aprobada.", "Ir a la versión alemana"],
+    ["es", "datenschutz", "Aviso de privacidad", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia y aún no está aprobada.", "Ir a la versión alemana"],
+    ["es", "impressum", "Aviso legal", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia y aún no está aprobada.", "Ir a la versión alemana"],
+    ["nl", "agb", "Gebruiksvoorwaarden", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend en is nog niet goedgekeurd.", "Ga naar de Duitse versie"],
+    ["nl", "datenschutz", "Privacyverklaring", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend en is nog niet goedgekeurd.", "Ga naar de Duitse versie"],
+    ["nl", "impressum", "Colofon", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend en is nog niet goedgekeurd.", "Ga naar de Duitse versie"],
+  ] satisfies Array<[Locale, string, string, string, string]>)(
+    "marks %s /%s as an AI-assisted translation with a link to the German version",
+    async (locale, pageId, heading, notice, link) => {
       renderContentPage(locale, pageId);
 
       expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-      expect(screen.getByRole("article")).toHaveAttribute("lang", "de");
-      expect(screen.getByText(notice)).toHaveAttribute("lang", locale);
+      expect(screen.getByRole("article")).toHaveAttribute("lang", locale);
+      expect(screen.getByText(notice, { exact: false })).toHaveAttribute("lang", locale);
+      expect(screen.getByRole("link", { name: link })).toHaveAttribute("href", `/${pageId}?lang=de`);
     },
   );
 

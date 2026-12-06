@@ -7,24 +7,25 @@ Standard version: `1.1.0-draft`
 
 The current adoption uses the Agent-Memory copy of the standard.
 
-Last reviewed: `2026-11-26`
+Last reviewed: `2026-12-06`
 
 ## Exceptions
 
 Rule: Required content pages should be available in the selected language.
 
-Reason: The operator selected German as the authoritative language for all legal pages; unreviewed legal translations must not appear authoritative.
+Reason: The operator selected German as the authoritative language for all legal pages. Non-German legal pages exist as AI-assisted translations and must not appear authoritative or legally reviewed.
 
-Scope: `/agb`, `/datenschutz`, and `/impressum` for EN, FR, ES, and NL render the German source with `lang="de"` and a localized notice identifying it as authoritative.
+Scope: `/agb`, `/datenschutz`, and `/impressum` for EN, FR, ES, and NL render the translated text with a localized notice stating the translation was produced with AI assistance, that the German version is authoritative, and that the text is not yet approved. Each notice links directly to the German version of the same page (`?lang=de`).
 
 Temporary or permanent: Product language policy until the operator explicitly changes it.
-Review date: 2026-11-26.
+Review date: 2026-12-06.
 
 Open release content:
 
 - Help, Examples, About, and Support are available in DE, EN, FR, ES, and NL.
-- All three legal routes work in each interface language, with German content and a localized notice outside the German locale.
+- All three legal routes work in each interface language, with translated text and a localized AI-translation notice outside the German locale.
 - The German terms, privacy notice, and imprint are editorial drafts pending operator review. Stage may display these drafts; production release remains blocked until approval.
+- A change to the German original requires the translations and their review status to be checked again.
 
 Use this format for every exception:
 

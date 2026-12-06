@@ -18,6 +18,9 @@ describe("application footer", () => {
       </LocaleProvider>,
     );
 
+    const legalNav = screen.getByRole("navigation", { name: "Rechtstexte" });
+    expect(legalNav).toContainElement(screen.getByRole("link", { name: "AGB" }));
+
     for (const [label, href] of [
       ["Hilfe", "/hilfe"],
       ["Beispiele", "/beispiele"],
@@ -29,6 +32,11 @@ describe("application footer", () => {
     ]) {
       expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
     }
+
+    const moreApps = screen.getByRole("link", { name: /Weitere Apps/ });
+    expect(moreApps).toHaveAttribute("href", "https://haak3.de/apps-fur-die-schule/");
+    expect(moreApps).toHaveAttribute("target", "_blank");
+    expect(moreApps).toHaveAttribute("rel", "noopener noreferrer");
 
     const repository = screen.getByRole("link", { name: "TalkCreator-Quellcode auf GitHub" });
     expect(repository).toHaveAttribute("href", "https://github.com/ChristianHaake/TalkCreator");

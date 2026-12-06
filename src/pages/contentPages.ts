@@ -4,6 +4,8 @@ export const contentPageIds = ["hilfe", "beispiele", "ueber", "unterstuetzung", 
 
 export type ContentPageId = (typeof contentPageIds)[number];
 
+export const legalPageIds = new Set<ContentPageId>(["agb", "datenschutz", "impressum"]);
+
 type ContentLoader = () => Promise<string>;
 
 export type ResolvedContentPage = {
@@ -17,8 +19,6 @@ const markdownFiles = import.meta.glob("../../content/**/*.md", {
   query: "?raw",
   import: "default",
 }) as Record<string, ContentLoader>;
-
-const germanOnlyPageIds = new Set<ContentPageId>(["agb", "datenschutz", "impressum"]);
 
 function isContentPageId(value: string | undefined): value is ContentPageId {
   return contentPageIds.includes(value as ContentPageId);
@@ -34,9 +34,7 @@ export function resolveContentPage(
     locale === "de"
       ? `../../content/${pageId}.md`
       : `../../content/${locale}/${pageId}.md`;
-  const localizedLoader = locale !== "de" && germanOnlyPageIds.has(pageId)
-    ? undefined
-    : markdownFiles[localizedPath];
+  const localizedLoader = markdownFiles[localizedPath];
 
   if (localizedLoader) {
     return {
@@ -47,7 +45,7 @@ export function resolveContentPage(
     };
   }
 
-  if (locale === "de" || !germanOnlyPageIds.has(pageId)) return undefined;
+  if (locale === "de" || !legalPageIds.has(pageId)) return undefined;
 
   const germanLoader = markdownFiles[`../../content/${pageId}.md`];
   if (!germanLoader) return undefined;
