@@ -87,6 +87,26 @@
   vertical-align: -0.12em;
 }
 
+/* The support page coffee action is the one visually primary action there.
+   It is selected by destination, so the Markdown stays free of raw HTML. */
+.article a[href^="https://www.buymeacoffee.com"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.article a[href^="https://www.buymeacoffee.com"]:hover {
+  filter: brightness(0.96);
+  text-decoration: none;
+}
+
 @media (max-width: 900px) {
   .backLink a {
     min-height: 44px;

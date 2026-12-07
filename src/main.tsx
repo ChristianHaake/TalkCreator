@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 import './index.css';
 import { Layout } from './components/layout/Layout';
 import { Home } from './pages/Home';
+import { ContactPage } from './pages/ContactPage';
 import { ContentPage } from './pages/ContentPage';
 
 createRoot(document.getElementById('root')!).render(
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')!).render(
         <Layout>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/kontakt" element={<ContactPage />} />
             <Route path="/:pageId" element={<ContentPage />} />
           </Routes>
         </Layout>

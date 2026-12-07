@@ -14,4 +14,9 @@ Solange du diese Seite ansiehst, werden keine Daten an Buy Me a Coffee übermitt
 
 ## Rückmeldung
 
-[Fehler melden oder Funktion vorschlagen](mailto:apps@haak3.de?subject=TalkCreator%3A%20R%C3%BCckmeldung). Bitte beschreibe bei Fehlern Browser und Schritte zur Wiederholung, aber sende keine persönlichen Gesprächsinhalte oder Projektexporte.
+Zwei getrennte Wege helfen bei der Weiterleitung:
+
+- [Fehler melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Funktion vorschlagen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Für allgemeine Fragen und Datenschutzanfragen: [apps@haak3.de](mailto:apps@haak3.de).

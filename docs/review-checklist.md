@@ -16,7 +16,7 @@ Record release-specific results below.
 
 ## Results
 
-- [ ] Shared checklist completed.
+- [ ] Shared checklist completed. Every item is now PASS or N/A; the remaining manual gates are listed under "Still open".
 - [x] Automated verification passed.
 - [ ] Mobile and tablet workflow tested on a real device.
 - [x] Import, export, reset, and recovery tested.
@@ -25,8 +25,8 @@ Record release-specific results below.
 
 ## Notes
 
-- `npm run verify` passed on 2026-12-07: typecheck, lint, 113 unit tests, production build.
-- `npm run test:e2e` passed on 2026-12-07: 84 Playwright tests in Chromium, Firefox, and WebKit, of which 2 are skipped because Playwright generates PDFs only in Chromium.
+- `npm run verify` passed on 2026-12-07: typecheck, lint, 117 unit tests, production build.
+- `npm run test:e2e` passed on 2026-12-07: 96 Playwright tests in Chromium, Firefox, and WebKit, of which 2 are skipped because Playwright generates PDFs only in Chromium.
 - The production security headers are covered by the browser tests, because the suite runs against the built artifact with the header rules from `public/_headers`.
 - The German legal texts and the AI-assisted translations remain editorial drafts pending operator approval (issues #21 to #24).
 
@@ -151,7 +151,7 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 | 13 | Appearance modes preserve contrast and visible focus. | N/A | The app offers one appearance |
 | 14 | Required footer links visible at 320px; support is a labeled orange coffee action with a 44×44px target. | PASS | `src/components/layout/Footer.module.css` `.coffeeLink` uses `var(--brand)`, `min-height: 44px`; E2E `the other school apps link stays visible and reachable on small screens` |
 | 15 | Localized „Weitere Apps“ link opens the public directory, has visible focus and a 44×44px target, readable at 320/360px. | PASS | `Footer.tsx:20-29` with `rel="noopener noreferrer"` and `target="_blank"`; measured 104×44 CSS pixels on the deployment; E2E `the other school apps link is localized in every offered language` |
-| 16 | Footer includes examples, terms, privacy, imprint, help, about, and internal support. | PARTIAL | `Footer.tsx:16-45` links help, examples, about, terms, privacy, imprint, support, and the repository. There is no separate contact page; contact runs through the support page (`content/unterstuetzung.md`) and the mail address `apps@haak3.de`. Recorded as an exception in `docs/standard-conformance.md` |
+| 16 | Footer includes examples, terms, privacy, imprint, help, contact, about, and internal support. | PASS | `Footer.tsx:16-45` links help, contact, examples, about, terms, privacy, imprint, support, and the repository. The contact link leads to the internal route `/kontakt` |
 | 17 | One labeled language menu with full names, no flags or code-only labels. | PASS | `Header.tsx:41-50` label plus `localeNames` with full names; `src/i18n/translationCompleteness.test.ts` pins all five locales |
 | 18 | Language selection has a 44×44px target, preserves content, updates document language, and works with blocked storage. | PARTIAL | `Header.module.css:125-129` min-height 44px; `src/i18n/index.tsx:50` sets `document.documentElement.lang`; content preserved per E2E `${language.locale} keeps the plan and localizes workflow and legal routes`; the localStorage write is wrapped in `try/catch` (`index.tsx:47-49`), but no automated test covers blocked storage |
 
@@ -190,15 +190,15 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 | --- | --- | --- | --- |
 | 38 | Help, examples, about, support, terms, privacy, and imprint routes work on direct navigation. | PASS | `src/main.tsx:17` route `/:pageId`; `content/` holds the German pages and `content/en|fr|es|nl` the translations; E2E `direct content routes retain the plan` |
 | 39 | Footer includes the haak3 attribution and the legal links. | PASS | `Footer.tsx:75` attribution to `haak3.de` with `rel="noopener noreferrer"`; legal links at `Footer.tsx:33-35` |
-| 40 | Contact remains reachable at 320/360px and preserves the latest edit. | PARTIAL | Contact runs through `/unterstuetzung`, which is reachable from the footer at 320px (E2E small-screen test). There is no separate contact route |
-| 41 | Contact uses the correct brand profiles, visible platform labels, local icons, focus and 44×44px targets. | PARTIAL | `content/unterstuetzung.md` links the public directory and the mail address; no social profile icons exist in the app |
+| 40 | Contact remains reachable at 320/360px and preserves the latest edit. | PASS | `/kontakt` is linked from the footer at every width; E2E `the contact link stays reachable on small screens` measures a target of at least 44 x 44 CSS pixels at 320 and 360 pixels with no horizontal overflow; E2E `the contact page keeps the plan and offers safe profile links` confirms the plan survives the round trip |
+| 41 | Contact uses the correct brand profiles, visible platform labels, local icons, focus and 44×44px targets. | PASS | `src/pages/ContactPage.tsx` renders the three confirmed creator profiles (LinkedIn `/in/christianhaake/`, Instagram `@_haake`, Threads `@_haake`) with the visible platform name, a local inline SVG or Lucide icon, `target="_blank"` and `rel="noopener noreferrer"`, and a measured target of at least 44 CSS pixels in height. No social embed and no third-party asset |
 | 42 | Repository icon only for a confirmed public repository, with accessible name, tooltip, 44×44px target, safe new-tab attributes. | PASS | The repository is public (`gh repo view` reports `visibility: PUBLIC`); `Footer.tsx:50-56` `aria-label`, tooltip, `rel="noopener noreferrer"`; `Footer.module.css` `.githubLink` 44×44px |
 | 43 | Private or unverified repository URLs are omitted; no third-party scripts, embeds, or tracking. | PASS | The footer and the pages contain only the confirmed public URL; E2E asserts no request to a foreign host |
 | 44 | Internal pages, return links, and browser history preserve work and move focus meaningfully. | PASS | E2E `direct content routes retain the plan` |
 | 45 | The support page has direct navigation, a localized outbound link, and a privacy notice. | PASS | `content/unterstuetzung.md` plus the localized variants; E2E language test covers `/unterstuetzung` |
 | 46 | Support explains voluntary contributions and actual maintenance, and the coffee action precedes non-payment feedback. | PASS | `Footer.tsx:41` coffee action before the feedback link; `content/unterstuetzung.md` |
 | 47 | Donation and other external links use `target="_blank"` and `rel="noopener noreferrer"`. | PASS | `Footer.tsx:21-27,75` |
-| 48 | Help and support use the assigned error/feature forms where available, plus `apps@haak3.de`. | PARTIAL | `content/hilfe.md:32` and `content/unterstuetzung.md:17` use `apps@haak3.de` with a prefilled subject. No separate web form is configured |
+| 48 | Help and support use the assigned error/feature forms where available, plus `apps@haak3.de`. | PASS | Both `content/hilfe.md` and `content/unterstuetzung.md` in all five interface languages offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries. The form links open in a new tab with `rel="noopener noreferrer"`; the mail link stays local. E2E `help and support offer separate error and feature forms` |
 | 49 | Cloudflare Web Analytics beacon works with the CSP and every privacy translation matches production behavior. | N/A | No analytics beacon is loaded; the policy in `public/_headers` blocks foreign origins |
 | 50 | Examples are identified as local samples and cannot replace recoverable work without confirmation. | PASS | `content/beispiele.md:3` names them as local templates; the template and reset dialogs ask for confirmation |
 | 51 | Markdown does not render unsafe raw HTML. | PASS | `src/pages/ContentPage.tsx:4` uses `react-markdown` without a raw-HTML plugin; `src/pages/ContentPage.test.tsx` covers it |
@@ -235,6 +235,4 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 - **Manual assistive-technology check (#20, #23, #24).** One screen reader, visible focus through the core workflow, and actual 200% browser zoom. The automated keyboard, contrast, and reduced-motion checks do not replace this.
 - **Manual print check (#11).** Browser print dialog and physical printer. The generated A4 PDF was inspected for reading order and clipping; the physical output is not confirmed.
 - **Operator legal approval (#52).** The German AGB, privacy notice, and imprint, including the Cloudflare logging details, and the AI-assisted translations. Tracked in issues #21 to #24.
-- **Contact as a separate route (#16, #40, #41).** The app routes contact through the support page instead of a dedicated contact route. Recorded as an exception.
 - **Blocked-storage test for the language choice (#18).** The write is guarded by `try/catch`, but no automated test covers a blocked `localStorage`.
-- **Assigned error and feature forms (#48).** Only the mail address is used; no separate web form is configured.

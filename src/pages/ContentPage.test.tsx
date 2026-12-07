@@ -215,6 +215,48 @@ describe("localized content pages", () => {
     expect(providerPrivacy).toHaveAttribute("href", "https://buymeacoffee.com/privacy-policy");
     expect(providerPrivacy).toHaveAttribute("target", "_blank");
     expect(providerPrivacy).toHaveAttribute("rel", "noopener noreferrer");
-    expect(screen.getByRole("link", { name: /Report a bug or suggest a feature/ })).not.toHaveAttribute("target");
+  });
+
+  it("offers separate error and feature forms with the general contact address", async () => {
+    renderContentPage("en", "unterstuetzung");
+
+    const report = await screen.findByRole("link", { name: /Report an error/ });
+    expect(report).toHaveAttribute(
+      "href",
+      "https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1",
+    );
+    expect(report).toHaveAttribute("target", "_blank");
+    expect(report).toHaveAttribute("rel", "noopener noreferrer");
+
+    const suggest = screen.getByRole("link", { name: /Suggest a feature/ });
+    expect(suggest).toHaveAttribute(
+      "href",
+      "https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24",
+    );
+    expect(suggest).toHaveAttribute("target", "_blank");
+    expect(suggest).toHaveAttribute("rel", "noopener noreferrer");
+
+    const mail = screen.getByRole("link", { name: "apps@haak3.de" });
+    expect(mail).toHaveAttribute("href", "mailto:apps@haak3.de");
+    expect(mail).not.toHaveAttribute("target");
+  });
+
+  it("offers the same separate forms on the help page", async () => {
+    renderContentPage("de", "hilfe");
+
+    expect(
+      await screen.findByRole("link", { name: /Fehler melden/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1",
+    );
+    expect(screen.getByRole("link", { name: /Funktion vorschlagen/ })).toHaveAttribute(
+      "href",
+      "https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24",
+    );
+    expect(screen.getByRole("link", { name: "apps@haak3.de" })).toHaveAttribute(
+      "href",
+      "mailto:apps@haak3.de",
+    );
   });
 });

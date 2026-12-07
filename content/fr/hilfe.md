@@ -27,6 +27,11 @@ Pour créer une sauvegarde ou changer d'appareil, utilise **Enregistrer** afin d
 - **Fichiers :** Fichiers de projet `.json` (512 Ko maximum), export Markdown (`.md`) ou impression/PDF via la boîte de dialogue d'impression du navigateur.
 - **Hors ligne :** Après la première visite, l'application fonctionne également sans connexion Internet.
 
-## Retour d’expérience
+## Retours
 
-Envoie les signalements de bugs et idées à [apps@haak3.de](mailto:apps@haak3.de). Ne partage pas de contenu personnel de conversation ni d’export de projet.
+Deux chemins distincts facilitent le triage :
+
+- [Signaler une erreur](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Proposer une fonctionnalité](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Pour toute question générale ou demande de protection des données : [apps@haak3.de](mailto:apps@haak3.de). Merci de ne pas partager de contenu de conversation personnel ni d'export de projet.

@@ -14,6 +14,7 @@ export function Footer() {
         <div className={styles.footerRight}>
           <nav className={styles.nav} aria-label={t("footer.navigation")}>
             <Link to="/hilfe">{t("footer.help")}</Link>
+            <Link to="/kontakt">{t("footer.contact")}</Link>
             <Link to="/beispiele">{t("footer.examples")}</Link>
             <Link to="/ueber">{t("footer.about")}</Link>
             <a

@@ -12,6 +12,11 @@ Les contributions soutiennent la maintenance, la correction des erreurs et les t
 
 Aucune donnée n’est transmise à Buy Me a Coffee pendant que tu consultes cette page. Le lien mène vers un service externe. Après l’ouverture du lien, la [politique de confidentialité de Buy Me a Coffee](https://buymeacoffee.com/privacy-policy) s’applique.
 
-## Retour d’expérience
+## Retours
 
-[Signaler un bug ou proposer une fonctionnalité](mailto:apps@haak3.de?subject=TalkCreator%20%3A%20retour). Pour un bug, indique ton navigateur et les étapes pour le reproduire, sans partager de contenu personnel ni d’export de projet.
+Deux chemins distincts facilitent le triage :
+
+- [Signaler une erreur](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Proposer une fonctionnalité](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Pour toute question générale ou demande de protection des données : [apps@haak3.de](mailto:apps@haak3.de).

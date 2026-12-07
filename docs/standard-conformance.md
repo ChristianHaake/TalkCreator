@@ -18,11 +18,12 @@ Reason: The operator selected German as the authoritative language for all legal
 Scope: `/agb`, `/datenschutz`, and `/impressum` for EN, FR, ES, and NL render the translated text with a localized notice stating the translation was produced with AI assistance, that the German version is authoritative, and that the text is not yet approved. Each notice links directly to the German version of the same page (`?lang=de`).
 
 Temporary or permanent: Product language policy until the operator explicitly changes it.
-Review date: 2026-12-06.
+Review date: 2026-12-07.
 
 Open release content:
 
 - Help, Examples, About, and Support are available in DE, EN, FR, ES, and NL.
+- Contact, Help, and Support are available in DE, EN, FR, ES, and NL. The contact page is a localized route rather than a Markdown content page, because it renders local brand icons with 44 x 44 CSS pixel targets.
 - All three legal routes work in each interface language, with translated text and a localized AI-translation notice outside the German locale.
 - The German terms, privacy notice, and imprint are editorial drafts pending operator review. Stage may display these drafts; production release remains blocked until approval.
 - A change to the German original requires the translations and their review status to be checked again.
@@ -37,26 +38,6 @@ Temporary or permanent:
 Review date:
 ```
 
-## Exceptions
-
-Rule: The footer should link examples, terms, privacy, imprint, help, contact, about, and internal support.
-
-Reason: The app routes contact through the support page instead of a separate contact route. The support page carries the public directory link, the mail address `apps@haak3.de`, and the error and feature reporting instructions.
-
-Scope: The footer links help, examples, about, terms, privacy, imprint, support, the repository, and the haak3 attribution. There is no separate `/kontakt` route.
-
-Temporary or permanent: Until the operator decides that a separate contact route is needed.
-Review date: 2026-12-07.
-
-Rule: Help and support should use the assigned error and feature forms where available.
-
-Reason: No separate web form is configured for this app. Both pages use the mail address `apps@haak3.de`, with a prefilled subject for error reports. The mail links contain no project content.
-
-Scope: `content/hilfe.md` and `content/unterstuetzung.md`, including the localized variants.
-
-Temporary or permanent: Until a form service is assigned.
-Review date: 2026-12-07.
-
 ## App-specific decisions
 
 - Editable project files use `.json` with `schemaVersion: 1`.
@@ -70,4 +51,6 @@ Review date: 2026-12-07.
 - Every link in the footer has a target of at least 44 × 44 CSS pixels. External links, including the attribution link to `haak3.de`, open in a new tab with `rel="noopener noreferrer"` and announce it for screen readers.
 - The pre-redesign compatible rollback source is `ddaa6b40fdc952406386cdafff46f6d39f95c80b` on `stage`; it uses the same IndexedDB key and schema-v1 JSON project format.
 - The original brand images stay outside the deployment and outside the repository root. They live in the gitignored `brand-local/` folder; the deployed logo is `public/brand/talkcreator-logo-wide.png`.
+- The contact page is its own route `/kontakt`, linked from the footer. It shows the general contact address `apps@haak3.de` and the three confirmed creator profiles (LinkedIn, Instagram, Threads) as plain external links with a local icon and a visible platform name. No social embed and no third-party asset is loaded.
+- Help and support offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries. The form links open in a new tab; the mail link stays local and carries no project content.
 - The package name is `talkcreator` and the declared license is `GPL-3.0-only`, matching the `LICENSE` file and the README.

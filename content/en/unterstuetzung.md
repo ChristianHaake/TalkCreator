@@ -14,4 +14,9 @@ No data is sent to Buy Me a Coffee while you view this page. The link goes to an
 
 ## Feedback
 
-[Report a bug or suggest a feature](mailto:apps@haak3.de?subject=TalkCreator%3A%20Feedback). For bug reports, include your browser and reproduction steps, but do not share personal conversation content or project exports.
+Two separate routes help with routing:
+
+- [Report an error](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Suggest a feature](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+For general questions and privacy enquiries: [apps@haak3.de](mailto:apps@haak3.de).

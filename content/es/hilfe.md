@@ -29,4 +29,9 @@ Para crear una copia de seguridad o cambiar de dispositivo, usa **Guardar** para
 
 ## Comentarios
 
-Envía informes de errores e ideas a [apps@haak3.de](mailto:apps@haak3.de). No compartas contenido personal de conversaciones ni exportaciones de proyectos.
+Dos vías distintas facilitan la clasificación:
+
+- [Informar de un error](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Proponer una función](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Para preguntas generales y consultas de privacidad: [apps@haak3.de](mailto:apps@haak3.de). Por favor, no compartas contenido personal de conversaciones ni exportaciones de proyectos.

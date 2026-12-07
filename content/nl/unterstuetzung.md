@@ -12,6 +12,11 @@ Bijdragen helpen bij het onderhoud, het oplossen van fouten en het testen van Ta
 
 Er worden geen gegevens naar Buy Me a Coffee verstuurd zolang je deze pagina bekijkt. De link gaat naar een externe aanbieder. Na het openen geldt het [privacybeleid van Buy Me a Coffee](https://buymeacoffee.com/privacy-policy).
 
-## Feedback
+## Terugkoppeling
 
-[Een fout melden of een functie voorstellen](mailto:apps@haak3.de?subject=TalkCreator%3A%20feedback). Vermeld bij fouten je browser en stappen om het probleem te reproduceren, maar deel geen persoonlijke gespreksinhoud of projectexports.
+Twee gescheiden routes helpen bij het doorsturen:
+
+- [Een fout melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Een functie voorstellen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Voor algemene vragen en privacyvragen: [apps@haak3.de](mailto:apps@haak3.de).

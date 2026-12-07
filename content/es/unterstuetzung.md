@@ -14,4 +14,9 @@ No se envían datos a Buy Me a Coffee mientras consultas esta página. El enlace
 
 ## Comentarios
 
-[Informar de un error o proponer una función](mailto:apps@haak3.de?subject=TalkCreator%3A%20comentarios). Si informas de un error, incluye el navegador y los pasos para reproducirlo, pero no compartas contenido personal ni exportaciones de proyectos.
+Dos vías distintas facilitan la clasificación:
+
+- [Informar de un error](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Proponer una función](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Para preguntas generales y consultas de privacidad: [apps@haak3.de](mailto:apps@haak3.de).

@@ -11,7 +11,7 @@
 
 - React 19 with TypeScript for the editable talk-canvas workflow.
 - Vite builds the static application and PWA assets.
-- React Router provides direct routes for the editor and bundled content pages.
+- React Router provides direct routes for the editor, the contact page, and the bundled content pages.
 - `idb-keyval` stores the autosaved interview project in IndexedDB.
 - `@hello-pangea/dnd` provides pointer and keyboard drag-and-drop behavior.
 - `lucide-react` provides interface icons.
@@ -24,7 +24,7 @@
 - Mobile view adds a read-only preview of the same project state; print always uses the editable document's print layout.
 - `src/shared/hooks/`: persistence and import/export hooks.
 - `src/components/layout/`: app shell, header, footer, and navigation.
-- `src/pages/`: editor home page and bundled Markdown content page.
+- `src/pages/`: editor home page, the contact page, and the bundled Markdown content page.
 - `src/i18n/`: static UI dictionaries and locale provider.
 - `content/`: German source pages plus lazy-loaded EN, FR, ES, and NL Help/About translations.
 - `scripts/`: build helpers. `ensure-deps.mjs` installs the dependencies when the checkout has none, `serve-dist.mjs` serves the built application with the production header rules for the end-to-end tests.
@@ -68,9 +68,11 @@
 
 ## Content localization
 
+- Contact is a localized route (`/kontakt`) with the general contact address `apps@haak3.de` and the confirmed creator profiles. The page renders local icons and loads no third-party asset.
 - Help and About are bundled in DE, EN, FR, ES, and NL and loaded lazily for the selected locale.
 - Terms, Privacy, and Imprint use the German source as the operator-selected authoritative version.
 - Non-German legal routes identify the article as German and show a localized authoritative-language notice.
+- Help and Support offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries.
 
 ## Deployment
 

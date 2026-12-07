@@ -29,4 +29,9 @@ Für Backups oder den Wechsel auf ein anderes Gerät nutzt du **Speichern**: Das
 
 ## Rückmeldung
 
-Fehler und Funktionsideen kannst du per E-Mail an [apps@haak3.de](mailto:apps@haak3.de) senden. Bitte teile keine persönlichen Gesprächsinhalte oder Projektexporte.
+Zwei getrennte Wege helfen bei der Weiterleitung:
+
+- [Fehler melden](https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1)
+- [Funktion vorschlagen](https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24)
+
+Für allgemeine Fragen und Datenschutzanfragen: [apps@haak3.de](mailto:apps@haak3.de). Bitte teile keine persönlichen Gesprächsinhalte oder Projektexporte.

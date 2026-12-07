@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
 });
 
-for (const route of ["/", "/hilfe", "/agb"] as const) {
+for (const route of ["/", "/hilfe", "/kontakt", "/agb"] as const) {
   test(`${route} has no automated WCAG A/AA violations`, async ({ page }) => {
     await page.goto(route);
     if (route === "/") await expect(page.getByTestId("talk-canvas")).toBeVisible();
@@ -67,6 +67,23 @@ test("the other school apps link stays visible and reachable on small screens", 
     await expect(link).toHaveAttribute("href", "https://haak3.de/apps-fur-die-schule/");
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+
+    const box = await link.boundingBox();
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
+test("the contact link stays reachable on small screens", async ({ page }) => {
+  for (const width of [320, 360]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto("/");
+
+    const link = page.getByRole("link", { name: "Kontakt" });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "/kontakt");
 
     const box = await link.boundingBox();
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);

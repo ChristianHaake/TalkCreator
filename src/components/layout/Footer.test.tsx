@@ -23,6 +23,7 @@ describe("application footer", () => {
 
     for (const [label, href] of [
       ["Hilfe", "/hilfe"],
+      ["Kontakt", "/kontakt"],
       ["Beispiele", "/beispiele"],
       ["Über", "/ueber"],
       ["AGB", "/agb"],

@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Contact page on the route `/kontakt`, linked from the footer. It shows the general contact address `apps@haak3.de` and the confirmed creator profiles (LinkedIn, Instagram, Threads) as plain external links with a local icon, a visible platform name, and a target of at least 44 by 44 CSS pixels. No social embed and no third-party asset is loaded.
+- Help and Support offer the assigned creator error form and creator feature form as two separate actions, in all five interface languages. The general contact address stays available for questions and privacy enquiries.
 - Talk canvas as the single editable document: title, target group, time budget, questions with notes and durations, backup marker, checklist and sources are edited directly in the printable plan. The separate editor and live preview were removed.
 - Keyboard alternative for the question order: each question offers "move up" and "move down" next to the drag-and-drop gesture.
 - Strict schema-v1 validation for imported project files, with confirmation before existing work is replaced, and a download path for corrupt autosave data.

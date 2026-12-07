@@ -34,6 +34,7 @@ Einsatzszenarien:
 - Markdown exportieren
 - Druck- und PDF-Ausgabe über die Browser-Druckfunktion
 - Oberfläche in Deutsch, Englisch, Französisch, Spanisch und Niederländisch
+- Kontaktseite mit Kontaktadresse und den Profilen des Erstellers
 
 ## Entwicklung
 

@@ -245,3 +245,60 @@ test("direct content routes retain the plan", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
 });
+
+test("the contact page keeps the plan and offers safe profile links", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByTestId("talk-canvas")).toBeVisible();
+  await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
+  await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor dem Kontakt");
+  await page.getByRole("button", { name: "Fertig" }).first().click();
+
+  await page.getByRole("link", { name: "Kontakt" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Kontakt" })).toBeVisible();
+
+  await page.getByRole("link", { name: "Zurück zum Editor" }).click();
+  await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Plan vor dem Kontakt");
+
+  await page.goto("/kontakt");
+  const mail = page.getByRole("link", { name: "apps@haak3.de" });
+  await expect(mail).toHaveAttribute("href", "mailto:apps@haak3.de");
+
+  for (const [name, href] of [
+    ["LinkedIn", "https://www.linkedin.com/in/christianhaake/"],
+    ["Instagram", "https://www.instagram.com/_haake/"],
+    ["Threads", "https://www.threads.com/@_haake"],
+  ]) {
+    const profile = page.getByRole("link", { name: new RegExp(name) });
+    await expect(profile).toHaveAttribute("href", href);
+    await expect(profile).toHaveAttribute("target", "_blank");
+    await expect(profile).toHaveAttribute("rel", "noopener noreferrer");
+    const box = await profile.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test("help and support offer separate error and feature forms", async ({ page }) => {
+  for (const route of ["hilfe", "unterstuetzung"]) {
+    await page.goto(`/${route}`);
+    const report = page.getByRole("link", { name: /Fehler melden/ });
+    await expect(report).toHaveAttribute(
+      "href",
+      "https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1",
+    );
+    await expect(report).toHaveAttribute("target", "_blank");
+    await expect(report).toHaveAttribute("rel", "noopener noreferrer");
+
+    const suggest = page.getByRole("link", { name: /Funktion vorschlagen/ });
+    await expect(suggest).toHaveAttribute(
+      "href",
+      "https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24",
+    );
+    await expect(suggest).toHaveAttribute("target", "_blank");
+    await expect(suggest).toHaveAttribute("rel", "noopener noreferrer");
+
+    await expect(page.getByRole("link", { name: "apps@haak3.de" })).toHaveAttribute(
+      "href",
+      "mailto:apps@haak3.de",
+    );
+  }
+});
