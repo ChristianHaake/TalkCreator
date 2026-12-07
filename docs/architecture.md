@@ -63,7 +63,7 @@
 - Core editing, autosave, import, export, and preview run in the browser.
 - User-created interview content is not sent to an application backend.
 - Production network destinations are limited to static app assets from the hosting origin plus user-initiated external links.
-- Hosting-provider request metadata may be processed by Cloudflare Pages and must be described in the privacy page before release.
+- Hosting-provider request metadata may be processed by Cloudflare Workers and must be described in the privacy page before release.
 
 ## Content localization
 
@@ -73,13 +73,14 @@
 
 ## Deployment
 
-- Cloudflare Pages static assets.
+- Cloudflare Workers static assets.
 - Production is the `talkcreator` Worker on `talkcreator.haak3.de`; its configuration lives in `wrangler.jsonc`.
 - The `stage` Worker is the separate `interviewdesigner-stage` Worker on `stage.talkcreator.haak3.de`; its configuration lives in `wrangler.stage.jsonc` and its deployment requires an authenticated operator account.
 - Build command: `npm run build`.
 - Output directory: `dist`.
 - SPA fallback: configured through `wrangler.jsonc` with `not_found_handling: single-page-application`.
-- Security headers are defined in `public/_headers`.
+- Security headers are defined in `public/_headers`. The policy allows `connect-src 'self'` and `worker-src 'self'` so the service worker can precache the app's own files; requests to foreign hosts stay blocked.
+- The end-to-end tests run against the built artifact: `scripts/serve-dist.mjs` serves `dist/` with the header rules from `dist/_headers`, so the production policy is part of the test run.
 - HTML and route fallbacks revalidate. Fingerprinted assets are cached immutably for one year.
 
 ## Decisions and exceptions

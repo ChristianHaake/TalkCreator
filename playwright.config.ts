@@ -15,7 +15,9 @@ export default defineConfig({
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
   ],
   webServer: {
-    command: "npm run dev -- --host 127.0.0.1 --port 43891 --strictPort",
+    // Serves the built artifact with the production header rules, so the
+    // tests cover the CSP and the service worker that production serves.
+    command: "node scripts/serve-dist.mjs",
     url: "http://127.0.0.1:43891",
     reuseExistingServer: false,
     timeout: 60_000,

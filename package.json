@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "test": "vitest run --exclude 'tests/e2e/**'",
-    "test:e2e": "playwright test",
+    "test:e2e": "npm run build && playwright test",
     "verify": "npm run typecheck && npm run lint && npm run test && npm run build",
     "deploy:stage": "npm run verify && npm run test:e2e && wrangler deploy -c wrangler.stage.jsonc",
     "preview": "vite preview"
