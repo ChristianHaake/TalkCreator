@@ -43,4 +43,5 @@ Review date:
 - Autosave uses IndexedDB and is treated as recovery, not as a replacement for explicit export.
 - Markdown export is one-way and intended for handout/print workflows.
 - The direct document editor remains the source of truth. Mobile preview is read-only and uses the same in-memory project state.
+- The Content Security Policy allows one static nonce for the style elements injected by the drag-and-drop library and one hash per inline style attribute of its screen-reader helpers. Inline styles stay blocked otherwise; no `unsafe-inline` is used.
 - The pre-redesign compatible rollback source is `ddaa6b40fdc952406386cdafff46f6d39f95c80b` on `stage`; it uses the same IndexedDB key and schema-v1 JSON project format.
