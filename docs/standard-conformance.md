@@ -46,4 +46,5 @@ Review date:
 - The Content Security Policy allows one static nonce for the style elements injected by the drag-and-drop library and one hash per inline style attribute of its screen-reader helpers. Inline styles stay blocked otherwise; no `unsafe-inline` is used.
 - The policy allows `connect-src 'self'` and `worker-src 'self'`. The service worker needs both to precache the app's own files; requests to foreign hosts stay blocked and the application itself makes no network requests.
 - The end-to-end tests run against the built artifact with the production header rules, so the policy and the service worker are covered by the test run.
+- Dependencies and the build output are not versioned. The build command installs the missing dependencies itself, so a clean checkout builds on the hosting provider's Linux container.
 - The pre-redesign compatible rollback source is `ddaa6b40fdc952406386cdafff46f6d39f95c80b` on `stage`; it uses the same IndexedDB key and schema-v1 JSON project format.

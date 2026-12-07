@@ -27,6 +27,7 @@
 - `src/pages/`: editor home page and bundled Markdown content page.
 - `src/i18n/`: static UI dictionaries and locale provider.
 - `content/`: German source pages plus lazy-loaded EN, FR, ES, and NL Help/About translations.
+- `scripts/`: build helpers. `ensure-deps.mjs` installs the dependencies when the checkout has none, `serve-dist.mjs` serves the built application with the production header rules for the end-to-end tests.
 
 ## State
 
@@ -76,7 +77,8 @@
 - Cloudflare Workers static assets.
 - Production is the `talkcreator` Worker on `talkcreator.haak3.de`; its configuration lives in `wrangler.jsonc`.
 - The `stage` Worker is the separate `interviewdesigner-stage` Worker on `stage.talkcreator.haak3.de`; its configuration lives in `wrangler.stage.jsonc` and its deployment requires an authenticated operator account.
-- Build command: `npm run build`.
+- Build command: `npm run build`. The `prebuild` hook installs the dependencies when the checkout has none, so the build works from a clean checkout.
+- Dependencies and the build output are not versioned; the build container installs the dependencies and writes `dist` itself.
 - Output directory: `dist`.
 - SPA fallback: configured through `wrangler.jsonc` with `not_found_handling: single-page-application`.
 - Security headers are defined in `public/_headers`. The policy allows `connect-src 'self'` and `worker-src 'self'` so the service worker can precache the app's own files; requests to foreign hosts stay blocked.
