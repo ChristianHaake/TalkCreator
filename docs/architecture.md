@@ -74,7 +74,8 @@
 ## Deployment
 
 - Cloudflare Pages static assets.
-- The `stage` Worker environment is configured for `stage.talkcreator.haak3.de`; its deployment requires an authenticated operator account.
+- Production is the `talkcreator` Worker on `talkcreator.haak3.de`; its configuration lives in `wrangler.jsonc`.
+- The `stage` Worker is the separate `interviewdesigner-stage` Worker on `stage.talkcreator.haak3.de`; its configuration lives in `wrangler.stage.jsonc` and its deployment requires an authenticated operator account.
 - Build command: `npm run build`.
 - Output directory: `dist`.
 - SPA fallback: configured through `wrangler.jsonc` with `not_found_handling: single-page-application`.
