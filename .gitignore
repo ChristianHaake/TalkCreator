@@ -17,6 +17,11 @@ playwright-report
 artifacts
 .playwright-mcp
 
+# Local brand material, kept out of the deployment
+/TalkCreator.png
+/TalkCreator - Logo auf Blau.png
+/TalkCreator - Logo auf Weiß.png
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
