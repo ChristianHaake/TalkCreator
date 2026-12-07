@@ -1,21 +1,26 @@
 # Redesign verification
 
-Scope: issue #20, local `stage` checkout and `https://stage.talkcreator.haak3.de`. The production URL was not changed.
+Scope: issue #20 and the following redesign and deployment work. Production is `https://talkcreator.haak3.de` (Worker `talkcreator`); the separate Stage Worker `interviewdesigner-stage` serves `https://stage.talkcreator.haak3.de`. The sections below are dated records; each one names the commit, Worker version, and measurement it refers to.
+
+Current verification status (2026-12-07): `npm run verify` passes with 113 unit tests, and the Playwright suite passes with 84 tests across Chromium, Firefox, and WebKit, of which 2 are skipped because Playwright does not generate PDFs outside Chromium.
 
 ## Automated checks
 
-- `npm run verify` on 2026-11-26: typecheck, lint, 107 unit/component tests, and production build passed. Vite still warns that the main JavaScript chunk exceeds 500 kB after minification.
-- `npm run test:e2e` on 2026-11-26: 64 passed, 2 PDF cases skipped. Chromium, Firefox, and WebKit covered edit, autosave reload, all five language workflows, JSON/Markdown export, valid/invalid import, corrupt-data recovery, direct content routes, keyboard dialog focus, reduced motion, automated WCAG A/AA checks on `/`, `/hilfe`, `/agb`, and widths 320, 360, 390, 768, and 1440 CSS pixels. The `/agb` route also reflows at 320 CSS pixels.
+- `npm run verify` on 2026-12-07: typecheck, lint, 113 unit/component tests, and production build passed. Vite still warns that the main JavaScript chunk exceeds 500 kB after minification.
+- `npm run test:e2e` on 2026-12-07: 84 tests across Chromium, Firefox, and WebKit, 2 PDF cases skipped because Playwright generates PDFs only in Chromium. The suite covers edit, autosave reload, all five language workflows, JSON/Markdown export, valid/invalid import, corrupt-data recovery, direct content routes, keyboard dialog focus, reduced motion, the production security headers, the service-worker precache, a drag gesture without a policy violation, automated WCAG A/AA checks on `/`, `/hilfe`, `/agb`, and widths 320, 360, 390, 768, and 1440 CSS pixels. The `/agb` route also reflows at 320 CSS pixels.
+- Earlier runs on 2026-11-26 passed with 107 unit tests and 64 browser tests; the counts above reflect the current suites.
 - A schema-v1 project containing title, partner, target time, all three question phases with notes and durations, checklist states, and a source retained those fields through JSON import, IndexedDB autosave/reload, JSON export, and Markdown export in all three browser engines.
 - CSS `zoom` emulation was inspected but is not treated as evidence of actual 200% browser zoom; that manual check remains open.
 - Chromium print test checks that the document is visible, UI actions are hidden, and A4 PDF generation succeeds. Playwright does not generate PDF in Firefox or WebKit; those two PDF assertions are skipped.
 - A generated two-page A4 PDF was inspected for reading order and clipping. Browser print dialogs and physical printers still need manual checks.
 
-## Remaining Stage acceptance
+## Remaining acceptance
+
+These gates apply to the production deployment as well; they are not Stage-only.
 
 - Use one real smartphone or tablet to repeat create, edit, language change, preview, and export. Record device, browser, and result.
 - Manually check one screenreader, visible focus throughout the core workflow, and actual 200% browser zoom. Automated keyboard dialog focus, contrast/WCAG rules, and reduced-motion checks passed; they do not replace the manual checks. Record browser and result.
-- Have the operator review and approve the German AGB, privacy notice, and imprint, including Cloudflare logging details, and review the AI-assisted EN/FR/ES/NL translations against the German original. Each legal text is visibly marked as an editorial draft on Stage. German remains the operator-selected authoritative language; the EN/FR/ES/NL legal routes now show AI-assisted translations with a localized notice that names the AI assistance, states the German version as authoritative, and links to it.
+- Have the operator review and approve the German AGB, privacy notice, and imprint, including Cloudflare logging details, and review the AI-assisted EN/FR/ES/NL translations against the German original. Each legal text is visibly marked as an editorial draft on Stage and in production. German remains the operator-selected authoritative language; the EN/FR/ES/NL legal routes show AI-assisted translations with a localized notice that names the AI assistance, states the German version as authoritative, and links to it.
 - Track the incomplete EN/FR/ES/NL legal and language acceptance separately in TalkCreator issues #21, #22, #23, and #24. Automated language paths pass in all three browser engines; operator legal approval and real-device acceptance are pending.
 - PR #19 has a documented independent Cavecrew subagent review of the `main...stage` diff: one high finding (AGB placeholder) and one low finding (40 px repository link). A product-specific AGB draft replaces the placeholder; the link is now 44 px. CI and CodeQL passed for commit `14ddcc8`. Final release still requires operator approval of the legal draft.
 

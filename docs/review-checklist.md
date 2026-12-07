@@ -8,22 +8,233 @@ Record release-specific results below.
 ## Release
 
 - Version: `0.1.0`
-- Review date: `2026-06-30`
+- Review date: `2026-12-07`
 - Reviewer: `Christian Haake`
+- Standard version: `1.1.0-draft`
+- Deployment: production Worker `talkcreator` on `https://talkcreator.haak3.de`
+- Evidence: `docs/redesign-verification.md`
 
 ## Results
 
 - [ ] Shared checklist completed.
 - [x] Automated verification passed.
-- [ ] Mobile and tablet workflow tested.
-- [ ] Import, export, reset, and recovery tested.
-- [ ] Legal and privacy content reviewed.
+- [ ] Mobile and tablet workflow tested on a real device.
+- [x] Import, export, reset, and recovery tested.
+- [ ] Legal and privacy content reviewed by the operator.
 - [x] Exceptions documented.
 
 ## Notes
 
-- `npm run verify` passed on 2026-07-01.
-- `npm test` passed with 5 schema/import tests on 2026-07-01.
-- `npm audit --omit=dev` reported 0 vulnerabilities on 2026-07-01.
-- Browser smoke passed locally for editor rendering, autosave after reload, direct content routes, and no horizontal overflow at desktop, 390px, and 320px.
-- DNS for `interviewdesigner.haak3.de` and final help/privacy/imprint/about content remain outside this repair pass.
+- `npm run verify` passed on 2026-12-07: typecheck, lint, 113 unit tests, production build.
+- `npm run test:e2e` passed on 2026-12-07: 84 Playwright tests in Chromium, Firefox, and WebKit, of which 2 are skipped because Playwright generates PDFs only in Chromium.
+- The production security headers are covered by the browser tests, because the suite runs against the built artifact with the header rules from `public/_headers`.
+- The German legal texts and the AI-assisted translations remain editorial drafts pending operator approval (issues #21 to #24).
+
+## Shared checklist
+
+The items below are the shared standard checklist of version `1.1.0-draft`. The result column records the state as of 2026-12-07.
+
+## Product
+
+- [ ] Intended users and educational purpose are explicit.
+- [ ] Core workflow works without login.
+- [ ] Empty states and recovery paths are clear.
+- [ ] Destructive actions protect existing work.
+
+## Design and responsive behavior
+
+- [ ] Semantic design tokens are used.
+- [ ] Orange action/brand roles have safe foreground contrast; any staged legacy palette is documented.
+- [ ] App logo/name lead in the header; original logos are unchanged, and the identity link preserves work.
+- [ ] Header, footer, and content pages follow the shared patterns.
+- [ ] Primary workflow works at 320px, 390px, tablet portrait, and desktop.
+- [ ] Editor and preview remain readable without horizontal page scrolling.
+- [ ] If a document canvas is used for editing, its changes share the export state, editing controls stay out of print output, and drag-and-drop has a keyboard alternative.
+- [ ] If a multi-column catalog picker is used, its columns stack on narrow screens, matches are directly reachable, and Add/Done actions remain accessible while scrolling.
+- [ ] Appearance modes, when offered, preserve contrast and visible focus.
+- [ ] Required footer links remain visible at 320px; support is a labeled orange coffee action with a 44×44px target.
+- [ ] The localized „Weitere Apps“ footer link opens the public school-app directory, has visible focus and a 44×44px target, and stays readable at 320/360px.
+- [ ] Footer includes examples when shipped, terms (AGB), privacy, imprint, help, contact, about, and internal support; no essential legal link is hidden in a menu.
+- [ ] Multiple languages use one labeled menu with full names, no flags/code-only labels and implemented translations only; missing Deutsch/English/Français/Español/Nederlands target locales are recorded as migration issues; single-language apps omit it.
+- [ ] Language selection has a 44×44px target, preserves content, updates document language, and works with blocked storage.
+
+## Accessibility
+
+- [ ] Primary workflow is keyboard operable.
+- [ ] Focus is visible and correctly restored after dialogs.
+- [ ] Controls have names, labels, and associated errors.
+- [ ] Status changes are announced.
+- [ ] Contrast, 200% zoom, and reduced motion are checked.
+- [ ] Drag-and-drop has a keyboard alternative.
+- [ ] Central action targets are at least 44×44px; buttons/links use native keyboard behavior and async actions prevent duplicate submission and expose truthful busy/result states; disabled controls retain a name and semantic disabled state.
+- [ ] Form fields have persistent visible labels and programmatically associated help/errors; rejected submission focuses the first blocking field; entered values survive validation errors; errors explain recovery without relying on color.
+- [ ] Disclosure summaries describe their content and are keyboard operable; collapsed content is absent from keyboard navigation; essential recovery/legal information is not hidden inside a disclosure.
+- [ ] Dialogs have an accessible name and visible cancel/close action, move and contain focus while open, close with Escape when safe, restore focus to the trigger, and leave work intact on cancel.
+- [ ] Status announcements do not move focus, distinguish saved/temporary/exported/loading/stale/failed states accurately, announce routine completion politely, reserve alerts for urgent errors, and avoid noisy repeated or per-keystroke announcements.
+- [ ] Editor/preview switches expose the active selection, use one project state, preserve edits, keep focus on the switch, and remove inactive view content from keyboard navigation.
+- [ ] Adopted header/footer and language controls meet the complete [component contracts](component-contracts.md) and [UI patterns](ui-patterns.md), including mobile wrapping and reachable links.
+
+## Data and privacy
+
+- [ ] Storage keys and schemas are versioned.
+- [ ] Imported data is validated before state replacement.
+- [ ] File and archive resource limits exist.
+- [ ] Failed imports preserve current work.
+- [ ] Reset and local-data behavior are documented.
+- [ ] Privacy claims match network requests and hosting analytics.
+
+## Content and legal
+
+- [ ] Help, contact, examples when shipped, about, support, terms, privacy, and imprint routes work on direct navigation.
+- [ ] Footer includes haak3 attribution and links to help, contact, examples when shipped, about, internal support, terms, privacy, and imprint.
+- [ ] Contact remains reachable at 320/360 px; navigating there and back preserves the latest edit.
+- [ ] Contact uses the correct brand profiles, visible platform labels, local icons, focus and 44×44 px targets.
+- [ ] Repository icon is present only for a confirmed public repository, with app-specific accessible name, focus/hover tooltip, 44×44px target and safe new-tab attributes.
+- [ ] Private/unverified repository URLs are omitted; shell links introduce no third-party scripts, embeds, or tracking.
+- [ ] Internal pages, return links and browser history preserve work and move/restore focus meaningfully.
+- [ ] The support page has direct navigation, a localized outbound link, and a privacy notice.
+- [ ] Support explains voluntary contributions and actual maintenance; its 44×44 px coffee action precedes non-payment feedback and identifies the external destination.
+- [ ] Donation and other external links use target="_blank" and rel="noopener noreferrer" without embeds or tracking.
+- [ ] Help and support use the assigned error/feature forms where available, plus `apps@haak3.de` for general enquiries; mail links contain no project content.
+- [ ] If Cloudflare Web Analytics is enabled, the deployed script and same-origin beacon work with the selected CSP, and every privacy translation matches production behavior.
+- [ ] Examples are identified as local samples and cannot replace recoverable work without confirmation.
+- [ ] Markdown does not render unsafe raw HTML.
+- [ ] Legal text has been reviewed by the operator.
+- [ ] Every non-German AGB, privacy and imprint page visibly identifies its AI-assisted translation, links to the authoritative German page, and has been checked against the current original and actual app behavior.
+
+## Engineering and release
+
+- [ ] Node and package-manager requirements are documented.
+- [ ] Build, test, lint, and typecheck pass.
+- [ ] Persistence, migration, invalid import, and core domain behavior are tested.
+- [ ] Multi-language apps validate translation completeness and pin locales in browser tests.
+- [ ] Primary browser workflow has automated coverage where practical.
+- [ ] Production security headers match actual runtime behavior.
+- [ ] HTML revalidates and fingerprinted assets use immutable caching.
+- [ ] README, package metadata, and the license file name the same license.
+- [ ] License and dependency licenses are compatible.
+- [ ] Standard exceptions are documented.
+- [ ] The app's conformance record names the standard version, each exception and scope, and the exact rollback build/artifact identifier with its compatible data path before release.
+- [ ] UI-only rollout retains the current persistence keys, schemas, and file formats; restore was checked against the prior compatible data path.
+
+## Creator source adoption
+
+- Verify the source revision, manifest and destination checksums. Repeat the sync and confirm an empty diff.
+- Verify local conflicts abort the entire update. Build and test from the app checkout alone.
+- Record the deployed Stage revision, app-specific acceptance checks and compatible rollback build before production.
+
+## Results per item
+
+Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL** = defect found, **N/A** = the feature does not exist in this app, **OPEN** = manual check still missing.
+
+### Product
+
+| # | Item | Result | Evidence |
+| --- | --- | --- | --- |
+| 1 | Intended users and educational purpose are explicit. | PASS | `README.md` (Zweck, Zielgruppen, Einsatzszenarien); `docs/architecture.md` (Product, Intended users) |
+| 2 | Core workflow works without login. | PASS | No account or session code exists; `src/main.tsx:16-17` routes only `/` and `/:pageId`. E2E `edits a plan, restores it, switches language, and exports JSON` |
+| 3 | Empty states and recovery paths are clear. | PASS | `src/pages/Home.tsx:52` loading state; `src/pages/Home.tsx:113` recovery actions; E2E `corrupt saved data can be downloaded and explicitly replaced` |
+| 4 | Destructive actions protect existing work. | PASS | Import requires confirmation (`src/pages/Home.tsx:206`), reset is a dialog (`src/pages/Home.tsx:145-151`); E2E `invalid import preserves work and valid import requires confirmation` |
+
+### Design and responsive behavior
+
+| # | Item | Result | Evidence |
+| --- | --- | --- | --- |
+| 5 | Semantic design tokens are used. | PASS | `src/index.css:2-28` defines the tokens; components reference `var(--…)` only |
+| 6 | Orange action/brand roles have safe foreground contrast. | PASS | Measured on the token values: `--brand` #ff9000 with `--on-brand` #24211e = 7.05:1, `--primary` #b84a00 on white = 5.23:1, on `--primary-soft` = 4.67:1, `--link` = 5.23:1, `--text-muted` = 6.57:1, `--focus` = 7.38:1, success 6.15:1, danger 6.05:1, warning 8.31:1 |
+| 7 | App logo/name lead in the header; the identity link preserves work. | PASS | `src/components/layout/Header.tsx:21-25` logo link to `/` with `id="app-home-link"`; the project state is not reset on navigation |
+| 8 | Header, footer, and content pages follow the shared patterns. | PASS | `src/components/layout/Header.tsx`, `Footer.tsx`, `src/pages/ContentPage.tsx`; contract details in `docs/standard-conformance.md` |
+| 9 | Primary workflow works at 320px, 390px, tablet portrait, and desktop. | PASS | E2E `workspace fits at ${width}px` with 320, 360, 390, 768, 1440 CSS pixels |
+| 10 | Editor and preview remain readable without horizontal page scrolling. | PASS | E2E `mobile preview keeps content and does not overflow` |
+| 11 | Document canvas: shared export state, no editing controls in print, keyboard alternative for drag-and-drop. | PASS | `src/features/canvas/TalkCanvas.tsx` is the single source; print rules in `src/index.css:117` and `src/pages/Home.module.css:338`; `TalkCanvas.tsx:291-301` provides move up/down buttons; E2E `print layout contains the document` |
+| 12 | Multi-column catalog picker. | N/A | The app has no catalog picker |
+| 13 | Appearance modes preserve contrast and visible focus. | N/A | The app offers one appearance |
+| 14 | Required footer links visible at 320px; support is a labeled orange coffee action with a 44×44px target. | PASS | `src/components/layout/Footer.module.css` `.coffeeLink` uses `var(--brand)`, `min-height: 44px`; E2E `the other school apps link stays visible and reachable on small screens` |
+| 15 | Localized „Weitere Apps“ link opens the public directory, has visible focus and a 44×44px target, readable at 320/360px. | PASS | `Footer.tsx:20-29` with `rel="noopener noreferrer"` and `target="_blank"`; measured 104×44 CSS pixels on the deployment; E2E `the other school apps link is localized in every offered language` |
+| 16 | Footer includes examples, terms, privacy, imprint, help, about, and internal support. | PARTIAL | `Footer.tsx:16-45` links help, examples, about, terms, privacy, imprint, support, and the repository. There is no separate contact page; contact runs through the support page (`content/unterstuetzung.md`) and the mail address `apps@haak3.de`. Recorded as an exception in `docs/standard-conformance.md` |
+| 17 | One labeled language menu with full names, no flags or code-only labels. | PASS | `Header.tsx:41-50` label plus `localeNames` with full names; `src/i18n/translationCompleteness.test.ts` pins all five locales |
+| 18 | Language selection has a 44×44px target, preserves content, updates document language, and works with blocked storage. | PARTIAL | `Header.module.css:125-129` min-height 44px; `src/i18n/index.tsx:50` sets `document.documentElement.lang`; content preserved per E2E `${language.locale} keeps the plan and localizes workflow and legal routes`; the localStorage write is wrapped in `try/catch` (`index.tsx:47-49`), but no automated test covers blocked storage |
+
+### Accessibility
+
+| # | Item | Result | Evidence |
+| --- | --- | --- | --- |
+| 19 | Primary workflow is keyboard operable. | PASS | `TalkCanvas.tsx:321` keyboard handler on the canvas; E2E dialog and language flows run without a pointer |
+| 20 | Focus is visible and correctly restored after dialogs. | PASS | `src/index.css:79-90` focus-visible rules; E2E `reset dialog traps focus and restores its trigger` |
+| 21 | Controls have names, labels, and associated errors. | PASS | `aria-label` on every icon control in `TalkCanvas.tsx`; E2E `${route} has no automated WCAG A/AA violations` |
+| 22 | Status changes are announced. | PASS | `src/pages/Home.tsx:101` `role="status"` (and `role="alert"` on failure); `TalkCanvas.tsx:535,830,975` `role="status"` for the limit messages |
+| 23 | Contrast, 200% zoom, and reduced motion are checked. | PARTIAL | Contrast measured per item 6 and covered by the automated WCAG checks; reduced motion covered by E2E `reduced motion shortens interface transitions` (`src/index.css:106`); actual 200% browser zoom is still a manual check |
+| 24 | Drag-and-drop has a keyboard alternative. | PASS | `TalkCanvas.tsx:283-301` move up/down buttons with accessible names |
+| 25 | Central action targets are at least 44×44px; async actions expose truthful busy/result states. | PASS | `src/features/canvas/TalkCanvas.module.css` uses min-height 44px on the action targets; `src/pages/Home.tsx:101` distinguishes saved and failed states |
+| 26 | Form fields have persistent visible labels and associated help/errors. | PASS | `TalkCanvas.tsx:561-659` labelled metadata fields; `src/pages/Home.tsx:206` import error linked via `id="project-import-error"` |
+| 27 | Disclosure summaries. | N/A | The app has no disclosure elements |
+| 28 | Dialogs have an accessible name, visible cancel action, focus trap, Escape, and focus restore. | PASS | E2E `reset dialog traps focus and restores its trigger` |
+| 29 | Status announcements do not move focus and distinguish the states accurately. | PASS | `src/pages/Home.tsx:101` uses `role="status"` for the routine state and `role="alert"` only for a failure |
+| 30 | Editor/preview switches expose the active selection and preserve edits. | PASS | `src/pages/Home.tsx:156` `role="group"` for the mobile view switch; the preview reads the same in-memory project state |
+| 31 | Header/footer and language controls meet the component contracts. | PASS | `docs/standard-conformance.md`; 44×44 measurement of every footer link on the deployment (2026-12-07) |
+
+### Data and privacy
+
+| # | Item | Result | Evidence |
+| --- | --- | --- | --- |
+| 32 | Storage keys and schemas are versioned. | PASS | `src/domain/projectSchema.ts:10-11` `PROJECT_SCHEMA_VERSION = 1`, `STORAGE_KEY = "interview-creator-session"`; legacy migration at `projectSchema.ts:426-452` |
+| 33 | Imported data is validated before state replacement. | PASS | `src/domain/projectSchema.ts:330-410`; `src/domain/projectSchema.test.ts`; E2E `schema-v1 project keeps all planning fields through import, autosave, and exports` |
+| 34 | File and archive resource limits exist. | PASS | `projectSchema.ts:12-24` limits of 512 KiB file size, 100 questions per phase, 100 checklist items, 50 sources, 5000 characters per text field |
+| 35 | Failed imports preserve current work. | PASS | E2E `invalid import preserves work and valid import requires confirmation` |
+| 36 | Reset and local-data behavior are documented. | PASS | `content/hilfe.md:21`; `docs/architecture.md` (State, Project files) |
+| 37 | Privacy claims match network requests and hosting analytics. | PASS | The application loads no analytics script and makes no request to a foreign host; E2E `loads without CSP violations and without third-party requests`; `public/_headers` limits `connect-src` and `img-src` to the own origin |
+
+### Content and legal
+
+| # | Item | Result | Evidence |
+| --- | --- | --- | --- |
+| 38 | Help, examples, about, support, terms, privacy, and imprint routes work on direct navigation. | PASS | `src/main.tsx:17` route `/:pageId`; `content/` holds the German pages and `content/en|fr|es|nl` the translations; E2E `direct content routes retain the plan` |
+| 39 | Footer includes the haak3 attribution and the legal links. | PASS | `Footer.tsx:75` attribution to `haak3.de` with `rel="noopener noreferrer"`; legal links at `Footer.tsx:33-35` |
+| 40 | Contact remains reachable at 320/360px and preserves the latest edit. | PARTIAL | Contact runs through `/unterstuetzung`, which is reachable from the footer at 320px (E2E small-screen test). There is no separate contact route |
+| 41 | Contact uses the correct brand profiles, visible platform labels, local icons, focus and 44×44px targets. | PARTIAL | `content/unterstuetzung.md` links the public directory and the mail address; no social profile icons exist in the app |
+| 42 | Repository icon only for a confirmed public repository, with accessible name, tooltip, 44×44px target, safe new-tab attributes. | PASS | The repository is public (`gh repo view` reports `visibility: PUBLIC`); `Footer.tsx:50-56` `aria-label`, tooltip, `rel="noopener noreferrer"`; `Footer.module.css` `.githubLink` 44×44px |
+| 43 | Private or unverified repository URLs are omitted; no third-party scripts, embeds, or tracking. | PASS | The footer and the pages contain only the confirmed public URL; E2E asserts no request to a foreign host |
+| 44 | Internal pages, return links, and browser history preserve work and move focus meaningfully. | PASS | E2E `direct content routes retain the plan` |
+| 45 | The support page has direct navigation, a localized outbound link, and a privacy notice. | PASS | `content/unterstuetzung.md` plus the localized variants; E2E language test covers `/unterstuetzung` |
+| 46 | Support explains voluntary contributions and actual maintenance, and the coffee action precedes non-payment feedback. | PASS | `Footer.tsx:41` coffee action before the feedback link; `content/unterstuetzung.md` |
+| 47 | Donation and other external links use `target="_blank"` and `rel="noopener noreferrer"`. | PASS | `Footer.tsx:21-27,75` |
+| 48 | Help and support use the assigned error/feature forms where available, plus `apps@haak3.de`. | PARTIAL | `content/hilfe.md:32` and `content/unterstuetzung.md:17` use `apps@haak3.de` with a prefilled subject. No separate web form is configured |
+| 49 | Cloudflare Web Analytics beacon works with the CSP and every privacy translation matches production behavior. | N/A | No analytics beacon is loaded; the policy in `public/_headers` blocks foreign origins |
+| 50 | Examples are identified as local samples and cannot replace recoverable work without confirmation. | PASS | `content/beispiele.md:3` names them as local templates; the template and reset dialogs ask for confirmation |
+| 51 | Markdown does not render unsafe raw HTML. | PASS | `src/pages/ContentPage.tsx:4` uses `react-markdown` without a raw-HTML plugin; `src/pages/ContentPage.test.tsx` covers it |
+| 52 | Legal text has been reviewed by the operator. | OPEN | The German AGB, privacy notice, and imprint are marked as editorial drafts (`content/agb.md:3`, `content/datenschutz.md:3`, `content/impressum.md:3`). Operator approval is pending in issues #21 to #24 |
+| 53 | Every non-German legal page identifies the AI-assisted translation and links to the German page. | PASS | `src/pages/ContentPage.tsx:140` links `/${pageId}?lang=de`; E2E language test checks the notice and the link |
+
+### Engineering and release
+
+| # | Item | Result | Evidence |
+| --- | --- | --- | --- |
+| 54 | Node and package-manager requirements are documented. | PASS | `README.md` (Node >=22.22.0, npm >=10), `.nvmrc` (22.22.0), `package.json` `engines.node` |
+| 55 | Build, test, lint, and typecheck pass. | PASS | `npm run verify` on 2026-12-07: typecheck, lint, 113 unit tests, production build |
+| 56 | Persistence, migration, invalid import, and core domain behavior are tested. | PASS | `src/domain/projectSchema.test.ts`, `src/features/canvas/questionMove.test.ts`, `src/shared/hooks/useProjectStorage.test.tsx`, `useSessionPersistence.test.tsx` |
+| 57 | Multi-language apps validate translation completeness and pin locales in browser tests. | PASS | `src/i18n/translationCompleteness.test.ts` (161 keys in all five locales); E2E language test for each locale |
+| 58 | Primary browser workflow has automated coverage where practical. | PASS | 84 Playwright tests in Chromium, Firefox, and WebKit; 2 skipped because Playwright generates PDFs only in Chromium |
+| 59 | Production security headers match actual runtime behavior. | PASS | `tests/e2e/security.spec.ts` runs against the built artifact with the header rules from `public/_headers` and asserts exactly one policy with `connect-src 'self'`, `worker-src 'self'`, and `X-Frame-Options: DENY` |
+| 60 | HTML revalidates and fingerprinted assets use immutable caching. | PASS | `public/_headers`: `/` and `/:page` with `max-age=0, must-revalidate`, `/assets/*` with `max-age=31536000, immutable` |
+| 61 | README, package metadata, and the license file name the same license. | PASS | `README.md` (GNU GPL v3.0 only), `package.json` `"license": "GPL-3.0-only"`, `LICENSE` file |
+| 62 | License and dependency licenses are compatible. | PASS | Every runtime dependency is permissive: Apache-2.0 (@hello-pangea/dnd, idb-keyval), ISC (lucide-react), MIT (react, react-dom, react-markdown, react-router, workbox-window). The copyleft packages in the lockfile (MPL-2.0 for axe-core and lightningcss, LGPL-3.0-or-later for sharp-libvips via wrangler, CC-BY-4.0 for caniuse-lite) are build and test tooling and are not part of the delivered application |
+| 63 | Standard exceptions are documented. | PASS | `docs/standard-conformance.md` (exceptions and app-specific decisions) |
+| 64 | The conformance record names the standard version, each exception and scope, and the exact rollback build with its compatible data path. | PASS | `docs/standard-conformance.md` names version `1.1.0-draft`, the exception with scope, and the rollback source `ddaa6b40fdc952406386cdafff46f6d39f95c80b` with the unchanged IndexedDB key and schema-v1 format; `docs/redesign-verification.md` records the deployed Worker versions |
+| 65 | UI-only rollout retains the current persistence keys, schemas, and file formats. | PASS | The redesign changed no storage key, schema version, or file format; `docs/standard-conformance.md` records this |
+
+### Creator source adoption
+
+| # | Item | Result | Evidence |
+| --- | --- | --- | --- |
+| 66 | Source revision, manifest, and destination checksums verified; local conflicts abort the update. | N/A | This repository is the application, not an adopted creator source package. The equivalent guarantee here is the green automatic build, documented in `docs/redesign-verification.md` |
+| 67 | Record the deployed Stage revision, app-specific acceptance checks, and a compatible rollback build before production. | PASS | `docs/redesign-verification.md` records the Stage version, the production version, and the immediate rollback target for each deployment |
+
+## Still open
+
+- **Manual device check (#9, #40).** One real smartphone or tablet has to repeat create, edit, language change, preview, and export. Not done.
+- **Manual assistive-technology check (#20, #23, #24).** One screen reader, visible focus through the core workflow, and actual 200% browser zoom. The automated keyboard, contrast, and reduced-motion checks do not replace this.
+- **Manual print check (#11).** Browser print dialog and physical printer. The generated A4 PDF was inspected for reading order and clipping; the physical output is not confirmed.
+- **Operator legal approval (#52).** The German AGB, privacy notice, and imprint, including the Cloudflare logging details, and the AI-assisted translations. Tracked in issues #21 to #24.
+- **Contact as a separate route (#16, #40, #41).** The app routes contact through the support page instead of a dedicated contact route. Recorded as an exception.
+- **Blocked-storage test for the language choice (#18).** The write is guarded by `try/catch`, but no automated test covers a blocked `localStorage`.
+- **Assigned error and feature forms (#48).** Only the mail address is used; no separate web form is configured.

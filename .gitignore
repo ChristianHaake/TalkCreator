@@ -16,11 +16,11 @@ playwright-report
 .wrangler
 artifacts
 .playwright-mcp
+coverage
+*.tsbuildinfo
 
-# Local brand material, kept out of the deployment
-/TalkCreator.png
-/TalkCreator - Logo auf Blau.png
-/TalkCreator - Logo auf Weiß.png
+# Local brand material, kept out of the deployment and out of the repository root
+/brand-local/
 
 # Editor directories and files
 .vscode/*

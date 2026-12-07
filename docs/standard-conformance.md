@@ -7,7 +7,7 @@ Standard version: `1.1.0-draft`
 
 The current adoption uses the Agent-Memory copy of the standard.
 
-Last reviewed: `2026-12-06`
+Last reviewed: `2026-12-07`
 
 ## Exceptions
 
@@ -37,6 +37,26 @@ Temporary or permanent:
 Review date:
 ```
 
+## Exceptions
+
+Rule: The footer should link examples, terms, privacy, imprint, help, contact, about, and internal support.
+
+Reason: The app routes contact through the support page instead of a separate contact route. The support page carries the public directory link, the mail address `apps@haak3.de`, and the error and feature reporting instructions.
+
+Scope: The footer links help, examples, about, terms, privacy, imprint, support, the repository, and the haak3 attribution. There is no separate `/kontakt` route.
+
+Temporary or permanent: Until the operator decides that a separate contact route is needed.
+Review date: 2026-12-07.
+
+Rule: Help and support should use the assigned error and feature forms where available.
+
+Reason: No separate web form is configured for this app. Both pages use the mail address `apps@haak3.de`, with a prefilled subject for error reports. The mail links contain no project content.
+
+Scope: `content/hilfe.md` and `content/unterstuetzung.md`, including the localized variants.
+
+Temporary or permanent: Until a form service is assigned.
+Review date: 2026-12-07.
+
 ## App-specific decisions
 
 - Editable project files use `.json` with `schemaVersion: 1`.
@@ -49,3 +69,5 @@ Review date:
 - Dependencies and the build output are not versioned. The build command installs the missing dependencies itself, so a clean checkout builds on the hosting provider's Linux container.
 - Every link in the footer has a target of at least 44 × 44 CSS pixels. External links, including the attribution link to `haak3.de`, open in a new tab with `rel="noopener noreferrer"` and announce it for screen readers.
 - The pre-redesign compatible rollback source is `ddaa6b40fdc952406386cdafff46f6d39f95c80b` on `stage`; it uses the same IndexedDB key and schema-v1 JSON project format.
+- The original brand images stay outside the deployment and outside the repository root. They live in the gitignored `brand-local/` folder; the deployed logo is `public/brand/talkcreator-logo-wide.png`.
+- The package name is `talkcreator` and the declared license is `GPL-3.0-only`, matching the `LICENSE` file and the README.

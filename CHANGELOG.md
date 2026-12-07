@@ -6,8 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
 ### Added
-- Initial project setup using `haak3-webapp-standard` template.
-- React, Vite, and TypeScript foundation.
-- App Shell with Header, Footer, and Design Tokens.
-- Markdown rendering for static content pages (Hilfe, Über, Datenschutz, Impressum).
+- Talk canvas as the single editable document: title, target group, time budget, questions with notes and durations, backup marker, checklist and sources are edited directly in the printable plan. The separate editor and live preview were removed.
+- Keyboard alternative for the question order: each question offers "move up" and "move down" next to the drag-and-drop gesture.
+- Strict schema-v1 validation for imported project files, with confirmation before existing work is replaced, and a download path for corrupt autosave data.
+- Markdown export of the complete plan and JSON import/export of project files.
+- Interface in German, English, French, Spanish and Dutch, including localized help and about pages and AI-assisted translations of the legal pages with a notice that names the German version as authoritative.
+- Localized "Weitere Apps" footer link to the public school-app directory.
+- PWA installability with an offline-capable service worker.
+
+### Changed
+- Deployment split into a production Worker (`talkcreator`, `talkcreator.haak3.de`, `wrangler.jsonc`) and a separate Stage Worker (`interviewdesigner-stage`, `stage.talkcreator.haak3.de`, `wrangler.stage.jsonc`).
+- Build and test pipeline: `npm run verify` bundles typecheck, lint, unit tests and the production build; `npm run test:e2e` builds first and runs the browser tests against the built artifact with the production header rules.
+- Dependencies and the build output are no longer versioned. The `prebuild` hook `scripts/ensure-deps.mjs` installs missing dependencies, so a clean checkout builds on the hosting provider's container.
+- Node is pinned to 22.22.0 via `.nvmrc`, matching `engines.node`.
+- Package metadata renamed from `interviewdesigner` to `talkcreator`; the license is declared as `GPL-3.0-only`.
+- Documentation brought in line with the current state: README, architecture, standard conformance, review checklist, verification record and changelog.
+
+### Fixed
+- Content Security Policy: the drag-and-drop library injects style elements and sets inline styles on its screen-reader helpers. The policy now uses a static nonce plus `unsafe-hashes` with two measured hashes instead of blocking the library or allowing `style-src 'unsafe-inline'`.
+- Service worker installation: `connect-src 'none'` blocked the precache and `worker-src` was missing, so the worker never installed. The policy now allows `connect-src 'self'` and `worker-src 'self'`; requests to foreign hosts stay blocked.
+- Automatic Cloudflare build: the versioned dependency tree was 384 packages behind the lockfile and missing the test packages, so `tsc -b` failed. The build bootstraps its dependencies and succeeds on the hosting container.
+- Footer links have a target of at least 44 x 44 CSS pixels; the attribution link to `haak3.de` opens in a new tab with `rel="noopener noreferrer"` and announces the new tab for screen readers.

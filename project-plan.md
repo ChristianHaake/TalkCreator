@@ -36,7 +36,7 @@ Eine flache Struktur für die Sprachdateien hält den Code simpel und performant
 
 ```json
 {
-  "app_title": "InterviewCreator",
+  "app_title": "TalkCreator",
   "project_name_label": "Projekttitel",
   "interviewee_label": "Interviewpartner",
   "add_question_btn": "Neue Frage hinzufügen",
@@ -51,7 +51,7 @@ Eine flache Struktur für die Sprachdateien hält den Code simpel und performant
 
 ```json
 {
-  "app_title": "InterviewCreator",
+  "app_title": "TalkCreator",
   "project_name_label": "Project Title",
   "interviewee_label": "Interviewee",
   "add_question_btn": "Add new question",

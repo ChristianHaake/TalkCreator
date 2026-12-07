@@ -1,25 +1,25 @@
 # TalkCreator
 
-Planungswerkzeug fuer strukturierte Gespraeche — Interviews, Debatten, Podcasts oder Unterricht.
+Planungswerkzeug für strukturierte Gespräche — Interviews, Debatten, Podcasts oder Unterricht.
 
-Live application: [https://talkcreator.haak3.de](https://talkcreator.haak3.de) (Rename ausstehend; Cloudflare-Projekt derzeit `interviewdesigner`)
+Live-Anwendung: [https://talkcreator.haak3.de](https://talkcreator.haak3.de) (Produktions-Worker `talkcreator`; der Stage-Worker trägt noch den alten Namen `interviewdesigner-stage`)
 
-## Purpose
+## Zweck
 
-TalkCreator ist eine React-basierte Webanwendung, mit der Schuelerinnen und Schueler sowie Lehrkraefte strukturierte Gespraeche vorbereiten koennen: Einstieg, Hauptteil und Schluss mit Zeitbudget, Checkliste und Quellen, am Ende ausgedruckt als Leitfaden.
+TalkCreator ist eine React-basierte Webanwendung, mit der Schülerinnen und Schüler sowie Lehrkräfte strukturierte Gespräche vorbereiten können: Einstieg, Hauptteil und Schluss mit Zeitbudget, Checkliste und Quellen, am Ende ausgedruckt als Leitfaden.
 
 Zielgruppen:
 
-- Schuelerinnen und Schueler
-- Lehrkraefte
+- Schülerinnen und Schüler
+- Lehrkräfte
 - Medienschaffende
 
 Einsatzszenarien:
 
 - Interviews (Podcasts, Reportagen, Zeitzeugen, Expert:innen)
 - Debatten und Diskussionen
-- Unterrichtsgespraeche und forschendes Lernen
-- Pitches und Projektpraesentationen
+- Unterrichtsgespräche und forschendes Lernen
+- Pitches und Projektpräsentationen
 
 ## Features
 
@@ -28,16 +28,18 @@ Einsatzszenarien:
 - Fragen mit Notizen, Dauer und Backup-Markierung pflegen
 - Vorbereitung per Checkliste planen
 - Checkliste, Quellen und Referenzen im selben Dokument bearbeiten
+- Sortierung per Drag-and-drop oder per Pfeiltasten
 - Lokale Autospeicherung im Browser
 - JSON-Projektdateien importieren und exportieren
 - Markdown exportieren
-- Druck- und PDF-Ausgabe ueber die Browser-Druckfunktion
+- Druck- und PDF-Ausgabe über die Browser-Druckfunktion
+- Oberfläche in Deutsch, Englisch, Französisch, Spanisch und Niederländisch
 
-## Development
+## Entwicklung
 
-Requirements:
+Voraussetzungen:
 
-- Node.js `>=22.22.0`
+- Node.js `>=22.22.0` (siehe `.nvmrc`)
 - npm `>=10`
 
 Setup:
@@ -49,21 +51,31 @@ npm run dev
 
 Scripts:
 
-- `npm run dev` - start development server
-- `npm run build` - build for production
-- `npm run typecheck` - run TypeScript type checking
-- `npm run lint` - run oxlint
-- `npm test` - run automated tests
-- `npm run test:e2e` - run Chromium, Firefox, and WebKit browser workflows (install browsers with `npx playwright install` first)
-- `npm run verify` - run typecheck, lint, tests, and production build
-- `npm run deploy:stage` - verify, run browser tests, and deploy the static build to the configured Stage Worker (requires `npx wrangler login`)
+- `npm run dev` - Entwicklungsserver starten
+- `npm run build` - Produktions-Build
+- `npm run typecheck` - TypeScript-Typprüfung
+- `npm run lint` - oxlint
+- `npm test` - automatisierte Tests (Vitest)
+- `npm run test:e2e` - Browser-Workflows in Chromium, Firefox und WebKit gegen das Build-Artefakt (Browser vorher mit `npx playwright install` installieren)
+- `npm run verify` - Typprüfung, Lint, Tests und Produktions-Build
+- `npm run deploy:stage` - prüfen, Browser-Tests ausführen und den Build auf den konfigurierten Stage-Worker ausliefern (erfordert `npx wrangler login`)
+
+Die Abhängigkeiten und das Build-Ergebnis werden nicht versioniert. Der `prebuild`-Hook `scripts/ensure-deps.mjs` installiert die Abhängigkeiten, wenn der Checkout keine enthält, sodass ein sauberer Checkout auf dem Linux-Container des Hosting-Anbieters baut.
 
 ## haak3 Standard
 
-Standard version: `1.0.0-draft`
+Standardversion: `1.1.0-draft`
 
-This app follows the [haak3 Web App Standard](https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps). The private repository requires access permission. See [docs/standard-conformance.md](docs/standard-conformance.md) for local conformance notes.
+Diese App folgt dem [haak3 Web App Standard](https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps). Das private Repository erfordert eine Zugriffsberechtigung. Die lokalen Konformitätsnotizen stehen in [docs/standard-conformance.md](docs/standard-conformance.md), die Architektur in [docs/architecture.md](docs/architecture.md).
 
-## License
+## Dokumentation
 
-GNU General Public License v3.0 only. See [LICENSE](LICENSE) for details.
+- [docs/architecture.md](docs/architecture.md) - Produkt, Stack, Zustand, Datenformat und Deployment
+- [docs/standard-conformance.md](docs/standard-conformance.md) - Standardversion, Ausnahmen und app-spezifische Entscheidungen
+- [docs/review-checklist.md](docs/review-checklist.md) - Release-Checkliste mit den Ergebnissen der letzten Prüfung
+- [docs/redesign-verification.md](docs/redesign-verification.md) - Verifikationsnachweise des Redesigns und der Deployments
+- [docs/project-plan.md](docs/project-plan.md) - Umsetzungsplan mit User Stories
+
+## Lizenz
+
+GNU General Public License v3.0 only. Siehe [LICENSE](LICENSE) für Details.
