@@ -42,6 +42,9 @@ describe("application footer", () => {
     expect(repository).toHaveAttribute("href", "https://github.com/ChristianHaake/TalkCreator");
     expect(repository).toHaveAttribute("target", "_blank");
     expect(repository).toHaveAttribute("rel", "noopener noreferrer");
-    expect(screen.getByRole("link", { name: "haak3" })).toHaveAttribute("href", "https://haak3.de/");
+    const attribution = screen.getByRole("link", { name: /^haak3/ });
+    expect(attribution).toHaveAttribute("href", "https://haak3.de/");
+    expect(attribution).toHaveAttribute("target", "_blank");
+    expect(attribution).toHaveAttribute("rel", "noopener noreferrer");
   });
 });

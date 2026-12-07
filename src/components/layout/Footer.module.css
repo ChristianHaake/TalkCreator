@@ -21,7 +21,14 @@
   text-align: center;
 }
 
-.attribution a { color: var(--text-muted); }
+.attribution a {
+  color: var(--text-muted);
+  display: inline-block;
+  min-width: 44px;
+  min-height: 44px;
+  line-height: 44px;
+  text-align: center;
+}
 
 .localNotice {
   font-size: 0.875rem;
@@ -65,8 +72,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--text-muted);
   font-size: 0.875rem;
   transition: color 0.15s ease;
@@ -89,8 +96,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   color: var(--text-muted);
   font-size: 0.875rem;
   transition: color 0.15s ease;

@@ -85,5 +85,12 @@ Fully accepted languages: **0 of 5** until the operator and manual-device gates 
 - Result: commit `5f6a641` built green within 48 seconds and published version `64618a77-7dab-446c-852c-b6e959fe6d31` with 100 percent traffic. The live site serves `assets/index-ChBiKM6v.js`. The previous version `568fadb8-892f-4937-b6e1-18a4eeb258f7` remains the rollback target.
 - Live verification on 2026-12-07 in Chromium, Firefox and WebKit: the editor renders, the autosave status shows "Lokal gespeichert", the language switch to English works, the service worker registers with 24 to 41 cache entries, the JSON export downloads, the legal route renders, and there is no console error, no policy violation and no request to a foreign host.
 - Still manual: the stage worker `interviewdesigner-stage` is deployed with `npm run deploy:stage`; the git integration only builds the production service.
+## Footer links and repository cleanup on 2026-12-07
+
+- The attribution link "haak3" in the footer now opens in a new tab with `rel="noopener noreferrer"` and announces the new tab for screen readers, like every other external link. The navigation, legal, and attribution links in the footer have a target of at least 44 × 44 CSS pixels; before, the text links measured 40 × 40.
+- Measured on the stage deployment (version `543b38a9-e985-4f59-a03d-2c60c6fe22fd`) in Chromium: every link in the footer is at least 44 × 44 CSS pixels, and there is no horizontal overflow at 320 CSS pixels.
+- Repository cleanup: the three unreferenced logo images in the repository root (`TalkCreator.png`, `TalkCreator - Logo auf Blau.png`, `TalkCreator - Logo auf Weiß.png`, about 3.7 MB) and the `.playwright-mcp` directory with a 9.1 MB browser extension and two page snapshots are no longer versioned. `.playwright-mcp` is listed in `.gitignore`; the logo files remain available locally as brand material.
+- `npm run verify` (113 unit tests) and the Playwright suite (79 passed, 2 skipped) are green after the change.
+
 
 

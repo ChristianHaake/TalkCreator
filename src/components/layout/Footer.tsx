@@ -70,7 +70,13 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <p className={styles.attribution}>{t("footer.madeBy")} <a href="https://haak3.de/">haak3</a></p>
+      <p className={styles.attribution}>
+        {t("footer.madeBy")}{" "}
+        <a href="https://haak3.de/" rel="noopener noreferrer" target="_blank">
+          haak3
+          <span className="visually-hidden"> {t("content.opensNewTab")}</span>
+        </a>
+      </p>
     </footer>
   );
 }

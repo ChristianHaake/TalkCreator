@@ -15,6 +15,7 @@ playwright-report
 *.local
 .wrangler
 artifacts
+.playwright-mcp
 
 # Editor directories and files
 .vscode/*
