@@ -3,6 +3,10 @@
   "name": "talkcreator",
   "account_id": "61b8f620d91231592cb7cded73f0dc46",
   "compatibility_date": "2026-06-25",
+  "build": {
+    "command": "npm run build",
+    "cwd": "."
+  },
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
