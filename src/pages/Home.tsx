@@ -11,6 +11,7 @@ import { TalkPreview } from "../features/canvas/TalkPreview";
 import { moveQuestionWithAnnouncement } from "../features/canvas/questionMove";
 import { TemplatePicker } from "../features/templates/TemplatePicker";
 import { useTranslation } from "../i18n";
+import { STYLE_NONCE } from "../shared/csp";
 import { useProjectStorage } from "../shared/hooks/useProjectStorage";
 import { useSessionPersistence } from "../shared/hooks/useSessionPersistence";
 import styles from "./Home.module.css";
@@ -170,7 +171,7 @@ export function Home() {
         </div>
 
         <div className={`${styles.canvasStage} ${mobileView === "preview" ? styles.editorHiddenOnMobile : ""}`}>
-          <DragDropContext key={canvasRevision} onDragEnd={handleDragEnd}>
+          <DragDropContext key={canvasRevision} nonce={STYLE_NONCE} onDragEnd={handleDragEnd}>
             <TalkCanvas state={state} onChange={setState} />
           </DragDropContext>
         </div>
