@@ -63,6 +63,52 @@ test("loads without CSP violations and without third-party requests", async ({ p
   expect(foreign).toEqual([]);
 });
 
+test("drag-and-drop updates the library styles without a policy violation", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", (message) => {
+    if (/Content Security Policy/i.test(message.text())) violations.push(message.text());
+  });
+
+  await page.goto("/");
+  await expect(page.getByTestId("talk-canvas")).toBeVisible();
+
+  const handle = page.getByRole("button", { name: /^Element 1 verschieben/ }).last();
+  await handle.scrollIntoViewIfNeeded();
+  const box = await handle.boundingBox();
+  const target = page.getByRole("button", { name: /^Element 2 bearbeiten/ }).last();
+  await target.scrollIntoViewIfNeeded();
+  const targetBox = await target.boundingBox();
+  expect(box).not.toBeNull();
+  expect(targetBox).not.toBeNull();
+
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  await page.mouse.down();
+  for (let step = 1; step <= 10; step += 1) {
+    await page.mouse.move(
+      box!.x + box!.width / 2 + ((targetBox!.x + targetBox!.width / 2 - box!.x - box!.width / 2) * step) / 10,
+      box!.y + box!.height / 2 + ((targetBox!.y + targetBox!.height / 2 - box!.y - box!.height / 2) * step) / 10,
+    );
+    await page.waitForTimeout(40);
+  }
+  await page.waitForTimeout(200);
+
+  const state = await page.evaluate(() => {
+    const dynamic = document.querySelector<HTMLStyleElement>("style[data-rfd-dynamic]");
+    const clone = [...document.querySelectorAll<HTMLElement>("body *")].find((element) =>
+      (element.getAttribute("style") ?? "").includes("position: fixed"),
+    );
+    return {
+      rules: dynamic?.sheet ? dynamic.sheet.cssRules.length : 0,
+      transform: clone ? getComputedStyle(clone).transform : null,
+    };
+  });
+  await page.mouse.up();
+
+  expect(violations).toEqual([]);
+  expect(state.rules).toBeGreaterThan(1);
+  expect(state.transform).not.toBe("none");
+});
+
 test("registers the service worker and fills the precache", async ({ page }) => {
   await page.goto("/");
   const supported = await page.evaluate(() => "serviceWorker" in navigator);

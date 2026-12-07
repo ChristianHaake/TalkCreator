@@ -91,6 +91,12 @@ Fully accepted languages: **0 of 5** until the operator and manual-device gates 
 - Measured on the stage deployment (version `543b38a9-e985-4f59-a03d-2c60c6fe22fd`) in Chromium: every link in the footer is at least 44 × 44 CSS pixels, and there is no horizontal overflow at 320 CSS pixels.
 - Repository cleanup: the three unreferenced logo images in the repository root (`TalkCreator.png`, `TalkCreator - Logo auf Blau.png`, `TalkCreator - Logo auf Weiß.png`, about 3.7 MB) and the `.playwright-mcp` directory with a 9.1 MB browser extension and two page snapshots are no longer versioned. `.playwright-mcp` is listed in `.gitignore`; the logo files remain available locally as brand material.
 - `npm run verify` (113 unit tests) and the Playwright suite (79 passed, 2 skipped) are green after the change.
+## Drag-and-drop styles under the policy (2026-12-07)
+
+- Issue #43 reported that Safari logged "Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive" while a card was dragged or the impulse list was opened. The report came from the click test of the review phase, which ran against the state before the policy change of commit `6ae1a7b`. At that time the policy allowed `style-src 'self'` without a nonce, so the style elements that the drag-and-drop library injects were blocked.
+- With the nonce in place the report does not occur. Measured on production and stage on 2026-12-07 in Chromium, Firefox and WebKit: the injected style elements carry the nonce, their rules are parsed (one rule while idle, three rules during a drag), the dragged element receives its position and transform, and the console stays free of policy messages. A full session over all routes with editing, moving, deleting, dragging, the impulse list, the template dialog, both exports, both import paths, a reload and the mobile view produced no policy violation in any browser.
+- The behaviour is now covered by a test: `tests/e2e/security.spec.ts` performs a real drag gesture and asserts that no policy violation is logged, that the dynamic style element of the library has been updated, and that the dragged element received its transform. The test runs in Chromium, Firefox and WebKit.
+
 
 
 
