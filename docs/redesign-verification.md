@@ -146,3 +146,21 @@ An additional isolated Chromium smoke session directly on Stage confirmed:
 - **No observed JavaScript errors, CSP violations or foreign-host requests** during that normal workflow. The deliberate blocked-storage tests above intentionally exercise storage failures and are not represented as a clean-console baseline.
 
 No source fix was needed after the live checks. Production remains unchanged. Real-device touch, screenreader, actual 200% zoom, physical printing, human translation review and operator legal approval remain open; browser automation does not replace those gates.
+
+## New start, menu and language selection (2026-12-08)
+
+### Implementation and code review
+
+The approved start mockup is implemented as the root route. Four formats create blank plans with a localized preparation checklist. A sample is loaded only through an explicit example action. Existing browser projects appear as a resume card. `/plan` is the editor route; an empty editor visit returns to the start screen. Logo, content pages and start navigation keep the session provider and its pending autosave alive. Opening a file, selecting a new format or loading a sample cannot replace existing work without confirmation.
+
+The header keeps the existing logo and adds a native disclosure menu and native flag selection. Menu dismissal covers Escape, outside pointer interaction, focus leaving and route changes. Full language names remain accessible and each option declares its language. The operator-requested flags are a documented exception in `standard-conformance.md`.
+
+A focused persistence review confirmed the first explicit save and the unavailable-storage write guard. The start page deliberately shares the single-app-tab lock so its resume/replacement decision stays consistent. The message now names TalkCreator, including an empty first tab. Corrupt storage without tab coordination retains its temporary-session warning after explicit recovery. A UI review found and resolved missing route focus and the destructive style for replacement confirmation. Focused blank-title editing is preserved; returning content pages can restore their original navigation link.
+
+### Conformance and usability review
+
+The implementation uses the existing stack, tokens, logo, editor, import validation and confirmation dialog, with no added dependency or data-format change. Help describes the new entry flow in all five languages. Desktop and 320px mobile screenshots were inspected against the mockup: readable entry explanation, four format actions, separate file/example actions and the compact menu. Automated keyboard, language, contrast and reflow checks supplement this inspection. The earlier manual-device, screenreader, actual zoom, physical printing and operator-content approvals remain open.
+
+### Local verification
+
+Typecheck and lint pass. The final unit run passes **150 tests** across 12 files, including blank format creation, no first-visit autosave, explicit first save and temporary recovery. Production build passes; existing bundle-size and Browserslist age notices remain. Complete browser and deployment evidence follows below.

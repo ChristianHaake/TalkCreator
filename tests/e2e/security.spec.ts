@@ -1,3 +1,4 @@
+import { openEditor } from "./helpers";
 import http from "node:http";
 import { expect, test } from "@playwright/test";
 
@@ -69,7 +70,7 @@ test("drag-and-drop updates the library styles without a policy violation", asyn
     if (/Content Security Policy/i.test(message.text())) violations.push(message.text());
   });
 
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
 
   const handle = page.getByRole("button", { name: /^Element 1 verschieben/ }).last();
@@ -110,7 +111,8 @@ test("drag-and-drop updates the library styles without a policy violation", asyn
 });
 
 test("registers the service worker and fills the precache", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
+  await expect(page.getByText("Lokal gespeichert", { exact: true })).toBeVisible();
   const supported = await page.evaluate(() => "serviceWorker" in navigator);
   test.skip(!supported, "browser does not support service workers");
 
@@ -143,7 +145,7 @@ test("registers the service worker and fills the precache", async ({ page }) => 
     await page.reload();
     await expect(page.getByTestId("talk-canvas")).toBeVisible();
     await page.getByRole("combobox").selectOption("fr");
-    await page.getByRole("link", { name: "Aide", exact: true }).click();
+    await page.locator("footer").getByRole("link", { name: "Aide", exact: true }).click();
     await expect(page).toHaveURL(/\/hilfe$/);
     await expect(page.getByRole("heading", { level: 1, name: "Aide", exact: true })).toBeVisible();
     await expect(page.locator("article[lang]")).toHaveAttribute("lang", "fr");

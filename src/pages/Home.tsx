@@ -1,15 +1,17 @@
 import { DragDropContext } from "@hello-pangea/dnd";
 import type { DropResult, ResponderProvided } from "@hello-pangea/dnd";
-import { FileDown, FileUp, LayoutTemplate, Printer, RotateCcw } from "lucide-react";
-import { useRef, useState } from "react";
+import { ArrowLeft, FileDown, FileUp, LayoutTemplate, Printer, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { ConfirmDialog } from "../components/ui/ConfirmDialog";
 import { MAX_QUESTIONS_PER_PHASE } from "../domain/projectSchema";
-import { createProjectFromTemplate, type TemplateId } from "../domain/templates";
+import { createBlankProject, createProjectFromTemplate, type TemplateId } from "../domain/templates";
 import type { InterviewPhases } from "../domain/types";
 import { TalkCanvas } from "../features/canvas/TalkCanvas";
 import { TalkPreview } from "../features/canvas/TalkPreview";
 import { moveQuestionWithAnnouncement } from "../features/canvas/questionMove";
 import { TemplatePicker } from "../features/templates/TemplatePicker";
+import { StartScreen } from "../features/start/StartScreen";
 import { useTranslation } from "../i18n";
 import { STYLE_NONCE } from "../shared/csp";
 import { useProjectStorage } from "../shared/hooks/useProjectStorage";
@@ -28,12 +30,30 @@ export function Home() {
     downloadRecovery, recoverWithFreshProject,
   } = useSession();
   const { t, locale } = useTranslation();
+  const navigate = useNavigate();
+  const isEditor = useLocation().pathname === "/plan";
   const [canvasRevision, setCanvasRevision] = useState(0);
   const [resetOpen, setResetOpen] = useState(false);
   const [recoveryResetOpen, setRecoveryResetOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [mobileView, setMobileView] = useState<"edit" | "preview">("edit");
-  const [pendingTemplate, setPendingTemplate] = useState<TemplateId | null>(null);
+  const [pendingTemplate, setPendingTemplate] = useState<{ id: TemplateId; example: boolean } | null>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  const ready = storageStatus !== "loading" && storageStatus !== "locked" && recovery?.kind !== "corrupt";
+  const hasProject = Boolean(state);
+  useEffect(() => {
+    if (!ready) return;
+    const frame = requestAnimationFrame(() => {
+      // Content pages restore their opening header/footer link on return.
+      const focused = document.activeElement;
+      if (focused && focused !== document.body && !pageRef.current?.contains(focused)) return;
+      const target = pageRef.current?.querySelector<HTMLElement>(isEditor
+        ? '[data-testid="talk-canvas"] input, [data-testid="talk-canvas"] h1 button'
+        : "#start-heading");
+      target?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isEditor, ready, hasProject, canvasRevision]);
   const configInputRef = useRef<HTMLInputElement>(null);
   const {
     handleDownload,
@@ -46,6 +66,7 @@ export function Home() {
   } = useProjectStorage(state, (next) => {
     applyProject(next);
     setCanvasRevision((revision) => revision + 1);
+    navigate("/plan");
   });
 
   if (storageStatus === "locked") {
@@ -56,21 +77,36 @@ export function Home() {
       </div>
     </div>;
   }
-  if (!state) {
+  if (!state && isEditor && storageStatus === "loading") {
     return <div className={styles.loadingState}>{t("home.loadingProject")}</div>;
   }
 
   const corruptStorage = recovery?.kind === "corrupt";
+  if (!state && isEditor && storageStatus !== "loading" && !corruptStorage) {
+    return <Navigate to="/" replace />;
+  }
+
+  const openProject = (id: TemplateId, example: boolean) => {
+    applyProject(example ? createProjectFromTemplate(id, locale) : createBlankProject(id, locale));
+    setCanvasRevision((revision) => revision + 1);
+    setMobileView("edit");
+    navigate("/plan");
+  };
+
+  const requestProject = (id: TemplateId, example: boolean) => {
+    if (state || corruptStorage) setPendingTemplate({ id, example });
+    else openProject(id, example);
+  };
 
   const confirmTemplate = () => {
     if (pendingTemplate) {
-      applyProject(createProjectFromTemplate(pendingTemplate, locale));
-      setCanvasRevision((revision) => revision + 1);
+      openProject(pendingTemplate.id, pendingTemplate.example);
     }
     setPendingTemplate(null);
   };
 
   const handleDragEnd = (result: DropResult, provided: ResponderProvided) => {
+    if (!state) return;
     if (!result.destination) return;
 
     const sourcePhase = droppablePhase[result.source.droppableId];
@@ -105,8 +141,8 @@ export function Home() {
   };
 
   return (
-    <div className={styles.container}>
-      <div className={styles.storageStatus} role={storageStatus === "failed" ? "alert" : "status"}>
+    <div ref={pageRef} className={isEditor || corruptStorage ? styles.container : styles.startContainer}>
+      {(state || recovery) && <div className={styles.storageStatus} role={storageStatus === "failed" ? "alert" : "status"}>
         {recovery?.kind === "unavailable"
           ? t("storage.temporarySession")
           : corruptStorage
@@ -116,7 +152,7 @@ export function Home() {
               : storageStatus === "failed"
                 ? t("storage.saveFailed")
                 : t("storage.saveSaved")}
-      </div>
+      </div>}
       {corruptStorage && (
         <div className={styles.recoveryActions}>
           <button type="button" onClick={downloadRecovery}>{t("storage.downloadRecovery")}</button>
@@ -133,7 +169,19 @@ export function Home() {
         tabIndex={-1}
         type="file"
       />
-      {!corruptStorage && <>
+      {!isEditor && !corruptStorage && <>
+        {storageStatus === "loading" && <p className={styles.startLoading} role="status">{t("home.loadingProject")}</p>}
+        <StartScreen
+          project={state}
+          busy={storageStatus === "loading"}
+          onSelectFormat={(id) => requestProject(id, false)}
+          onExample={() => requestProject("podcast", true)}
+          onOpenProject={() => configInputRef.current?.click()}
+          onResume={() => navigate("/plan")}
+        />
+      </>}
+      {isEditor && state && !corruptStorage && <>
+      <Link to="/" className={styles.startLink}><ArrowLeft size={17} aria-hidden="true" />{t("header.start")}</Link>
       <div className={styles.actionBar}>
         <div className={styles.actionGroup}>
           <span>{t("home.project")}</span>
@@ -185,6 +233,7 @@ export function Home() {
           <div>
             <span className={styles.panelKicker}>{t("home.canvasTitle")}</span>
             <h2>{t("home.canvasDescription")}</h2>
+            <p className={styles.editorHint}>{t("start.editorHint")}</p>
           </div>
           <div className={styles.headingActions}>
             <button
@@ -239,7 +288,7 @@ export function Home() {
 
       </>}
 
-      {importError && corruptStorage && (
+      {importError && (corruptStorage || !isEditor) && (
         <p className={styles.importError} id="project-import-error" role="alert">{importError}</p>
       )}
 
@@ -247,7 +296,7 @@ export function Home() {
         <TemplatePicker
           onSelect={(id) => {
             setPickerOpen(false);
-            setPendingTemplate(id);
+            requestProject(id, true);
           }}
           onClose={() => setPickerOpen(false)}
         />
@@ -255,9 +304,10 @@ export function Home() {
 
       {pendingTemplate && (
         <ConfirmDialog
-          title={t("templates.overwriteTitle")}
+          title={t(pendingTemplate.example ? "templates.overwriteTitle" : "start.replaceTitle")}
           message={t("templates.overwriteMessage")}
-          confirmLabel={t("templates.overwriteConfirm")}
+          confirmLabel={t(pendingTemplate.example ? "templates.overwriteConfirm" : "start.newStart")}
+          danger
           onConfirm={confirmTemplate}
           onCancel={() => setPendingTemplate(null)}
         />
@@ -266,7 +316,7 @@ export function Home() {
       {pendingImport && (
         <ConfirmDialog
           title={t("storage.importTitle")}
-          message={t("storage.importMessage")}
+          message={t(state || corruptStorage ? "storage.importMessage" : "start.importMessage")}
           confirmLabel={t("storage.importConfirm")}
           danger
           onConfirm={confirmImport}
@@ -298,6 +348,7 @@ export function Home() {
           onConfirm={() => {
             recoverWithFreshProject();
             setRecoveryResetOpen(false);
+            navigate("/plan");
           }}
           onCancel={() => setRecoveryResetOpen(false)}
         />

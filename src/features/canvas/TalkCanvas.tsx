@@ -65,7 +65,7 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
   const { t, locale } = useTranslation();
   const [pendingDelete, setPendingDelete] = useState<(() => void) | null>(null);
   const [moveAnnouncement, setMoveAnnouncement] = useState({ text: "", sequence: 0 });
-  const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [activeKey, setActiveKey] = useState<string | null>(state.title.trim() ? null : metadataTitleKey);
   const [restoreFocusKey, setRestoreFocusKey] = useState<string | null>(null);
   const [showImpulses, setShowImpulses] = useState<Record<PhaseKey, boolean>>({
     intro: false,

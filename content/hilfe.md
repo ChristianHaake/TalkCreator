@@ -6,7 +6,7 @@ TalkCreator hilft dir, Gesprächsleitfäden zu planen — für Interviews, Podca
 
 ## Schnellstart
 
-1. **Projekt anlegen:** Klicke Titel und Zielgruppe bzw. Beteiligte direkt im Dokument an. Beim ersten Start ist ein ausgefülltes Podcastbeispiel geladen, das du bearbeiten kannst.
+1. **Format wählen:** Wähle auf der Startseite Interview, Podcast, Debatte oder Unterrichtsgespräch. Dein neuer Plan beginnt ohne Beispielfragen; trage zuerst den Titel ein. Ein vorhandener Plan lässt sich über **Weiterarbeiten** fortsetzen. **Beispiel ansehen** öffnet nur auf Wunsch einen ausgefüllten Plan.
 2. **Elemente bearbeiten:** Ergänze Fragen oder Aufgaben in Einstieg, Hauptteil und Abschluss sowie Notizen, Dauer und „Optional / Backup“. Die Pfeilknöpfe sortieren innerhalb einer Phase. Am Griff kannst du Elemente ziehen oder mit Leertaste und Pfeiltasten auch zwischen Phasen verschieben.
 3. **Ergebnis nutzen:** Das Dokument zeigt deinen Leitfaden. Die Aktionen oberhalb des Dokuments bieten **Speichern**, **Export (MD)** und **Drucken / PDF**. Auf schmalen Bildschirmen kannst du zusätzlich die schreibgeschützte **Vorschau** öffnen.
 

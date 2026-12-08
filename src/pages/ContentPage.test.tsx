@@ -5,6 +5,7 @@ import { Link, MemoryRouter, Route, Routes } from "react-router";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import type { Locale } from "../domain/types";
+import { SessionProvider } from "../shared/SessionProvider";
 import { LocaleProvider } from "../i18n";
 import { ContentPage } from "./ContentPage";
 import { Header } from "../components/layout/Header";
@@ -43,9 +44,9 @@ function renderContentPage(locale: Locale, pageId: string) {
   return render(
     <LocaleProvider>
       <MemoryRouter initialEntries={[`/${pageId}`]}>
-        <Routes>
+        <SessionProvider><Routes>
           <Route path="/:pageId" element={<ContentPage />} />
-        </Routes>
+        </Routes></SessionProvider>
       </MemoryRouter>
     </LocaleProvider>,
   );
@@ -112,9 +113,9 @@ describe("localized content pages", () => {
     render(
       <LocaleProvider>
         <MemoryRouter initialEntries={["/agb?lang=de"]}>
-          <Routes>
+          <SessionProvider><Routes>
             <Route path="/:pageId" element={<ContentPage />} />
-          </Routes>
+          </Routes></SessionProvider>
         </MemoryRouter>
       </LocaleProvider>,
     );
@@ -155,9 +156,9 @@ describe("localized content pages", () => {
       <LocaleProvider>
         <MemoryRouter initialEntries={["/agb?lang=de"]}>
           <Header />
-          <Routes>
+          <SessionProvider><Routes>
             <Route path="/:pageId" element={<ContentPage />} />
-          </Routes>
+          </Routes></SessionProvider>
         </MemoryRouter>
       </LocaleProvider>,
     );
@@ -186,10 +187,10 @@ describe("localized content pages", () => {
       <LocaleProvider>
         <MemoryRouter initialEntries={["/"]}>
           <Link to="/hilfe">Open help</Link>
-          <Routes>
+          <SessionProvider><Routes>
             <Route path="/" element={<h1>Editor</h1>} />
             <Route path="/:pageId" element={<ContentPage />} />
-          </Routes>
+          </Routes></SessionProvider>
         </MemoryRouter>
       </LocaleProvider>,
     );
@@ -200,7 +201,7 @@ describe("localized content pages", () => {
     const heading = await screen.findByRole("heading", { level: 1, name: "Help" });
     await waitFor(() => expect(document.activeElement).toBe(heading));
 
-    fireEvent.click(screen.getByRole("link", { name: "Back to editor" }));
+    fireEvent.click(screen.getByRole("link", { name: "Start" }));
     await waitFor(() => expect(document.activeElement).toBe(openingLink));
   });
 

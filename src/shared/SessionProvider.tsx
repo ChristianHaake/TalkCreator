@@ -7,9 +7,9 @@ const SessionContext = createContext<ReturnType<typeof useSessionPersistence> | 
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const [started, setStarted] = useState(pathname === "/");
+  const [started, setStarted] = useState(pathname === "/" || pathname === "/plan");
   useEffect(() => {
-    if (pathname === "/") setStarted(true);
+    if (pathname === "/" || pathname === "/plan") setStarted(true);
   }, [pathname]);
   const session = useSessionPersistence(started);
   return <SessionContext.Provider value={session}>{children}</SessionContext.Provider>;

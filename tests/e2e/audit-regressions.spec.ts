@@ -1,3 +1,4 @@
+import { openEditor } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -6,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("long and multiline content reflows in editor, preview, and print", async ({ page, browserName }) => {
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   const project = {
     schemaVersion: 1, id: "long-project", title: "A".repeat(200), partner: "B".repeat(200), target_minutes: 10,
@@ -45,7 +46,7 @@ test("long and multiline content reflows in editor, preview, and print", async (
 });
 
 test("deletion preserves work on cancel and keyboard reordering preserves focus", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
   const main = page.getByTestId("talk-canvas").locator("section").filter({ has: page.getByRole("heading", { name: "Hauptteil / Erarbeitung", exact: true }) });
   const textBefore = await main.locator("article").first().textContent();
   await main.getByRole("button", { name: "Element 1 löschen", exact: true }).click();
@@ -78,13 +79,13 @@ test("content-only tabs do not block editing and blocked locale storage stays us
   await page.goto("/kontakt");
   await expect(page.getByRole("heading", { name: "Kontakt", exact: true })).toBeVisible();
   const editor = await context.newPage();
-  await editor.goto("/");
+  await openEditor(editor);
   await expect(editor.getByTestId("talk-canvas")).toBeVisible();
   await editor.close();
   await page.addInitScript(() => {
     Object.defineProperty(window, "localStorage", { get() { throw new DOMException("Blocked", "SecurityError"); } });
   });
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.getByRole("combobox").selectOption("fr");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");

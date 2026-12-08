@@ -239,3 +239,7 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 - **Operator legal approval (#52).** The German AGB, privacy notice, and imprint, including the Cloudflare logging details, and the AI-assisted translations. Tracked in issues #21 to #24.
 - **Human translation acceptance (#53).** Technical notices and route behavior pass; this is not a linguistic or legal approval.
 - **Production correction deployment (#67).** Stage verification passed; production and operator release gates remain pending. Older open app versions do not participate in the new lock; close or reload old tabs when switching to the corrected build.
+
+## New start/header review (2026-12-08)
+
+Relevant sections were rechecked for the new entry flow: header identity/navigation, language accessibility, destructive replacement, first-visit persistence, retained internal navigation, imported files, narrow-screen reflow, keyboard focus and complete translations. The user-requested flag selection is an explicit exception to the language-name-only standard. No storage key, schema or dependency changed. Current automated counts and Stage evidence are in `redesign-verification.md`, under “New start, menu and language selection”. The manual/operator items above remain open.

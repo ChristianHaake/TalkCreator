@@ -5,7 +5,7 @@ import type { InterviewState } from "../../domain/types";
 import { get, set, del } from "idb-keyval";
 import { useTranslation } from "../../i18n";
 
-export type StorageStatus = "loading" | "pending" | "saved" | "failed" | "locked";
+export type StorageStatus = "loading" | "empty" | "pending" | "saved" | "failed" | "locked";
 export type StorageRecovery = { kind: "corrupt" } | { kind: "unavailable" };
 
 function withFreshMetadata(state: InterviewState): InterviewState {
@@ -41,6 +41,7 @@ export function useSessionPersistence(enabled = true) {
   const persistInitialRef = useRef(false);
   const storageQueueRef = useRef<Promise<void>>(Promise.resolve());
   const ownsEditorLockRef = useRef(false);
+  const storageUnavailableRef = useRef(false);
 
   const pristineRef = useRef(false);
   const prevLocaleRef = useRef(locale);
@@ -65,29 +66,36 @@ export function useSessionPersistence(enabled = true) {
               writesAllowedRef.current = ownsEditorLockRef.current;
               setStateRaw(result.state);
               setStorageStatus(ownsEditorLockRef.current ? "saved" : "failed");
-              if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
+              if (!ownsEditorLockRef.current) {
+                storageUnavailableRef.current = true;
+                setRecovery({ kind: "unavailable" });
+              }
             }
           } else if (active) {
+            storageUnavailableRef.current = !ownsEditorLockRef.current;
             recoveryPayloadRef.current = stored;
             writesAllowedRef.current = false;
             setRecovery({ kind: "corrupt" });
-            setStateRaw(createDefaultInterviewState(localeRef.current));
+            setStateRaw(null);
             setStorageStatus("failed");
           }
         } else if (active) {
-          pristineRef.current = true;
+          pristineRef.current = false;
           writesAllowedRef.current = ownsEditorLockRef.current;
-          persistInitialRef.current = ownsEditorLockRef.current;
-          setStateRaw(createDefaultInterviewState(localeRef.current));
-          setStorageStatus(ownsEditorLockRef.current ? "pending" : "failed");
-          if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
+          setStateRaw(null);
+          setStorageStatus(ownsEditorLockRef.current ? "empty" : "failed");
+          if (!ownsEditorLockRef.current) {
+            storageUnavailableRef.current = true;
+            setRecovery({ kind: "unavailable" });
+          }
         }
       } catch (err) {
         console.error("Failed to load state", err);
         if (active) {
           writesAllowedRef.current = false;
+          storageUnavailableRef.current = true;
           setRecovery({ kind: "unavailable" });
-          setStateRaw(createDefaultInterviewState(localeRef.current));
+          setStateRaw(null);
           setStorageStatus("failed");
         }
       }
@@ -140,18 +148,18 @@ export function useSessionPersistence(enabled = true) {
     pristineRef.current = false;
     dirtyRef.current = null;
     recoveryPayloadRef.current = undefined;
-    setRecovery(null);
-    writesAllowedRef.current = ownsEditorLockRef.current;
-    if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
+    setRecovery(storageUnavailableRef.current ? { kind: "unavailable" } : null);
+    writesAllowedRef.current = ownsEditorLockRef.current && !storageUnavailableRef.current;
+    if (!hydratedRef.current) persistInitialRef.current = true;
     setStateRaw(next);
   }, []);
 
   const recoverWithFreshProject = useCallback(() => {
     dirtyRef.current = null;
     recoveryPayloadRef.current = undefined;
-    setRecovery(null);
-    writesAllowedRef.current = ownsEditorLockRef.current;
-    if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
+    setRecovery(storageUnavailableRef.current ? { kind: "unavailable" } : null);
+    writesAllowedRef.current = ownsEditorLockRef.current && !storageUnavailableRef.current;
+    if (!hydratedRef.current) persistInitialRef.current = true;
     pristineRef.current = true;
     setStateRaw(createDefaultInterviewState(localeRef.current));
   }, []);
@@ -228,17 +236,18 @@ export function useSessionPersistence(enabled = true) {
     dirtyRef.current = null;
     const version = ++saveVersionRef.current;
     setStorageStatus("pending");
-    if (ownsEditorLockRef.current) void enqueueStorageOperation(() => del(STORAGE_KEY)).catch((err) => {
+    if (ownsEditorLockRef.current && !storageUnavailableRef.current) void enqueueStorageOperation(() => del(STORAGE_KEY)).catch((err) => {
       console.error("Failed to clear saved state", err);
       if (version === saveVersionRef.current) setStorageStatus("failed");
     });
-    if (ownsEditorLockRef.current) {
+    if (ownsEditorLockRef.current && !storageUnavailableRef.current) {
       try { localStorage.removeItem(STORAGE_KEY); } catch (err) { console.error("Failed to clear legacy state", err); }
     }
     recoveryPayloadRef.current = undefined;
     setRecovery(null);
-    writesAllowedRef.current = ownsEditorLockRef.current;
-    if (!ownsEditorLockRef.current) {
+    writesAllowedRef.current = ownsEditorLockRef.current && !storageUnavailableRef.current;
+    if (!hydratedRef.current) persistInitialRef.current = true;
+    if (!writesAllowedRef.current) {
       setRecovery({ kind: "unavailable" });
       setStorageStatus("failed");
     }

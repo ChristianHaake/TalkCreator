@@ -1,44 +1,42 @@
 .header {
-  background-color: var(--surface);
+  position: relative;
+  z-index: 10;
+  padding: 0.65rem 1.5rem;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 1rem 1.5rem;
+}
+
+.container,
+.brand,
+.controls {
+  display: flex;
+  align-items: center;
+  min-width: 0;
 }
 
 .container {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   max-width: 1200px;
   margin: 0 auto;
   gap: 1rem;
-  min-width: 0;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
   gap: 1rem;
-  min-width: 0;
 }
 
 .logo {
   display: inline-flex;
-  align-items: center;
-  min-height: 40px;
   flex-shrink: 0;
-}
-
-.logo:hover {
-  text-decoration: none;
+  align-items: center;
+  min-height: 44px;
 }
 
 .logoImage {
   display: block;
   width: auto;
-  height: 58px;
+  height: 48px;
   object-fit: contain;
-  border-radius: var(--radius-sm);
-  transition: opacity 0.15s ease;
 }
 
 .logo:hover .logoImage {
@@ -46,72 +44,27 @@
 }
 
 .tagline {
+  display: none;
+  max-width: 19rem;
   color: var(--text-muted);
   font-size: 0.875rem;
-  display: none;
-}
-
-@media (min-width: 901px) {
-  .tagline {
-    display: inline;
-  }
 }
 
 .controls {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  min-width: 0;
+  flex-shrink: 0;
+  gap: 0.75rem;
 }
 
 .privacyIndicator {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.25rem 0.65rem;
   color: var(--success);
-  font-size: 0.875rem;
-  font-weight: 500;
-  background-color: var(--success-soft);
-  padding: 0.25rem 0.75rem;
+  background: var(--success-soft);
   border-radius: var(--radius-lg);
-  min-height: 40px;
-}
-
-@media (max-width: 600px) {
-  .container {
-    gap: 0.5rem;
-    flex-wrap: wrap;
-  }
-
-  .controls {
-    width: 100%;
-    gap: 0.5rem;
-    justify-content: space-between;
-  }
-}
-
-@media (max-width: 450px) {
-  .header {
-    padding: 0.875rem 0.75rem;
-  }
-
-  .logo {
-    min-height: 44px;
-  }
-
-  .logoImage {
-    height: 44px;
-  }
-
-  .privacyIndicator span {
-    display: none;
-  }
-  .privacyIndicator {
-    min-width: 44px;
-    min-height: 44px;
-    justify-content: center;
-    padding: 0.25rem 0.5rem;
-  }
+  font-size: 0.875rem;
 }
 
 .languageControl {
@@ -123,14 +76,130 @@
 }
 
 .languageSelect {
-  min-width: 132px;
+  width: 68px;
   min-height: 44px;
-  padding: 0.4rem 2rem 0.4rem 0.65rem;
+  padding: 0.4rem;
+  color: var(--text);
+  background: var(--surface);
   border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--text);
   font: inherit;
+  font-size: 1.15rem;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 0.65rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  list-style: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.closeIcon,
+.menu[open] .openIcon {
+  display: none;
+}
+
+.menu[open] .closeIcon {
+  display: block;
+}
+
+.menu nav {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(19rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  padding: 0.4rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-medium);
+}
+
+.menu nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+
+.menu nav a:hover {
+  background: var(--primary-soft);
+}
+
+.menu nav a svg {
+  flex: none;
+}
+
+@media (min-width: 1100px) {
+  .tagline {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  .privacyIndicator {
+    justify-content: center;
+    width: 44px;
+    padding: 0.25rem;
+  }
+
+  .privacyIndicator span,
+  .languageLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .container,
+  .controls {
+    gap: 0.5rem;
+  }
+
+  .logoImage {
+    height: 44px;
+  }
+
+  .menuLabel {
+    display: none;
+  }
 }
 
 @media print {

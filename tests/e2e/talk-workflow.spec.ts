@@ -1,3 +1,4 @@
+import { openEditor } from "./helpers";
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -9,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("edits a plan, restores it, switches language, and exports JSON", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Gespräch über Energie");
@@ -44,7 +45,7 @@ const languageCases = [
 
 for (const language of languageCases) {
   test(`${language.locale} keeps the plan and localizes workflow and legal routes`, async ({ page }) => {
-    await page.goto("/");
+    await openEditor(page);
     await expect(page.getByTestId("talk-canvas")).toBeVisible();
     await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
     await page.getByRole("textbox", { name: "Projekttitel" }).fill("Sprachtest");
@@ -90,14 +91,14 @@ for (const language of languageCases) {
         await expect(page.getByRole("link", { name: language.germanLink! })).toHaveAttribute("href", `/${route}?lang=de`);
       }
     }
-    await page.goto("/");
+    await openEditor(page);
     await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Sprachtest");
   });
 }
 
 test("mobile preview keeps content and does not overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Vorschau Test");
@@ -116,14 +117,14 @@ test("mobile preview keeps content and does not overflow", async ({ page }) => {
 for (const width of [360, 390, 768, 1440]) {
   test(`workspace fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto("/");
+    await openEditor(page);
     await expect(page.getByTestId("talk-canvas")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }
 
 test("invalid import preserves work and valid import requires confirmation", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
   const title = page.getByTestId("talk-canvas").locator("h1").first();
   await expect(title).toBeVisible();
   const original = await title.textContent();
@@ -151,7 +152,7 @@ test("invalid import preserves work and valid import requires confirmation", asy
 });
 
 test("schema-v1 project keeps all planning fields through import, autosave, and exports", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   const initialDownload = page.waitForEvent("download");
   await page.getByRole("button", { name: "Speichern" }).click();
@@ -219,7 +220,7 @@ test("corrupt saved data can be downloaded and explicitly replaced", async ({ pa
 
 test("print layout contains the document", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "PDF output is available in Playwright Chromium");
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.emulateMedia({ media: "print" });
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
@@ -230,30 +231,30 @@ test("print layout contains the document", async ({ page, browserName }) => {
 });
 
 test("direct content routes retain the plan", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor Seitenwechsel");
   await page.getByRole("button", { name: "Fertig" }).first().click();
-  await page.getByRole("link", { name: "Hilfe" }).click();
+  await page.locator("footer").getByRole("link", { name: "Hilfe", exact: true }).click();
   await page.getByRole("link", { name: "Zurück zum Editor" }).click();
   await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Plan vor Seitenwechsel");
   for (const route of ["hilfe", "beispiele", "ueber", "unterstuetzung", "agb", "datenschutz", "impressum"]) {
     await page.goto(`/${route}`);
     await expect(page.locator("article h1")).toBeVisible();
   }
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
 });
 
 test("the contact page keeps the plan and offers safe profile links", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor dem Kontakt");
   await page.getByRole("button", { name: "Fertig" }).first().click();
 
-  await page.getByRole("link", { name: "Kontakt" }).click();
+  await page.locator("footer").getByRole("link", { name: "Kontakt", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Kontakt" })).toBeVisible();
 
   await page.getByRole("link", { name: "Zurück zum Editor" }).click();

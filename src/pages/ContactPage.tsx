@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactElement } from "react";
 import { Link } from "react-router";
 import { AtSign, ArrowLeft, ExternalLink, Mail } from "lucide-react";
 import { useTranslation } from "../i18n";
+import { useSession } from "../shared/SessionProvider";
 import styles from "./ContactPage.module.css";
 
 type IconProps = { size: number };
@@ -43,6 +44,7 @@ const profiles: Profile[] = [
 ];
 
 export function ContactPage() {
+  const { state } = useSession();
   const { t } = useTranslation();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(
@@ -66,9 +68,9 @@ export function ContactPage() {
   return (
     <div className={styles.container}>
       <div className={styles.backLink}>
-        <Link to="/" onClick={restoreFocusAfterReturn}>
+        <Link to={state ? "/plan" : "/"} onClick={restoreFocusAfterReturn}>
           <ArrowLeft size={16} />
-          {t("content.backToEditor")}
+          {t(state ? "content.backToEditor" : "header.start")}
         </Link>
       </div>
 

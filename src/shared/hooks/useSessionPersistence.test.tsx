@@ -135,10 +135,22 @@ describe("useSessionPersistence recovery and status", () => {
     expect(localStorage.removeItem).not.toHaveBeenCalled();
   });
 
+  it("keeps recovery from corrupt storage temporary without tab coordination", async () => {
+    vi.stubGlobal("navigator", { language: "en" });
+    storage.get.mockResolvedValue("{broken");
+    renderHarness();
+    await waitFor(() => expect(screen.getByLabelText("recovery")).toHaveTextContent("corrupt"));
+    await act(async () => { screen.getByRole("button", { name: "Start fresh" }).click(); });
+    expect(screen.getByLabelText("recovery")).toHaveTextContent("unavailable");
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 1100)));
+    expect(storage.set).not.toHaveBeenCalled();
+    expect(storage.del).not.toHaveBeenCalled();
+  });
+
   it.each([null, false, 0, ""])("preserves a malformed stored value (%s)", async (stored) => {
     storage.get.mockResolvedValue(stored);
     renderHarness();
-    expect(await screen.findByLabelText("recovery")).toHaveTextContent("corrupt");
+    await waitFor(() => expect(screen.getByLabelText("recovery")).toHaveTextContent("corrupt"));
     expect(storage.set).not.toHaveBeenCalled();
   });
 
@@ -148,7 +160,7 @@ describe("useSessionPersistence recovery and status", () => {
     storage.set.mockResolvedValue(undefined);
     renderHarness();
 
-    expect(await screen.findByLabelText("recovery")).toHaveTextContent("corrupt");
+    await waitFor(() => expect(screen.getByLabelText("recovery")).toHaveTextContent("corrupt"));
     expect(screen.getByLabelText("storage status")).toHaveTextContent("failed");
     await act(async () => new Promise((resolve) => setTimeout(resolve, 1100)));
     expect(storage.set).not.toHaveBeenCalled();
@@ -162,16 +174,26 @@ describe("useSessionPersistence recovery and status", () => {
     storage.get.mockRejectedValue(new Error("IndexedDB blocked"));
     renderHarness();
 
-    expect(await screen.findByLabelText("recovery")).toHaveTextContent("unavailable");
+    await waitFor(() => expect(screen.getByLabelText("recovery")).toHaveTextContent("unavailable"));
     expect(screen.getByLabelText("storage status")).toHaveTextContent("failed");
+    expect(storage.set).not.toHaveBeenCalled();
+    await act(async () => { screen.getByRole("button", { name: "Import" }).click(); });
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 1100)));
+    expect(screen.getByLabelText("state")).toHaveTextContent("Imported project");
+    expect(screen.getByLabelText("recovery")).toHaveTextContent("unavailable");
     expect(storage.set).not.toHaveBeenCalled();
   });
 
-  it("keeps a new empty project pending until its first save completes", async () => {
+  it("leaves the first visit empty and saves only an explicit project choice", async () => {
     const firstSave = deferred<void>();
     storage.set.mockReturnValue(firstSave.promise);
     renderHarness();
-    expect(await screen.findByLabelText("storage status")).toHaveTextContent("pending");
+    await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("empty"));
+    expect(screen.getByLabelText("state")).toBeEmptyDOMElement();
+    await act(async () => new Promise((resolve) => setTimeout(resolve, 1100)));
+    expect(storage.set).not.toHaveBeenCalled();
+    await act(async () => { screen.getByRole("button", { name: "Import" }).click(); });
+    expect(screen.getByLabelText("storage status")).toHaveTextContent("pending");
     await waitFor(() => expect(storage.set).toHaveBeenCalledTimes(1), { timeout: 3000 });
     expect(screen.getByLabelText("storage status")).toHaveTextContent("pending");
     await act(async () => { firstSave.resolve(); });
@@ -197,7 +219,7 @@ describe("useSessionPersistence recovery and status", () => {
       clear: vi.fn(),
     });
     renderHarness();
-    expect(await screen.findByLabelText("state")).toHaveTextContent("Legacy project");
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Legacy project"));
     expect(screen.getByLabelText("recovery")).toHaveTextContent("none");
   });
 
@@ -205,8 +227,8 @@ describe("useSessionPersistence recovery and status", () => {
     storage.get.mockResolvedValue(undefined);
     storage.set.mockRejectedValue(new Error("quota exceeded"));
     renderHarness();
-    expect(await screen.findByLabelText("state")).not.toBeEmptyDOMElement();
-    await act(async () => { screen.getByRole("button", { name: "Edit" }).click(); });
+    await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("empty"));
+    await act(async () => { screen.getByRole("button", { name: "Import" }).click(); });
     await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("failed"), { timeout: 3000 });
   });
 
@@ -216,7 +238,7 @@ describe("useSessionPersistence recovery and status", () => {
     const newestWrite = deferred<void>();
     storage.set.mockImplementationOnce(() => firstWrite.promise).mockImplementationOnce(() => newestWrite.promise);
     renderHarness();
-    expect(await screen.findByLabelText("state")).toHaveTextContent("Saved project");
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Saved project"));
 
     await act(async () => { screen.getByRole("button", { name: "Edit" }).click(); });
     await waitFor(() => expect(storage.set).toHaveBeenCalledTimes(1), { timeout: 3000 });
@@ -237,7 +259,7 @@ describe("useSessionPersistence recovery and status", () => {
     const deletion = deferred<void>();
     storage.del.mockReturnValue(deletion.promise);
     renderHarness();
-    expect(await screen.findByLabelText("state")).toHaveTextContent("Saved project");
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Saved project"));
 
     await act(async () => { screen.getByRole("button", { name: "Clear" }).click(); });
     expect(storage.del).toHaveBeenCalledTimes(1);

@@ -9,7 +9,7 @@ import { Header } from "./Header";
 afterEach(() => cleanup());
 
 describe("language selection", () => {
-  it("shows full locale names and remains usable when localStorage is blocked", () => {
+  it("shows flags with accessible full locale names and remains usable when localStorage is blocked", () => {
     Object.defineProperty(window, "localStorage", {
       configurable: true,
       value: {
@@ -26,8 +26,10 @@ describe("language selection", () => {
 
     const select = screen.getByRole("combobox", { name: "Select language" });
     expect(Array.from((select as HTMLSelectElement).options).map((option) => option.textContent)).toEqual([
-      "Deutsch", "English", "Français", "Español", "Nederlands",
+      "🇩🇪", "🇬🇧", "🇫🇷", "🇪🇸", "🇳🇱",
     ]);
+
+    expect(screen.getByRole("option", { name: "Français" })).toHaveAttribute("lang", "fr");
 
     fireEvent.change(select, { target: { value: "fr" } });
 

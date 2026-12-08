@@ -2,6 +2,19 @@ import type { InterviewPhases, InterviewState, Locale, Question } from "./types"
 
 export type TemplateId = "podcast" | "interview" | "debate" | "lesson";
 
+/** A new plan has a useful preparation checklist, but no fictional interview content. */
+export function createBlankProject(templateId: TemplateId, locale: Locale): InterviewState {
+  return {
+    ...createProjectFromTemplate(templateId, locale),
+    title: "",
+    partner: "",
+    phases: { intro: [], main: [], outro: [] },
+    sources: [],
+    total_estimated_time: 0,
+    target_minutes: undefined,
+  };
+}
+
 export const TEMPLATE_IDS: TemplateId[] = ["podcast", "interview", "debate", "lesson"];
 
 type TemplateElement = {

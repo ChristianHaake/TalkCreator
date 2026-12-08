@@ -31,8 +31,10 @@
 
 ## State
 
-- `SessionProvider` owns `useSessionPersistence` above the routes. It starts when the editor is first opened and retains temporary work while visiting internal content pages. Content-only tabs do not acquire an editor lock.
+- `SessionProvider` owns `useSessionPersistence` above the routes. It starts when `/` (start) or `/plan` (editor) is first opened and retains temporary work while visiting internal content pages. Content-only tabs do not acquire an editor lock.
 - One editor per origin holds the exclusive Web Lock `talkcreator-project-editor`. A second editor explains the lock and offers reopening after the owner closes. Without Web Locks, editing remains temporary and never writes or deletes the shared project. Queued writes finish before the lock is released on React unmount.
+- A fresh visit keeps project state null and writes nothing. Format selection creates a blank plan with a localized preparation checklist; samples require explicit selection. The first explicit project is autosaved. `/` offers resume; `/plan` redirects to `/` when no plan exists. Logo and internal navigation retain provider state. Replacement requires confirmation.
+- The exclusive lock also covers the start page to keep its resume state and replacement decisions consistent with the single autosave slot; the lock message therefore names the app rather than claiming a plan exists.
 - The canvas owns one transient editing target. It is not persisted and resets after import, reset, or template selection.
 - Project autosave is stored in IndexedDB under `interview-creator-session`.
 - Failed writes are shown to the user. Invalid saved data is retained for download until a fresh project or valid import is explicitly confirmed.

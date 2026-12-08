@@ -1,3 +1,4 @@
+import { openEditor } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -5,10 +6,12 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
 });
 
-for (const route of ["/", "/hilfe", "/kontakt", "/agb"] as const) {
+for (const route of ["/", "/plan", "/hilfe", "/kontakt", "/agb"] as const) {
   test(`${route} has no automated WCAG A/AA violations`, async ({ page }) => {
-    await page.goto(route);
-    if (route === "/") await expect(page.getByTestId("talk-canvas")).toBeVisible();
+    if (route === "/plan") await openEditor(page);
+    else await page.goto(route);
+    if (route === "/") await expect(page.getByTestId("start-screen")).toBeVisible();
+    else if (route === "/plan") await expect(page.getByTestId("talk-canvas")).toBeVisible();
     else await expect(page.locator("article h1")).toBeVisible();
 
     const result = await new AxeBuilder({ page })
@@ -23,7 +26,7 @@ for (const route of ["/", "/hilfe", "/kontakt", "/agb"] as const) {
 }
 
 test("reset dialog traps focus and restores its trigger", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   const reset = page.getByRole("button", { name: "Podcastbeispiel wiederherstellen" });
   await reset.focus();
@@ -42,7 +45,7 @@ test("reset dialog traps focus and restores its trigger", async ({ page }) => {
 
 test("reduced motion shortens interface transitions", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   const duration = await page.locator('footer a[href*="github.com"]').evaluate((link) =>
     getComputedStyle(link).transitionDuration,
@@ -60,9 +63,9 @@ test("legal content reflows at 320 CSS pixels", async ({ page }) => {
 test("the other school apps link stays visible and reachable on small screens", async ({ page }) => {
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 720 });
-    await page.goto("/");
+    await openEditor(page);
 
-    const link = page.getByRole("link", { name: /Weitere Apps/ });
+    const link = page.locator("footer").getByRole("link", { name: /Weitere Apps/ });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "https://haak3.de/apps-fur-die-schule/");
     await expect(link).toHaveAttribute("target", "_blank");
@@ -79,9 +82,9 @@ test("the other school apps link stays visible and reachable on small screens", 
 test("the contact link stays reachable on small screens", async ({ page }) => {
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 720 });
-    await page.goto("/");
+    await openEditor(page);
 
-    const link = page.getByRole("link", { name: "Kontakt" });
+    const link = page.locator("footer").getByRole("link", { name: "Kontakt", exact: true });
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute("href", "/kontakt");
 
@@ -94,7 +97,7 @@ test("the contact link stays reachable on small screens", async ({ page }) => {
 });
 
 test("the other school apps link is localized in every offered language", async ({ page }) => {
-  await page.goto("/");
+  await openEditor(page);
 
   for (const [locale, label] of [
     ["de", "Weitere Apps"],
@@ -105,7 +108,7 @@ test("the other school apps link is localized in every offered language", async 
   ] as const) {
     await page.getByRole("combobox").selectOption(locale);
     await expect(page.locator("html")).toHaveAttribute("lang", locale);
-    await expect(page.getByRole("link", { name: new RegExp(label) })).toHaveAttribute(
+    await expect(page.locator("footer").getByRole("link", { name: new RegExp(label) })).toHaveAttribute(
       "href",
       "https://haak3.de/apps-fur-die-schule/",
     );

@@ -38,6 +38,14 @@ Temporary or permanent:
 Review date:
 ```
 
+### User-approved flag selection
+
+Rule: The shared standard specifies language names without flags.
+Reason: The operator explicitly requested and approved the mockup with flags.
+Scope: The header uses a native select with country flags for DE/EN/FR/ES/NL. Full language names remain accessible option labels and options carry their language attributes. Flags represent the offered interface choices, not all countries where a language is spoken.
+Temporary or permanent: Deliberate product exception until the operator changes it.
+Review date: 2026-12-08.
+
 ## App-specific decisions
 
 - Editable project files use `.json` with `schemaVersion: 1`.

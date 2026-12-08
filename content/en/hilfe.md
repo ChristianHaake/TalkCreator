@@ -6,7 +6,7 @@ TalkCreator helps you plan structured conversation guides for interviews, podcas
 
 ## Quick start
 
-1. **Set up the project:** Click the title and target group or participants directly in the document. On first use, a filled podcast example is loaded for you to edit.
+1. **Choose a format:** Select interview, podcast, debate or classroom discussion on the start page. Your new plan has no example questions; enter its title first. Resume an existing plan with **Continue working**. **View example** opens a filled plan only when selected.
 2. **Edit items:** Add questions or tasks to the introduction, main section and conclusion, with notes, duration and an “Optional / Backup” marker. The arrow buttons reorder within a phase. Drag the handle, or use Space and arrow keys on it, to move items between phases.
 3. **Use the result:** The document shows your guide. The actions above it offer **Save**, **Export (MD)** and **Print / PDF**. On narrow screens, you can also open the read-only **Preview**.
 

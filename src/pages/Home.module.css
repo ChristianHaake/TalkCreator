@@ -9,6 +9,34 @@
   margin: 0 auto;
 }
 
+.startContainer {
+  width: 100%;
+  min-width: 0;
+}
+
+.startContainer > .storageStatus,
+.startLoading {
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: 1rem auto 0;
+}
+
+.startLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  min-height: 44px;
+  margin-bottom: 0.75rem;
+  color: var(--text-muted);
+}
+
+.editorHint {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
 .loadingState {
   display: flex;
   align-items: center;
@@ -325,6 +353,10 @@
   .mobilePreview {
     display: block;
   }
+
+  .startLink {
+    margin-left: 0.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -343,6 +375,7 @@
   }
 
   .panelHeading,
+  .startLink,
   .actionBar,
   .importError,
   .storageStatus,

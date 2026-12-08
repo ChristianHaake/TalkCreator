@@ -23,6 +23,9 @@ Einsatzszenarien:
 
 ## Features
 
+- Neuer Einstieg mit Formatwahl, bewusst gewähltem Beispiel und Fortsetzen eines vorhandenen Plans
+- Burgermenü und Fahnenauswahl für fünf Oberflächensprachen
+
 - Projekttitel, Zielgruppe und Zeitplanung direkt im Gesprächsplan bearbeiten
 - Fragen nach Einleitung, Hauptteil und Schluss direkt im druckbaren Dokument strukturieren
 - Fragen mit Notizen, Dauer und Backup-Markierung pflegen

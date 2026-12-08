@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import styles from "./ContentPage.module.css";
 import { useTranslation } from "../i18n";
+import { useSession } from "../shared/SessionProvider";
 import type { Locale } from "../domain/types";
 import { legalPageIds, resolveContentPage, type ContentPageId } from "./contentPages";
 
@@ -25,6 +26,7 @@ function ContentLink({ href, children, node: _node, ...props }: ComponentProps<"
 }
 
 export function ContentPage() {
+  const { state } = useSession();
   const { pageId } = useParams<{ pageId: string }>();
   const { locale, t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -113,9 +115,9 @@ export function ContentPage() {
   return (
     <div className={styles.container}>
       <div className={styles.backLink}>
-        <Link to="/" onClick={restoreFocusAfterReturn}>
+        <Link to={state ? "/plan" : "/"} onClick={restoreFocusAfterReturn}>
           <ArrowLeft size={16} />
-          {t("content.backToEditor")}
+          {t(state ? "content.backToEditor" : "header.start")}
         </Link>
       </div>
 

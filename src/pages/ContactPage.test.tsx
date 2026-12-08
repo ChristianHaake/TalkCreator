@@ -3,6 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Link, MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { SessionProvider } from "../shared/SessionProvider";
 import { LocaleProvider } from "../i18n";
 import { ContactPage } from "./ContactPage";
 
@@ -55,9 +56,9 @@ describe("contact page", () => {
     render(
       <LocaleProvider>
         <MemoryRouter initialEntries={["/kontakt"]}>
-          <Routes>
+          <SessionProvider><Routes>
             <Route path="/kontakt" element={<ContactPage />} />
-          </Routes>
+          </Routes></SessionProvider>
         </MemoryRouter>
       </LocaleProvider>,
     );
@@ -86,10 +87,10 @@ describe("contact page", () => {
       <LocaleProvider>
         <MemoryRouter initialEntries={["/"]}>
           <Link to="/kontakt">Kontakt öffnen</Link>
-          <Routes>
+          <SessionProvider><Routes>
             <Route path="/" element={<h1>Editor</h1>} />
             <Route path="/kontakt" element={<ContactPage />} />
-          </Routes>
+          </Routes></SessionProvider>
         </MemoryRouter>
       </LocaleProvider>,
     );
@@ -101,7 +102,7 @@ describe("contact page", () => {
     const heading = await screen.findByRole("heading", { level: 1, name: "Kontakt" });
     await waitFor(() => expect(document.activeElement).toBe(heading));
 
-    fireEvent.click(screen.getByRole("link", { name: "Zurück zum Editor" }));
+    fireEvent.click(screen.getByRole("link", { name: "Startauswahl" }));
     await waitFor(() => expect(document.activeElement).toBe(openingLink));
   });
 });
