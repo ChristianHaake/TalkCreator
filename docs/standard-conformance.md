@@ -7,7 +7,7 @@ Standard version: `1.1.0-draft`
 
 The current adoption uses the Agent-Memory copy of the standard.
 
-Last reviewed: `2026-12-07`
+Last reviewed: `2026-12-08` (local correction review; no deployment)
 
 ## Exceptions
 
@@ -18,7 +18,7 @@ Reason: The operator selected German as the authoritative language for all legal
 Scope: `/agb`, `/datenschutz`, and `/impressum` for EN, FR, ES, and NL render the translated text with a localized notice stating the translation was produced with AI assistance, that the German version is authoritative, and that the text is not yet approved. Each notice links directly to the German version of the same page (`?lang=de`).
 
 Temporary or permanent: Product language policy until the operator explicitly changes it.
-Review date: 2026-12-07.
+Review date: 2026-12-08.
 
 Open release content:
 
@@ -54,3 +54,21 @@ Review date:
 - The contact page is its own route `/kontakt`, linked from the footer. It shows the general contact address `apps@haak3.de` and the three confirmed creator profiles (LinkedIn, Instagram, Threads) as plain external links with a local icon and a visible platform name. No social embed and no third-party asset is loaded.
 - Help and support offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries. The form links open in a new tab; the mail link stays local and carries no project content.
 - The package name is `talkcreator` and the declared license is `GPL-3.0-only`, matching the `LICENSE` file and the README.
+
+## Audit correction decisions (2026-12-08)
+
+- Persistence keys, JSON schema and the legacy migration remain unchanged. The new route-level provider preserves temporary edits; an exclusive Web Lock protects the single autosave slot against concurrent tabs. Unsupported coordination falls back to explicitly temporary editing, including import/reset, rather than uncoordinated storage writes. Content-only tabs do not acquire the editor lock.
+- Individual deletions use the existing destructive confirmation dialog. This resolves the standard data-loss requirement; it does not claim completion of the more extensive US-08 Undo story.
+- Source links and Markdown exports accept only HTTPS destinations. Non-HTTPS values stay visible as text. External source links announce opening a new tab.
+- Support surfaces now use action orange (`--primary`) with white text.
+- The 40 MiB import limit has a real maximum-content Unicode/JSON-escaping roundtrip test. This replaces the obsolete 512 KiB documentation.
+
+### Temporary build dependency override
+
+Rule: Reuse the current stack and dependency contracts; record deliberate deviations.
+Reason: `workbox-build@7.4.1` still depends on vulnerable Glob 11. The npm audit force recommendation downgrades the PWA plugin and is not used.
+Scope: `package.json` overrides only `workbox-build` → `glob` to `14.0.6`. Workbox/PWA versions are retained; Wrangler is updated within its existing major. Glob 14 supports the documented Node 22.22.0 runtime. Old and new globs enumerate the same 39 generated JS/CSS/HTML/WASM assets, all present in the 44-entry precache. Browser offline behavior is part of the correction verification.
+Temporary or permanent: Temporary; remove when Workbox itself requires a safe Glob version.
+Review date: 2026-12-08; recheck on the next Workbox update.
+
+Current correction evidence is recorded in `docs/audit-remediation-2026-12-08.md`. Real-device, screenreader, actual zoom, physical print, operator legal and human translation acceptance remain open. No new Stage/production approval is implied.

@@ -157,7 +157,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem;
-  margin-top: 1rem;
+  margin-bottom: 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);

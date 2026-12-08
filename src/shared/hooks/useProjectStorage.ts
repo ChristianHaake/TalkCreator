@@ -16,7 +16,33 @@ function downloadTextFile(contents: string, filename: string, type: string) {
 }
 
 function safeFilename(title: string) {
-  return title.replace(/[^a-z0-9]/gi, "_").toLowerCase() || "interview";
+  return title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "") || "talkcreator";
+}
+
+// Character references stay literal text in Markdown, including HTML-looking
+// input. Escape before inserting generated headings, lists, and links.
+function markdownText(value: string) {
+  return value.replace(/[&<>"'\\`*_[\]{}()#+.!|~:=-]/g, (character) => `&#${character.codePointAt(0)};`)
+    .replace(/^[ \t]+/gm, (indent) => indent.replace(/ /g, "&#32;").replace(/\t/g, "&#9;"));
+}
+
+function inlineText(value: string) {
+  return markdownText(value.replace(/[\r\n]+/g, " "));
+}
+
+function bodyText(value: string) {
+  return markdownText(value).replace(/\r\n?|\n/g, "  \n");
+}
+
+function markdownSourceUrl(value: string) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return null;
+    return url.href.replace(/[()<>]/g, (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`)
+      .replace(/&/g, "&amp;");
+  } catch {
+    return null;
+  }
 }
 
 export function useProjectStorage(state: InterviewState | null, setState: (state: InterviewState) => void) {
@@ -51,8 +77,8 @@ export function useProjectStorage(state: InterviewState | null, setState: (state
   function handleExportMarkdown() {
     if (!state) return;
 
-    let md = `# ${state.title || t("preview.untitled")}\n\n`;
-    if (state.partner) md += `**${t("preview.partnerLabel")}** ${state.partner}\n\n`;
+    let md = `# ${inlineText(state.title || t("preview.untitled"))}\n\n`;
+    if (state.partner) md += `**${t("preview.partnerLabel")}** ${inlineText(state.partner)}\n\n`;
 
     const totalTime = [
       ...(state.phases?.intro || []),
@@ -62,10 +88,12 @@ export function useProjectStorage(state: InterviewState | null, setState: (state
     
     if (totalTime > 0) md += `**${t("preview.totalTime")}** ${t("preview.approx")} ${totalTime} ${t("preview.minutes")}\n\n`;
 
+    if (state.target_minutes) md += `**${t("budget.target")}** ${state.target_minutes}\n\n`;
+
     if (state.checklist && state.checklist.length > 0) {
       md += `## ${t("preview.checklistTitle")}\n`;
       state.checklist.forEach(c => {
-        md += `- [${c.checked ? "x" : " "}] ${c.text}\n`;
+        md += `- [${c.checked ? "x" : " "}] ${inlineText(c.text)}\n`;
       });
       md += `\n`;
     }
@@ -80,14 +108,14 @@ export function useProjectStorage(state: InterviewState | null, setState: (state
       if (phase.data.length > 0) {
         md += `## ${phase.title}\n`;
         phase.data.forEach((q, i) => {
-          md += `### ${phase.prefix} ${i + 1}: ${q.text}`;
+          md += `### ${phase.prefix} ${i + 1}`;
           const badges = [];
           if (q.is_backup) badges.push(t("preview.badgeBackup"));
           if (q.estimated_minutes) badges.push(t("preview.badgeTime", { minutes: q.estimated_minutes }));
           if (badges.length > 0) md += ` (${badges.join(', ')})`;
-          md += `\n`;
+          md += `\n\n${bodyText(q.text)}\n\n`;
           if (q.notes) {
-            md += `> ${q.notes.split('\n').join('\n> ')}\n`;
+            md += `> ${bodyText(q.notes).split('\n').join('\n> ')}\n`;
           }
           md += `\n`;
         });
@@ -97,8 +125,10 @@ export function useProjectStorage(state: InterviewState | null, setState: (state
     if (state.sources && state.sources.length > 0) {
       md += `## ${t("preview.sourcesTitle")}\n`;
       state.sources.forEach(s => {
-        if (s.url) md += `- [${s.title || t("preview.untitledSource")}](${s.url})\n`;
-        else md += `- ${s.title || t("preview.untitledSource")}\n`;
+        const title = inlineText(s.title || t("preview.untitledSource"));
+        const url = markdownSourceUrl(s.url);
+        if (url) md += `- [${title}](<${url}>)\n`;
+        else md += `- ${title}${s.url ? ` — ${inlineText(s.url)}` : ""}\n`;
       });
     }
 

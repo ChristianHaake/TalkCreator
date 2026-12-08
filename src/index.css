@@ -117,6 +117,7 @@ summary:focus-visible {
 @media print {
   body {
     background-color: #ffffff;
+    overflow: visible !important;
   }
 }
 

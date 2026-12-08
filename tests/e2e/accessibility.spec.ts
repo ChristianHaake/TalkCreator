@@ -25,7 +25,7 @@ for (const route of ["/", "/hilfe", "/kontakt", "/agb"] as const) {
 test("reset dialog traps focus and restores its trigger", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
-  const reset = page.getByRole("button", { name: "Projekt zurücksetzen" });
+  const reset = page.getByRole("button", { name: "Podcastbeispiel wiederherstellen" });
   await reset.focus();
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog");

@@ -76,6 +76,7 @@ Diese App folgt dem [haak3 Web App Standard](https://git.2p4.org/Christian/Agent
 - [docs/review-checklist.md](docs/review-checklist.md) - Release-Checkliste mit den Ergebnissen der letzten Prüfung
 - [docs/redesign-verification.md](docs/redesign-verification.md) - Verifikationsnachweise des Redesigns und der Deployments
 - [docs/project-plan.md](docs/project-plan.md) - Umsetzungsplan mit User Stories
+- [docs/audit-remediation-2026-12-08.md](docs/audit-remediation-2026-12-08.md) - Auditkorrekturen, erneute Prüfung und verbleibende manuelle Abnahmen
 
 ## Lizenz
 

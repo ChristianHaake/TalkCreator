@@ -130,7 +130,7 @@ describe("TalkCanvas", () => {
     expect(screen.getByText("First note")).toBeInTheDocument();
     expect(screen.getByText("Test microphone")).toBeInTheDocument();
     expect(screen.getByText("Podcast guide")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "https://example.com/guide" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /https:\/\/example.com\/guide/ })).toHaveAttribute(
       "href",
       "https://example.com/guide",
     );
@@ -247,7 +247,7 @@ describe("TalkCanvas", () => {
 
     expect(screen.getByText("Updated source")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "https://example.com/updated" }),
+      screen.getByRole("link", { name: /https:\/\/example.com\/updated/ }),
     ).toHaveAttribute("href", "https://example.com/updated");
   });
 
@@ -305,12 +305,64 @@ describe("TalkCanvas", () => {
     expect(first).toHaveTextContent("Second question");
     expect(second).toHaveTextContent("First question");
     expect(second).toHaveTextContent("First note");
+    await waitFor(() => expect(second).toHaveFocus());
+    expect(screen.getByRole("status")).toHaveTextContent(/2/);
 
     await user.click(screen.getByRole("button", { name: "Delete item 1" }));
+    expect(screen.getByRole("dialog", { name: "Delete entry?" })).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Delete" }));
     const remaining = screen.getByRole("button", { name: /^Edit item 1:/ });
     await waitFor(() => expect(remaining).toHaveFocus());
     expect(remaining).toHaveTextContent("First question");
   });
+
+  it.each([
+    ["Remove checklist item", "Test microphone", "Add checklist item"],
+    ["Remove source", "Podcast guide", "Add Source"],
+  ])("protects %s and focuses Add after the final entry is deleted", async (remove, content, add) => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await user.click(screen.getByRole("button", { name: remove }));
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByText(content)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: remove }));
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    expect(screen.queryByText(content)).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByRole("button", { name: add })).toHaveFocus());
+  });
+
+  it("keeps a question and its notes when deletion is canceled", async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await user.click(screen.getByRole("button", { name: "Delete item 1" }));
+    await user.keyboard("{Escape}");
+    expect(screen.getByText("First question")).toBeInTheDocument();
+    expect(screen.getByText("First note")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Delete item 1" })).toHaveFocus();
+  });
+
+  it("focuses Add after confirming deletion of the last question in a phase", async () => {
+    const user = userEvent.setup();
+    render(<Harness initial={{ ...baseState, phases: { ...baseState.phases, main: [baseState.phases.main[0]!] } }} />);
+    const main = within(screen.getByRole("heading", { name: "Main Part / Core" }).closest("section")!);
+    await user.click(main.getByRole("button", { name: "Delete item 1" }));
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    await waitFor(() => expect(main.getByRole("button", { name: "Add element" })).toHaveFocus());
+    expect(main.queryByText("First question")).not.toBeInTheDocument();
+  });
+
+  it.each([[12, "7 min left"], [2, "3 min over target"]])("compares a %s-minute target with planned questions", (target_minutes, expected) => {
+    render(<Harness initial={{ ...baseState, target_minutes: target_minutes as number }} />);
+    expect(screen.getByText(expected)).toBeInTheDocument();
+  });
+
+  it.each(["http://example.org", "javascript:alert(1)", "data:text/html,test", "/relative"])(
+    "keeps an unsafe source URL as text: %s", (url) => {
+      render(<Harness initial={{ ...baseState, sources: [{ id: "source", title: "Source", url }] }} />);
+      expect(screen.queryByRole("link")).not.toBeInTheDocument();
+      expect(screen.getByText(url)).toBeInTheDocument();
+    },
+  );
 
   it("disables every creation path at its configured limit", async () => {
     const user = userEvent.setup();
@@ -338,19 +390,21 @@ describe("TalkCanvas", () => {
       })),
     };
     render(<Harness initial={fullState} />);
+    // This guard test skips costly visibility calculations for hundreds of items; browser tests cover visibility.
     const mainSection = screen
-      .getByRole("heading", { name: "Main Part / Core" })
+      .getByRole("heading", { name: "Main Part / Core", hidden: true })
       .closest("section");
     expect(mainSection).not.toBeNull();
     const main = within(mainSection!);
 
-    expect(main.getByRole("button", { name: "Add element" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Add checklist item" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Add Source" })).toBeDisabled();
+    expect(main.getByRole("button", { name: "Add element", hidden: true })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Add checklist item", hidden: true })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Add Source", hidden: true })).toBeDisabled();
 
-    await user.click(main.getByRole("button", { name: "Suggestions" }));
+    await user.click(main.getByRole("button", { name: "Suggestions", hidden: true }));
     for (const suggestion of main.getAllByRole("button", {
       name: /Insert suggestion:/,
+      hidden: true,
     })) {
       expect(suggestion).toBeDisabled();
     }

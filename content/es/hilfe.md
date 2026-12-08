@@ -6,9 +6,9 @@ TalkCreator te ayuda a preparar guías estructuradas para entrevistas, pódcast,
 
 ## Inicio rápido
 
-1. **Crear el proyecto:** Introduce el título del proyecto y el grupo objetivo o los participantes en el editor. La primera vez se carga un proyecto de ejemplo que puedes sustituir directamente.
-2. **Editar elementos:** Añade preguntas o tareas a la introducción, la parte principal y la conclusión. Cada elemento puede incluir notas, una duración estimada y la marca «Opcional / Reserva». Reordena los elementos arrastrando el control o usando los botones de flecha, también entre fases.
-3. **Usar el resultado:** La vista previa en directo muestra tu guía. Usa **Imprimir / PDF** para obtener la guía final o **Exportar (MD)** para crear un archivo Markdown.
+1. **Crear el proyecto:** Haz clic en el título y en el grupo objetivo o los participantes directamente en el documento. La primera vez se carga un ejemplo de pódcast completo que puedes editar.
+2. **Editar elementos:** Añade preguntas o tareas en las tres fases, con notas, duración y la marca «Opcional / Reserva». Los botones de flecha cambian el orden dentro de una fase. Arrastra el control, o usa Espacio y las flechas sobre él, para mover elementos entre fases.
+3. **Usar el resultado:** El documento muestra tu guía. Las acciones situadas encima ofrecen **Guardar**, **Exportar (MD)** e **Imprimir / PDF**. En pantallas estrechas también puedes abrir la **Vista previa** de solo lectura.
 
 ## Guardar y abrir proyectos
 
@@ -18,13 +18,15 @@ Para crear una copia de seguridad o cambiar de dispositivo, usa **Guardar** para
 
 ## Eliminar datos
 
-- **Restablecer proyecto** (el icono situado en la parte superior del editor) elimina el proyecto actual y carga un proyecto de ejemplo vacío.
+- **Restaurar el ejemplo de pódcast** sustituye el plan actual por el ejemplo completo tras confirmarlo. Usa primero **Guardar** para crear una copia de tu plan.
 - Todos los datos almacenados localmente se eliminan cuando borras los datos de este sitio en tu navegador.
+
+Eliminar una pregunta, un punto de la lista o una fuente requiere confirmación. Después, la eliminación es definitiva. Una segunda pestaña del editor queda bloqueada: cierra la otra y selecciona **Volver a abrir**. Si no se puede guardar localmente, el trabajo se conserva al visitar páginas internas; descarga un archivo antes de recargar o cerrar la aplicación.
 
 ## Dispositivos y archivos compatibles
 
 - **Navegadores:** Versiones actuales de Firefox, Chrome, Edge y Safari en equipos de escritorio y dispositivos móviles. En pantallas estrechas, usa el selector superior para cambiar entre el editor y la vista previa.
-- **Archivos:** Archivos de proyecto `.json` (máximo 512 KB), exportación Markdown (`.md`) o impresión/PDF mediante el diálogo de impresión del navegador.
+- **Archivos:** Archivos de proyecto `.json` (máximo 40 MiB), exportación Markdown (`.md`) o impresión/PDF mediante el diálogo de impresión del navegador.
 - **Sin conexión:** Después de la primera visita, la aplicación también funciona sin conexión a Internet.
 
 ## Comentarios

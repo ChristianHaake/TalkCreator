@@ -13,7 +13,7 @@ import { TemplatePicker } from "../features/templates/TemplatePicker";
 import { useTranslation } from "../i18n";
 import { STYLE_NONCE } from "../shared/csp";
 import { useProjectStorage } from "../shared/hooks/useProjectStorage";
-import { useSessionPersistence } from "../shared/hooks/useSessionPersistence";
+import { useSession } from "../shared/SessionProvider";
 import styles from "./Home.module.css";
 
 const droppablePhase: Record<string, keyof InterviewPhases> = {
@@ -26,7 +26,7 @@ export function Home() {
   const {
     state, setState, clearSession, applyProject, storageStatus, recovery,
     downloadRecovery, recoverWithFreshProject,
-  } = useSessionPersistence();
+  } = useSession();
   const { t, locale } = useTranslation();
   const [canvasRevision, setCanvasRevision] = useState(0);
   const [resetOpen, setResetOpen] = useState(false);
@@ -48,6 +48,14 @@ export function Home() {
     setCanvasRevision((revision) => revision + 1);
   });
 
+  if (storageStatus === "locked") {
+    return <div className={styles.container}>
+      <p role="status">{t("storage.otherTab")}</p>
+      <div className={styles.recoveryActions}>
+        <button type="button" onClick={() => window.location.reload()}>{t("storage.retryOpen")}</button>
+      </div>
+    </div>;
+  }
   if (!state) {
     return <div className={styles.loadingState}>{t("home.loadingProject")}</div>;
   }
@@ -126,6 +134,52 @@ export function Home() {
         type="file"
       />
       {!corruptStorage && <>
+      <div className={styles.actionBar}>
+        <div className={styles.actionGroup}>
+          <span>{t("home.project")}</span>
+          <button
+            aria-describedby={importError ? "project-import-error" : undefined}
+            className={styles.actionButtonSecondary}
+            onClick={() => configInputRef.current?.click()}
+            type="button"
+          >
+            <FileUp aria-hidden="true" size={17} />
+            {t("home.load")}
+          </button>
+          <button
+            className={styles.actionButtonSecondary}
+            onClick={handleDownload}
+            type="button"
+          >
+            <FileDown aria-hidden="true" size={17} />
+            {t("home.save")}
+          </button>
+          {importError && (
+            <p className={styles.importError} id="project-import-error" role="alert">
+              {importError}
+            </p>
+          )}
+        </div>
+        <div className={styles.actionGroup}>
+          <span>{t("home.export")}</span>
+          <button
+            className={styles.actionButtonSecondary}
+            onClick={handleExportMarkdown}
+            type="button"
+          >
+            <FileDown aria-hidden="true" size={17} />
+            {t("home.exportMd")}
+          </button>
+          <button
+            className={styles.actionButtonPrimary}
+            onClick={() => window.print()}
+            type="button"
+          >
+            <Printer aria-hidden="true" size={17} />
+            {t("home.print")}
+          </button>
+        </div>
+      </div>
       <section className={styles.canvasPanel} aria-label={t("home.canvasTitle")}>
         <div className={styles.panelHeading}>
           <div>
@@ -182,52 +236,7 @@ export function Home() {
         )}
       </section>
 
-      <div className={styles.actionBar}>
-        <div className={styles.actionGroup}>
-          <span>{t("home.project")}</span>
-          <button
-            aria-describedby={importError ? "project-import-error" : undefined}
-            className={styles.actionButtonSecondary}
-            onClick={() => configInputRef.current?.click()}
-            type="button"
-          >
-            <FileUp aria-hidden="true" size={17} />
-            {t("home.load")}
-          </button>
-          <button
-            className={styles.actionButtonSecondary}
-            onClick={handleDownload}
-            type="button"
-          >
-            <FileDown aria-hidden="true" size={17} />
-            {t("home.save")}
-          </button>
-          {importError && (
-            <p className={styles.importError} id="project-import-error" role="alert">
-              {importError}
-            </p>
-          )}
-        </div>
-        <div className={styles.actionGroup}>
-          <span>{t("home.export")}</span>
-          <button
-            className={styles.actionButtonSecondary}
-            onClick={handleExportMarkdown}
-            type="button"
-          >
-            <FileDown aria-hidden="true" size={17} />
-            {t("home.exportMd")}
-          </button>
-          <button
-            className={styles.actionButtonPrimary}
-            onClick={() => window.print()}
-            type="button"
-          >
-            <Printer aria-hidden="true" size={17} />
-            {t("home.print")}
-          </button>
-        </div>
-      </div>
+
       </>}
 
       {importError && corruptStorage && (

@@ -6,9 +6,9 @@ TalkCreator t'aide à préparer des guides structurés pour des interviews, des 
 
 ## Démarrage rapide
 
-1. **Créer le projet :** Saisis le titre du projet et le groupe cible ou les participants dans l'éditeur. Un projet d'exemple est chargé lors de la première utilisation et peut être remplacé directement.
-2. **Modifier les éléments :** Ajoute des questions ou des tâches dans l'introduction, la partie principale et la conclusion. Chaque élément peut contenir des notes, une durée estimée et la mention « Facultatif / Réserve ». Réorganise les éléments avec la poignée ou les boutons fléchés, y compris entre les phases.
-3. **Utiliser le résultat :** L'aperçu en direct affiche ton guide. Utilise **Imprimer / PDF** pour le guide final ou **Exporter (MD)** pour un fichier Markdown.
+1. **Créer le projet :** Clique directement sur le titre et le groupe cible ou les participants dans le document. À la première utilisation, un exemple de podcast déjà rempli est chargé pour être modifié.
+2. **Modifier les éléments :** Ajoute des questions ou des tâches dans les trois phases, avec notes, durée et mention « Facultatif / Réserve ». Les boutons fléchés changent l’ordre dans une phase. Fais glisser la poignée, ou utilise Espace et les flèches sur celle-ci, pour déplacer les éléments entre les phases.
+3. **Utiliser le résultat :** Le document affiche ton guide. Les actions au-dessus proposent **Enregistrer**, **Exporter (MD)** et **Imprimer / PDF**. Sur un écran étroit, tu peux aussi ouvrir l’**Aperçu** en lecture seule.
 
 ## Enregistrer et ouvrir des projets
 
@@ -18,13 +18,15 @@ Pour créer une sauvegarde ou changer d'appareil, utilise **Enregistrer** afin d
 
 ## Supprimer les données
 
-- **Réinitialiser le projet** (l'icône en haut de l'éditeur) supprime le projet actuel et charge un projet d'exemple vide.
+- **Restaurer l’exemple de podcast** remplace le plan actuel par l’exemple rempli après confirmation. Utilise d’abord **Enregistrer** pour sauvegarder ton plan.
 - Toutes les données enregistrées localement sont supprimées lorsque tu effaces les données de ce site dans ton navigateur.
+
+La suppression d’une question, d’un point de checklist ou d’une source exige une confirmation. Elle est ensuite définitive. Un deuxième onglet d’édition est bloqué : ferme l’autre onglet et choisis **Réessayer**. Si l’enregistrement local est indisponible, le travail reste conservé lors des visites aux pages internes ; télécharge un fichier avant de recharger ou fermer l’application.
 
 ## Appareils et fichiers pris en charge
 
 - **Navigateurs :** Versions actuelles de Firefox, Chrome, Edge et Safari sur ordinateur et mobile. Sur un écran étroit, utilise le sélecteur en haut pour passer de l'éditeur à l'aperçu.
-- **Fichiers :** Fichiers de projet `.json` (512 Ko maximum), export Markdown (`.md`) ou impression/PDF via la boîte de dialogue d'impression du navigateur.
+- **Fichiers :** Fichiers de projet `.json` (40 MiB maximum), export Markdown (`.md`) ou impression/PDF via la boîte de dialogue d'impression du navigateur.
 - **Hors ligne :** Après la première visite, l'application fonctionne également sans connexion Internet.
 
 ## Retours

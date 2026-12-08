@@ -123,10 +123,10 @@
   min-height: 44px;
   min-width: 44px;
   padding: 5px 10px 5px 8px;
-  border: 1px solid var(--brand);
+  border: 1px solid var(--primary);
   border-radius: var(--radius-sm);
-  background: var(--brand);
-  color: var(--on-brand);
+  background: var(--primary);
+  color: #fff;
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;

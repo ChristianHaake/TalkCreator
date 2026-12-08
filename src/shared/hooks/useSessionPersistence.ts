@@ -5,7 +5,7 @@ import type { InterviewState } from "../../domain/types";
 import { get, set, del } from "idb-keyval";
 import { useTranslation } from "../../i18n";
 
-export type StorageStatus = "loading" | "pending" | "saved" | "failed";
+export type StorageStatus = "loading" | "pending" | "saved" | "failed" | "locked";
 export type StorageRecovery = { kind: "corrupt" } | { kind: "unavailable" };
 
 function withFreshMetadata(state: InterviewState): InterviewState {
@@ -29,7 +29,7 @@ function downloadRecoveryPayload(payload: unknown) {
   URL.revokeObjectURL(url);
 }
 
-export function useSessionPersistence() {
+export function useSessionPersistence(enabled = true) {
   const [state, setStateRaw] = useState<InterviewState | null>(null);
   const [storageStatus, setStorageStatus] = useState<StorageStatus>("loading");
   const [recovery, setRecovery] = useState<StorageRecovery | null>(null);
@@ -40,11 +40,13 @@ export function useSessionPersistence() {
   const writesAllowedRef = useRef(false);
   const persistInitialRef = useRef(false);
   const storageQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const ownsEditorLockRef = useRef(false);
 
   const pristineRef = useRef(false);
   const prevLocaleRef = useRef(locale);
 
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     async function load() {
       try {
@@ -60,9 +62,10 @@ export function useSessionPersistence() {
           const result = parseInterviewProject(stored);
           if (result.ok) {
             if (active) {
-              writesAllowedRef.current = true;
+              writesAllowedRef.current = ownsEditorLockRef.current;
               setStateRaw(result.state);
-              setStorageStatus("saved");
+              setStorageStatus(ownsEditorLockRef.current ? "saved" : "failed");
+              if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
             }
           } else if (active) {
             recoveryPayloadRef.current = stored;
@@ -73,10 +76,11 @@ export function useSessionPersistence() {
           }
         } else if (active) {
           pristineRef.current = true;
-          writesAllowedRef.current = true;
-          persistInitialRef.current = true;
+          writesAllowedRef.current = ownsEditorLockRef.current;
+          persistInitialRef.current = ownsEditorLockRef.current;
           setStateRaw(createDefaultInterviewState(localeRef.current));
-          setStorageStatus("pending");
+          setStorageStatus(ownsEditorLockRef.current ? "pending" : "failed");
+          if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
         }
       } catch (err) {
         console.error("Failed to load state", err);
@@ -88,9 +92,37 @@ export function useSessionPersistence() {
         }
       }
     }
-    void load();
-    return () => { active = false; };
-  }, []);
+    let releaseLock: (() => void) | undefined;
+    if (navigator.locks?.request) {
+      // StrictMode cleans up its probe effect before this microtask acquires a lock.
+      void Promise.resolve().then(() => {
+        if (!active) return;
+        return navigator.locks.request("talkcreator-project-editor", { ifAvailable: true }, async (lock) => {
+          if (!active) return;
+          if (!lock) {
+            setStorageStatus("locked");
+            return;
+          }
+          ownsEditorLockRef.current = true;
+          const released = new Promise<void>((resolve) => { releaseLock = resolve; });
+          await load();
+          await released;
+          // Keep ownership until queued writes finish, including the unmount flush.
+          await storageQueueRef.current.catch(() => {});
+          ownsEditorLockRef.current = false;
+        });
+      }).catch(() => {
+        if (active) void load();
+      });
+    } else {
+      // Without atomic tab coordination, editing stays temporary rather than overwriting another tab.
+      void load();
+    }
+    return () => {
+      active = false;
+      releaseLock?.();
+    };
+  }, [enabled]);
 
   useEffect(() => {
     if (prevLocaleRef.current === locale) return;
@@ -109,7 +141,8 @@ export function useSessionPersistence() {
     dirtyRef.current = null;
     recoveryPayloadRef.current = undefined;
     setRecovery(null);
-    writesAllowedRef.current = true;
+    writesAllowedRef.current = ownsEditorLockRef.current;
+    if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
     setStateRaw(next);
   }, []);
 
@@ -117,7 +150,8 @@ export function useSessionPersistence() {
     dirtyRef.current = null;
     recoveryPayloadRef.current = undefined;
     setRecovery(null);
-    writesAllowedRef.current = true;
+    writesAllowedRef.current = ownsEditorLockRef.current;
+    if (!ownsEditorLockRef.current) setRecovery({ kind: "unavailable" });
     pristineRef.current = true;
     setStateRaw(createDefaultInterviewState(localeRef.current));
   }, []);
@@ -194,14 +228,20 @@ export function useSessionPersistence() {
     dirtyRef.current = null;
     const version = ++saveVersionRef.current;
     setStorageStatus("pending");
-    void enqueueStorageOperation(() => del(STORAGE_KEY)).catch((err) => {
+    if (ownsEditorLockRef.current) void enqueueStorageOperation(() => del(STORAGE_KEY)).catch((err) => {
       console.error("Failed to clear saved state", err);
       if (version === saveVersionRef.current) setStorageStatus("failed");
     });
-    try { localStorage.removeItem(STORAGE_KEY); } catch (err) { console.error("Failed to clear legacy state", err); }
+    if (ownsEditorLockRef.current) {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) { console.error("Failed to clear legacy state", err); }
+    }
     recoveryPayloadRef.current = undefined;
     setRecovery(null);
-    writesAllowedRef.current = true;
+    writesAllowedRef.current = ownsEditorLockRef.current;
+    if (!ownsEditorLockRef.current) {
+      setRecovery({ kind: "unavailable" });
+      setStorageStatus("failed");
+    }
     pristineRef.current = true;
     setStateRaw(createDefaultInterviewState(localeRef.current));
   }, [enqueueStorageOperation]);

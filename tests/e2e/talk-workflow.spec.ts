@@ -198,7 +198,7 @@ test("schema-v1 project keeps all planning fields through import, autosave, and 
   const markdownChunks: Buffer[] = [];
   for await (const chunk of await (await markdownDownload).createReadStream()) markdownChunks.push(Buffer.from(chunk));
   const markdown = Buffer.concat(markdownChunks).toString("utf8");
-  for (const text of ["Vollständiger Plan", "Gesprächspartner", "Einstiegsfrage", "Kernfrage", "Abschlussfrage", "Kernnotiz", "[Quellenbeleg](https://example.org/source)", "- [x] Erledigte Aufgabe", "- [ ] Offene Aufgabe"]) {
+  for (const text of ["Vollständiger Plan", "Gesprächspartner", "Einstiegsfrage", "Kernfrage", "Abschlussfrage", "Kernnotiz", "[Quellenbeleg](<https://example.org/source>)", "- [x] Erledigte Aufgabe", "- [ ] Offene Aufgabe", "**Zielzeit (Min):** 15"]) {
     expect(markdown).toContain(text);
   }
 });

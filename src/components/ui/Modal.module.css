@@ -94,3 +94,8 @@
     animation: none;
   }
 }
+@media print {
+  .backdrop {
+    display: none !important;
+  }
+}

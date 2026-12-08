@@ -6,9 +6,9 @@ TalkCreator helps you plan structured conversation guides for interviews, podcas
 
 ## Quick start
 
-1. **Set up the project:** Enter the project title and target group or participants in the editor. A sample project is loaded on first use and can be overwritten directly.
-2. **Edit items:** Add questions or tasks to the introduction, main section, and conclusion. Each item can include notes, an estimated duration, and an “Optional / Backup” marker. Reorder items by dragging the handle or using the arrow buttons, including between phases.
-3. **Use the result:** The live preview shows your guide. Select **Print / PDF** for the finished guide or **Export (MD)** for a Markdown file.
+1. **Set up the project:** Click the title and target group or participants directly in the document. On first use, a filled podcast example is loaded for you to edit.
+2. **Edit items:** Add questions or tasks to the introduction, main section and conclusion, with notes, duration and an “Optional / Backup” marker. The arrow buttons reorder within a phase. Drag the handle, or use Space and arrow keys on it, to move items between phases.
+3. **Use the result:** The document shows your guide. The actions above it offer **Save**, **Export (MD)** and **Print / PDF**. On narrow screens, you can also open the read-only **Preview**.
 
 ## Saving and opening projects
 
@@ -18,13 +18,15 @@ For backups or moving to another device, select **Save** to download the project
 
 ## Deleting data
 
-- **Reset project** (the icon at the top of the editor) deletes the current project and loads an empty sample project.
+- **Restore podcast example** replaces the current plan with the filled podcast example after confirmation. Use **Save** first to back up your plan.
 - All locally stored data is removed when you delete this site's data in your browser.
+
+Deleting a question, checklist item or source requires confirmation. Once confirmed, deletion is permanent. A second editor tab is blocked: close the other tab first and select **Try opening again**. If local saving is unavailable, work survives visits to internal pages; download a project file before reloading or closing the app.
 
 ## Supported devices and files
 
 - **Browsers:** Current versions of Firefox, Chrome, Edge, and Safari on desktop and mobile. On narrow screens, use the switch at the top to move between the editor and preview.
-- **Files:** Project files use `.json` (maximum 512 KB). You can export Markdown (`.md`) or print/save a PDF through the browser's print dialog.
+- **Files:** Project files use `.json` (maximum 40 MiB). You can export Markdown (`.md`) or print/save a PDF through the browser's print dialog.
 - **Offline:** After the first visit, the app also works without an internet connection.
 
 ## Feedback

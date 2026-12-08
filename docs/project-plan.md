@@ -412,3 +412,30 @@ Eine stabile Freigabe ist möglich, wenn:
   geprüft wurden;
 - Rechtstexte und verbleibende Standard-Ausnahmen durch den Betreiber geprüft
   und dokumentiert sind.
+
+
+## Fortschreibung nach Audit vom 2026-12-08
+
+Der historische Plan oben bleibt als Anforderungsliste erhalten. Die
+[Auditkorrekturen und Nachprüfung](audit-remediation-2026-12-08.md) unterscheiden
+umgesetzte technische Korrekturen von noch offenen manuellen Release-Gates:
+
+- US-04: Temporärer Zustand bleibt bei interner Navigation erhalten; exklusive
+  Tabsperre verhindert konkurrierende Autosaves. Dies erklärt nicht pauschal
+  alle weiteren US-04-Akzeptanzkriterien für abgeschlossen.
+- US-05/US-07: Markdown maskiert Nutzersyntax, erhält Checklistenstatus,
+  Notizgliederung und Zielzeit; HTTPS ist die gemeinsame Linkregel für Canvas
+  und Export. Renderer- und Browserregressionen prüfen die Ausgabe.
+- US-06: Unicode-Dateinamen und ein importierbarer maximaler JSON-Export sind
+  technisch geprüft; manuelle Druck-/Geräteabnahme bleibt offen.
+- US-08: Einzellöschungen sind nun durch Bestätigung geschützt. Die hier
+  geplante zeitlich begrenzte, reloadfeste Undo-Funktion wurde nicht umgesetzt.
+- US-09: Die Hilfe aller fünf Sprachen entspricht dem Dokumentworkflow, der
+  mobilen Vorschau und dem befüllten Podcast-Reset. Menschliche Sprachabnahme
+  bleibt offen; die tatsächlich vorhandene mobile Umschaltung wird weiterhin
+  korrekt beschrieben.
+- US-10: Datenverlustrisiken, Langtext, Dialogdruck, Fokus, Offline-Nutzung und
+  blockierte Spracheinstellung haben zusätzliche Browserregressionen.
+- US-11: Verbleibende beziehungsweise überschrittene Minuten werden numerisch
+  direkt bei Ziel- und Gesamtdauer angezeigt. Dies ist keine Freigabe der
+  noch ausstehenden manuellen Ausgabeprüfung.

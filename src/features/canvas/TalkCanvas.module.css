@@ -1,5 +1,7 @@
 .canvas {
   width: min(100%, 860px);
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0 auto;
   padding: 2.75rem;
   color: var(--text);
@@ -754,4 +756,58 @@
   .sourceItem {
     display: block;
   }
+}
+
+/* Flex children must shrink even when imported text contains no spaces. */
+.editableTitle > span,
+.checklistText > span,
+.sourceTitle,
+.sourceEditButton,
+.editableMeta > span,
+.questionText,
+.notesSection {
+  min-width: 0;
+}
+
+.questionText,
+.notesSection > span {
+  white-space: pre-wrap;
+}
+
+.inlineEditor {
+  flex-wrap: wrap;
+}
+
+.checklistLabel {
+  flex-basis: 100%;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.inlineEditor input {
+  flex: 1;
+  min-width: 0;
+}
+
+.sourceUrl {
+  gap: 0.35rem;
+  max-width: 100%;
+}
+
+.sourceUrl > span {
+  min-width: 0;
+}
+
+.sourceUrl > svg {
+  flex: none;
+}
+
+.budgetComparison {
+  font-weight: 600;
+}
+
+.sourceEditButton,
+.editableMeta {
+  max-width: 100%;
 }

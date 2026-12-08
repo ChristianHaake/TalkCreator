@@ -31,13 +31,27 @@ function currentProject(overrides: Record<string, unknown> = {}) {
 }
 
 describe("project schema", () => {
-  it("keeps every project the app can create importable", () => {
-    const maxContentBytes =
-      3 * MAX_QUESTIONS_PER_PHASE * (2 * MAX_TEXT_LENGTH + 128) +
-      MAX_CHECKLIST_ITEMS * (MAX_TEXT_LENGTH + 128) +
-      MAX_SOURCES * (2 * MAX_TEXT_LENGTH + 256);
-
-    expect(MAX_PROJECT_FILE_BYTES).toBeGreaterThan(maxContentBytes);
+  it.each(["漢", "\u0000"])("roundtrips full projects with UTF-8 or JSON-escaped text (%j)", (character) => {
+    const text = character.repeat(MAX_TEXT_LENGTH);
+    const id = (prefix: string) => prefix.padEnd(MAX_TEXT_LENGTH, character);
+    const phase = (name: string) => Array.from({ length: MAX_QUESTIONS_PER_PHASE }, (_, index) => ({
+      id: id(`${name}-${index}`), text, notes: text, estimated_minutes: 1, is_backup: false,
+    }));
+    const project = currentProject({
+      id: id("project"), title: text, partner: text,
+      phases: { intro: phase("intro"), main: phase("main"), outro: phase("outro") },
+      checklist: Array.from({ length: MAX_CHECKLIST_ITEMS }, (_, index) => ({ id: id(`c-${index}`), text, checked: false })),
+      sources: Array.from({ length: MAX_SOURCES }, (_, index) => ({ id: id(`s-${index}`), title: text, url: text })),
+    });
+    const exported = JSON.stringify(project, null, 2);
+    expect(new TextEncoder().encode(exported).byteLength).toBeLessThan(MAX_PROJECT_FILE_BYTES);
+    const restored = parseProjectJson(exported);
+    expect(restored.ok).toBe(true);
+    if (restored.ok) {
+      expect(restored.state.phases.main).toEqual(project.phases.main);
+      expect(restored.state.sources).toEqual(project.sources);
+      expect(restored.state.checklist).toEqual(project.checklist);
+    }
   });
 
   it("accepts and normalizes a current project file", () => {

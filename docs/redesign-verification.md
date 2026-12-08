@@ -1,5 +1,7 @@
 # Redesign verification
 
+Local correction review on 2026-12-08: see [audit-remediation-2026-12-08.md](audit-remediation-2026-12-08.md). That record covers the corrected working tree and does not claim another deployment; the dated Worker records below remain historical.
+
 Scope: issue #20 and the following redesign and deployment work. Production is `https://talkcreator.haak3.de` (Worker `talkcreator`); the separate Stage Worker `interviewdesigner-stage` serves `https://stage.talkcreator.haak3.de`. The sections below are dated records; each one names the commit, Worker version, and measurement it refers to.
 
 Current verification status (2026-12-07): `npm run verify` passes with 113 unit tests, and the Playwright suite passes with 84 tests across Chromium, Firefox, and WebKit, of which 2 are skipped because Playwright does not generate PDFs outside Chromium.

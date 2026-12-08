@@ -4,6 +4,7 @@ import {
   ArrowUp,
   Check,
   GripVertical,
+  ExternalLink,
   Lightbulb,
   Pencil,
   Plus,
@@ -27,6 +28,7 @@ import type {
   SourceItem,
 } from "../../domain/types";
 import { useTranslation } from "../../i18n";
+import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import styles from "./TalkCanvas.module.css";
 
 type Props = {
@@ -53,7 +55,7 @@ function safeSourceUrl(value: string) {
   if (!url) return null;
   try {
     const parsed = new URL(url);
-    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;
+    return parsed.protocol === "https:" ? parsed.href : null;
   } catch {
     return null;
   }
@@ -61,6 +63,8 @@ function safeSourceUrl(value: string) {
 
 export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
   const { t, locale } = useTranslation();
+  const [pendingDelete, setPendingDelete] = useState<(() => void) | null>(null);
+  const [moveAnnouncement, setMoveAnnouncement] = useState({ text: "", sequence: 0 });
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [restoreFocusKey, setRestoreFocusKey] = useState<string | null>(null);
   const [showImpulses, setShowImpulses] = useState<Record<PhaseKey, boolean>>({
@@ -99,8 +103,12 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
 
   useEffect(() => {
     if (!restoreFocusKey || activeKey) return;
-    editButtonRefs.current.get(restoreFocusKey)?.focus();
-    addButtonRefs.current.get(restoreFocusKey)?.focus();
+    // Wait until the closing modal has restored its own trigger focus.
+    const target = editButtonRefs.current.get(restoreFocusKey)
+      ?? addButtonRefs.current.get(restoreFocusKey);
+    queueMicrotask(() => {
+      if (target?.isConnected) target.focus();
+    });
     setRestoreFocusKey(null);
   }, [activeKey, restoreFocusKey]);
 
@@ -207,6 +215,15 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
     const next = [...questions];
     const [moved] = next.splice(index, 1);
     next.splice(nextIndex, 0, moved);
+    setActiveKey(null);
+    setRestoreFocusKey(questionKey(phase, moved.id));
+    setMoveAnnouncement((previous) => ({
+      text: t("editor.moveQuestionSuccess", {
+        section: phaseTitle(phase),
+        position: nextIndex + 1,
+      }),
+      sequence: previous.sequence + 1,
+    }));
     updatePhase(phase, next);
   };
 
@@ -305,7 +322,7 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
               <button
                 className={`${styles.iconButton} ${styles.deleteButton}`}
                 type="button"
-                onClick={() => deleteQuestion(phase, question.id)}
+                onClick={() => setPendingDelete(() => () => deleteQuestion(phase, question.id))}
                 aria-label={t("editor.deleteQuestion", { number: index + 1 })}
               >
                 <Trash2 size={18} aria-hidden="true" />
@@ -548,6 +565,22 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
 
   return (
     <article className={styles.canvas} data-testid="talk-canvas">
+      <span className="visually-hidden" role="status">
+        <span key={moveAnnouncement.sequence}>{moveAnnouncement.text}</span>
+      </span>
+      {pendingDelete && (
+        <ConfirmDialog
+          title={t("canvas.deleteTitle")}
+          message={t("canvas.deleteMessage")}
+          confirmLabel={t("canvas.deleteConfirm")}
+          danger
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={() => {
+            pendingDelete();
+            setPendingDelete(null);
+          }}
+        />
+      )}
       <header className={styles.documentHeader}>
         {activeKey === metadataTitleKey && (
           <h1 className="visually-hidden">
@@ -705,6 +738,13 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
               />
             </button>
           )}
+          {state.target_minutes !== undefined && (
+            <span className={styles.budgetComparison}>
+              {t(totalPlanned > state.target_minutes ? "budget.over" : "budget.remaining", {
+                minutes: Math.abs(state.target_minutes - totalPlanned),
+              })}
+            </span>
+          )}
         </div>
       </header>
 
@@ -746,7 +786,7 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
                     className={styles.inlineEditor}
                     onKeyDown={(event) => handleEditorKeyDown(event, key)}
                   >
-                    <label className="visually-hidden" htmlFor={`checklist-${item.id}`}>
+                    <label className={styles.checklistLabel} htmlFor={`checklist-${item.id}`}>
                       {t("editor.checklistItemLabel")}
                     </label>
                     <input
@@ -800,7 +840,7 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
                 <button
                   className={`${styles.iconButton} ${styles.deleteButton} ${styles.canvasControls}`}
                   type="button"
-                  onClick={() => deleteChecklistItem(item.id)}
+                  onClick={() => setPendingDelete(() => () => deleteChecklistItem(item.id))}
                   aria-label={t("editor.deleteChecklistItem")}
                 >
                   <Trash2 size={18} aria-hidden="true" />
@@ -937,7 +977,9 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
                           rel="noopener noreferrer"
                           className={styles.sourceUrl}
                         >
-                          {item.url}
+                          <span>{item.url}</span>
+                          <ExternalLink size={14} aria-hidden="true" className={styles.canvasControls} />
+                          <span className="visually-hidden"> {t("content.opensNewTab")}</span>
                         </a>
                       ) : (
                         <span className={styles.invalidSourceUrl}>{item.url}</span>
@@ -947,7 +989,7 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
                 <button
                   className={`${styles.iconButton} ${styles.deleteButton} ${styles.canvasControls}`}
                   type="button"
-                  onClick={() => deleteSource(item.id)}
+                  onClick={() => setPendingDelete(() => () => deleteSource(item.id))}
                   aria-label={t("editor.deleteSource")}
                 >
                   <Trash2 size={18} aria-hidden="true" />

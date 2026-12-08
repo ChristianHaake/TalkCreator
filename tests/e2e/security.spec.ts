@@ -136,4 +136,18 @@ test("registers the service worker and fills the precache", async ({ page }) => 
     });
 
   await expect.poll(cachedEntries, { timeout: 30_000 }).toBeGreaterThan(10);
+
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await page.context().setOffline(true);
+  try {
+    await page.reload();
+    await expect(page.getByTestId("talk-canvas")).toBeVisible();
+    await page.getByRole("combobox").selectOption("fr");
+    await page.getByRole("link", { name: "Aide", exact: true }).click();
+    await expect(page).toHaveURL(/\/hilfe$/);
+    await expect(page.getByRole("heading", { level: 1, name: "Aide", exact: true })).toBeVisible();
+    await expect(page.locator("article[lang]")).toHaveAttribute("lang", "fr");
+  } finally {
+    await page.context().setOffline(false);
+  }
 });

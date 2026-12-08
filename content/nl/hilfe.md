@@ -6,9 +6,9 @@ TalkCreator helpt je om gestructureerde gespreksleidraden te maken voor intervie
 
 ## Snel starten
 
-1. **Project aanmaken:** Vul in de editor de projecttitel en de doelgroep of deelnemers in. Bij het eerste gebruik wordt een voorbeeldproject geladen dat je direct kunt overschrijven.
-2. **Elementen bewerken:** Voeg vragen of opdrachten toe aan de inleiding, het hoofddeel en de afsluiting. Elk element kan notities, een geschatte duur en de markering 'Optioneel / Reserve' bevatten. Orden elementen opnieuw met de sleepgreep of de pijlknoppen, ook tussen de fasen.
-3. **Resultaat gebruiken:** In het livevoorbeeld zie je de leidraad. Gebruik **Afdrukken / PDF** voor de definitieve leidraad of **Exporteren (MD)** voor een Markdown-bestand.
+1. **Project aanmaken:** Klik direct in het document op de titel en de doelgroep of deelnemers. Bij het eerste gebruik staat er een ingevuld podcastvoorbeeld dat je kunt bewerken.
+2. **Elementen bewerken:** Voeg vragen of opdrachten in de drie fasen toe, met notities, duur en de markering ‘Optioneel / Reserve’. De pijlknoppen veranderen de volgorde binnen een fase. Sleep de greep, of gebruik Spatie en de pijltoetsen op de greep, om items tussen fasen te verplaatsen.
+3. **Resultaat gebruiken:** Het document toont je leidraad. De acties erboven bieden **Opslaan**, **Exporteren (MD)** en **Afdrukken / PDF**. Op smalle schermen kun je ook het alleen-lezen **Voorbeeld** openen.
 
 ## Projecten opslaan en openen
 
@@ -18,13 +18,15 @@ Voor een back-up of een overstap naar een ander apparaat gebruik je **Opslaan** 
 
 ## Gegevens verwijderen
 
-- **Project resetten** (het pictogram bovenaan de editor) verwijdert het huidige project en laadt een leeg voorbeeldproject.
+- **Podcastvoorbeeld herstellen** vervangt na bevestiging het huidige plan door het ingevulde podcastvoorbeeld. Gebruik eerst **Opslaan** voor een back-up van je plan.
 - Alle lokaal opgeslagen gegevens worden verwijderd wanneer je in de browser de websitegegevens van deze pagina wist.
+
+Voor het verwijderen van een vraag, checklistpunt of bron is bevestiging nodig. Daarna is de verwijdering definitief. Een tweede editortabblad wordt geblokkeerd: sluit het andere tabblad en kies **Opnieuw openen**. Als lokaal opslaan niet mogelijk is, blijft je werk bij bezoeken aan interne pagina’s behouden; download een bestand voordat je de app herlaadt of sluit.
 
 ## Ondersteunde apparaten en bestanden
 
 - **Browsers:** Recente versies van Firefox, Chrome, Edge en Safari op desktop en mobiele apparaten. Op smalle schermen gebruik je de schakelaar bovenaan om tussen de editor en het voorbeeld te wisselen.
-- **Bestanden:** Projectbestanden in `.json`-formaat (maximaal 512 KB), export als Markdown (`.md`) of afdrukken/PDF via het afdrukvenster van de browser.
+- **Bestanden:** Projectbestanden in `.json`-formaat (maximaal 40 MiB), export als Markdown (`.md`) of afdrukken/PDF via het afdrukvenster van de browser.
 - **Offline:** Na het eerste bezoek werkt de app ook zonder internetverbinding.
 
 ## Terugkoppeling

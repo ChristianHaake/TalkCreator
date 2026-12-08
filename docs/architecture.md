@@ -31,7 +31,8 @@
 
 ## State
 
-- In-memory state is owned by `useSessionPersistence` and passed into the talk canvas and storage hooks.
+- `SessionProvider` owns `useSessionPersistence` above the routes. It starts when the editor is first opened and retains temporary work while visiting internal content pages. Content-only tabs do not acquire an editor lock.
+- One editor per origin holds the exclusive Web Lock `talkcreator-project-editor`. A second editor explains the lock and offers reopening after the owner closes. Without Web Locks, editing remains temporary and never writes or deletes the shared project. Queued writes finish before the lock is released on React unmount.
 - The canvas owns one transient editing target. It is not persisted and resets after import, reset, or template selection.
 - Project autosave is stored in IndexedDB under `interview-creator-session`.
 - Failed writes are shown to the user. Invalid saved data is retained for download until a fresh project or valid import is explicitly confirmed.
@@ -52,7 +53,7 @@
   collision-safe replacements.
 - Unsupported future schema versions are rejected with a localized inline
   message.
-- Maximum project file size: 512 KiB.
+- Maximum project file size: 40 MiB, covering all allowed strings including imported IDs and worst-case JSON escaping.
 - Maximum imported questions per phase: 100.
 - Maximum checklist items: 100.
 - Maximum sources: 50.
@@ -71,7 +72,7 @@
 - Contact is a localized route (`/kontakt`) with the general contact address `apps@haak3.de` and the confirmed creator profiles. The page renders local icons and loads no third-party asset.
 - Help and About are bundled in DE, EN, FR, ES, and NL and loaded lazily for the selected locale.
 - Terms, Privacy, and Imprint use the German source as the operator-selected authoritative version.
-- Non-German legal routes identify the article as German and show a localized authoritative-language notice.
+- Non-German legal routes display the selected translation with its article language, identify the AI assistance and pending approval, and link to the authoritative German version.
 - Help and Support offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries.
 
 ## Deployment
@@ -94,3 +95,11 @@
 - Editing happens directly in a single printable talk canvas; the previous separate editor and live preview were removed.
 - Canvas fields use controlled native inputs rather than `contentEditable`.
 - See `standard-conformance.md` for local standard status.
+
+## Audit corrections (2026-12-08)
+
+- Individual deletions require confirmation. A canceled deletion preserves content; a confirmed deletion restores focus to a neighboring item or Add. Timed Undo from US-08 remains a separate backlog item.
+- Arrow reordering announces the resulting position and focuses the moved entry. Long words and multiline question/notes text wrap in the canvas, mobile preview and print.
+- Project and export actions precede the document. Target and planned time show the remaining/exceeded minutes.
+- Markdown treats user text as literal text, retains target time and only links HTTPS sources. Other URLs remain text. JSON and Markdown use Unicode filenames.
+- Build tooling temporarily overrides only `workbox-build` → `glob` to `14.0.6`; the upstream Workbox range still uses vulnerable Glob 11. The generated precache asset set matches the old implementation. Remove the override when Workbox adopts a fixed version; see standard-conformance.md.

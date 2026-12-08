@@ -68,8 +68,14 @@
 }
 
 .questionTitle > span {
+  min-width: 0;
+  white-space: pre-wrap;
   font-size: 1.1rem;
   font-weight: 600;
+}
+
+.questions li > p {
+  white-space: pre-wrap;
 }
 
 .questionTitle small {

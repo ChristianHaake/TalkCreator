@@ -6,9 +6,9 @@ TalkCreator hilft dir, Gesprächsleitfäden zu planen — für Interviews, Podca
 
 ## Schnellstart
 
-1. **Projekt anlegen:** Trage links im Editor Projekttitel und Zielgruppe bzw. Beteiligte ein. Beim ersten Start ist ein Beispielprojekt geladen, das du direkt überschreiben kannst.
-2. **Elemente bearbeiten:** Füge in den Phasen Einstieg, Hauptteil und Abschluss Fragen oder Aufgaben hinzu. Zu jedem Element kannst du Notizen, eine geschätzte Dauer und die Markierung „Optional / Backup“ ergänzen. Per Ziehen am Griff-Symbol oder mit den Pfeiltasten ordnest du Elemente neu — auch zwischen den Phasen.
-3. **Ergebnis nutzen:** Rechts siehst du die Live-Vorschau. Über **Drucken / PDF** erzeugst du den fertigen Leitfaden, über **Export (MD)** eine Markdown-Datei.
+1. **Projekt anlegen:** Klicke Titel und Zielgruppe bzw. Beteiligte direkt im Dokument an. Beim ersten Start ist ein ausgefülltes Podcastbeispiel geladen, das du bearbeiten kannst.
+2. **Elemente bearbeiten:** Ergänze Fragen oder Aufgaben in Einstieg, Hauptteil und Abschluss sowie Notizen, Dauer und „Optional / Backup“. Die Pfeilknöpfe sortieren innerhalb einer Phase. Am Griff kannst du Elemente ziehen oder mit Leertaste und Pfeiltasten auch zwischen Phasen verschieben.
+3. **Ergebnis nutzen:** Das Dokument zeigt deinen Leitfaden. Die Aktionen oberhalb des Dokuments bieten **Speichern**, **Export (MD)** und **Drucken / PDF**. Auf schmalen Bildschirmen kannst du zusätzlich die schreibgeschützte **Vorschau** öffnen.
 
 ## Projekte speichern und öffnen
 
@@ -18,13 +18,15 @@ Für Backups oder den Wechsel auf ein anderes Gerät nutzt du **Speichern**: Das
 
 ## Daten löschen
 
-- **Projekt zurücksetzen** (Symbol oben im Editor) löscht das aktuelle Projekt und lädt ein leeres Beispielprojekt.
+- **Podcastbeispiel wiederherstellen** ersetzt nach Bestätigung den aktuellen Plan durch das ausgefüllte Podcastbeispiel. Sichere deinen Plan vorher mit **Speichern**.
 - Alle lokal gespeicherten Daten verschwinden vollständig, wenn du in deinem Browser die Websitedaten dieser Seite löschst.
+
+Einzellöschungen von Fragen, Checklistenpunkten und Quellen verlangen eine Bestätigung. Nach dem Bestätigen ist die Löschung endgültig. Ein zweiter Editor-Tab bleibt gesperrt: Schließe zuerst den anderen Tab und wähle **Erneut öffnen**. Ist die lokale Speicherung nicht verfügbar, bleibt deine Arbeit beim Besuch interner Seiten erhalten; vor einem Neuladen oder Schließen musst du sie als Datei sichern.
 
 ## Unterstützte Geräte und Dateien
 
 - **Browser:** Aktuelle Versionen von Firefox, Chrome, Edge und Safari, auf Desktop und Mobilgeräten. Auf schmalen Bildschirmen wechselst du oben zwischen Editor und Vorschau.
-- **Dateien:** Projektdateien im `.json`-Format (max. 512 KB), Export als Markdown (`.md`) oder Druck/PDF über den Browser-Druckdialog.
+- **Dateien:** Projektdateien im `.json`-Format (max. 40 MiB), Export als Markdown (`.md`) oder Druck/PDF über den Browser-Druckdialog.
 - **Offline:** Nach dem ersten Besuch funktioniert die App auch ohne Internetverbindung.
 
 ## Rückmeldung
