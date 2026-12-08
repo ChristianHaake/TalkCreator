@@ -1,7 +1,7 @@
 # Auditkorrekturen und Nachprüfung vom 2026-12-08
 
 Ausgangspunkt: [Audit mit 16 Befunden](audit-2026-12-08.md) am Commit `2ae6163`.
-Geprüft wird der lokale Arbeitsstand nach den Korrekturen, nicht das unveränderte Live-System. Es erfolgte kein Deployment und keine Betreiberfreigabe.
+Die ursprüngliche Korrekturprüfung betrifft den lokalen Arbeitsstand. Anschließend wurde Commit `af41057` auf Stage veröffentlicht und direkt dort geprüft; der [Stage-Nachweis](redesign-verification.md#stage-deployment-of-the-audit-corrections-on-2026-12-08) dokumentiert Version und Ergebnisse. Eine Produktions- oder Betreiberfreigabe erfolgte nicht.
 
 ## Code
 
@@ -52,7 +52,7 @@ Die einzige neue technische Ausnahme ist der auf `workbox-build` begrenzte Glob-
 - Die Browserprüfung lädt den Editor nach Offline-Schaltung neu und öffnet anschließend die französische Hilfe offline. Damit werden sowohl Hauptbundle als auch nachgeladene Inhalte geprüft.
 - Den Override entfernen, sobald Workbox selbst eine sichere Glob-Version bindet. Ein blindes `npm audit fix --force` oder PWA-Downgrade wurde nicht verwendet.
 
-Die neue Sperre koordiniert Instanzen des korrigierten Builds. Bereits offene ältere Versionen kennen sie nicht; bei einer späteren Auslieferung müssen alte Tabs geschlossen oder neu geladen werden. Der aktuelle Auftrag hat keine Auslieferung vorgenommen.
+Die neue Sperre koordiniert Instanzen des korrigierten Builds. Bereits offene ältere Versionen kennen sie nicht; beim Wechsel zur korrigierten Version müssen alte Tabs geschlossen oder neu geladen werden. Die anschließende Stage-Auslieferung ist im verlinkten Stage-Nachweis erfasst; Produktion wurde nicht verändert.
 
 ## Usability
 
@@ -91,6 +91,6 @@ Frühere Zwischenläufe fanden und korrigierten einen asynchronen Test-Wartefehl
 - Ein Screenreader, vollständiger manueller Fokusdurchlauf und tatsächlicher Browserzoom von 200 %.
 - Physischer Druck und manuelle Kontrolle aller maximal langen Druckfälle. Chromium-PDF-/Print-CSS-Prüfungen ersetzen dies nicht; PDF-Erzeugung in Firefox/WebKit bleibt werkzeugbedingt übersprungen.
 - Betreiberfreigabe der Rechtstexte und menschliche Sprachprüfung der Übersetzungen. Neue technische Übersetzungen sind nicht als menschlich abgenommen markiert.
-- Stage-/Produktionsdeployment, Live-Nachprüfung dieses Builds und praktischer Rollback.
+- Produktionsdeployment und Live-Nachprüfung dort sowie ein praktisch ausgeführter Rollback. Stage wurde anschließend erfolgreich geprüft: 33 direkte Browsertests plus zusätzlicher Smoke-Test; der Rücksetzpunkt ist dokumentiert.
 
 In der unabhängigen Nachprüfung wurden keine weiteren konkreten Persistenzfehler gefunden. Die zusätzlichen UI-/Exportbefunde wurden ebenfalls korrigiert und mit Regressionstests versehen. Offene manuelle Abnahmen sind weiterhin als OPEN/PARTIAL dokumentiert.

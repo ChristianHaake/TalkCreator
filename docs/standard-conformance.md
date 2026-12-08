@@ -7,7 +7,7 @@ Standard version: `1.1.0-draft`
 
 The current adoption uses the Agent-Memory copy of the standard.
 
-Last reviewed: `2026-12-08` (local correction review; no deployment)
+Last reviewed: `2026-12-08` (correction review and Stage verification; no production deployment)
 
 ## Exceptions
 
@@ -71,4 +71,4 @@ Scope: `package.json` overrides only `workbox-build` → `glob` to `14.0.6`. Wor
 Temporary or permanent: Temporary; remove when Workbox itself requires a safe Glob version.
 Review date: 2026-12-08; recheck on the next Workbox update.
 
-Current correction evidence is recorded in `docs/audit-remediation-2026-12-08.md`. Real-device, screenreader, actual zoom, physical print, operator legal and human translation acceptance remain open. No new Stage/production approval is implied.
+Current correction evidence is recorded in `docs/audit-remediation-2026-12-08.md`. The subsequent Stage deployment of code commit `af41057` and 33 passing direct Stage tests are recorded in `docs/redesign-verification.md`. Real-device, screenreader, actual zoom, physical print, operator legal and human translation acceptance remain open. Stage's technical verification does not imply production or operator approval.

@@ -1,6 +1,6 @@
 # Redesign verification
 
-Local correction review on 2026-12-08: see [audit-remediation-2026-12-08.md](audit-remediation-2026-12-08.md). That record covers the corrected working tree and does not claim another deployment; the dated Worker records below remain historical.
+Correction review on 2026-12-08: see [audit-remediation-2026-12-08.md](audit-remediation-2026-12-08.md). The subsequent Stage deployment and direct Stage checks are recorded in the final section below; earlier Worker records describe their dated builds.
 
 Scope: issue #20 and the following redesign and deployment work. Production is `https://talkcreator.haak3.de` (Worker `talkcreator`); the separate Stage Worker `interviewdesigner-stage` serves `https://stage.talkcreator.haak3.de`. The sections below are dated records; each one names the commit, Worker version, and measurement it refers to.
 
@@ -112,3 +112,37 @@ Fully accepted languages: **0 of 5** until the operator and manual-device gates 
 - The Markdown pages stay free of raw HTML. The support page coffee action is marked as the visually primary action by a CSS rule that selects the link by destination.
 - Measured in Chromium, Firefox, and WebKit against the built artifact: the contact route keeps the current plan across the round trip, the footer contact link stays visible with a target of at least 44 by 44 CSS pixels at 320 and 360 CSS pixels without horizontal overflow, the form links carry `target="_blank"` and `rel="noopener noreferrer"`, and the mail link stays local. The automated WCAG A/AA check passes on `/kontakt`.
 - Test coverage after the change: 117 unit tests and 96 browser tests, of which 2 are skipped because Playwright generates PDFs only in Chromium.
+
+## Stage deployment of the audit corrections on 2026-12-08
+
+- Code commit: `af41057d63140d11f6f11644f763b94c7f404263` (`fix: address audit data-loss and redesign findings`). The code commit is local; no push to `main` and no production deployment was performed. A separate documentation commit records these results without changing the deployed code.
+- Command: `npm run deploy:stage`. Its gate passed typecheck, lint, **145 unit/component tests**, the production build and **109 browser tests with 2 PDF skips** across Chromium, Firefox and WebKit. The browser suite in this deployment gate used the normal repository configuration (7 workers).
+- Worker: `interviewdesigner-stage`; custom domain: `https://stage.talkcreator.haak3.de`. Version **`43352970-bb2c-4432-adbb-4a1bab2a3b39`**, created `2026-12-08T16:11:49.129Z` (17:11 CET), was confirmed active with **100% traffic**. Immediate Stage rollback target: **`543b38a9-e985-4f59-a03d-2c60c6fe22fd`**. Rollback was recorded, not executed.
+- The live root references `/assets/index-DShbhcdj.js`. Its downloaded SHA-256 is `817376e4a3d6c431109b49ccd0fb7c9675a089ab020765ef8c7fbf71f7fa0915`, matching the tested local artifact exactly. The live response returns HTTP 200, exactly one Content Security Policy, and `X-Frame-Options: DENY`.
+
+### Direct Stage user-flow checks
+
+The existing checked-in tests were run using a temporary Playwright configuration with the Stage URL as `baseURL`, no local web server, two workers, fresh isolated browser contexts, and a 60-second timeout for network-based tests. Result: **33 passed, no skips or retries**, in Chromium, Firefox and WebKit. The selection covered:
+
+- Edit a plan, autosave, reload, language switch and JSON download.
+- English interface/help/legal routes, translated legal notice and German-original link, plus Markdown download and invalid-import feedback.
+- Valid import with confirmation, invalid import preserving work, and full schema-v1 planning fields through import/autosave/JSON/Markdown.
+- Temporary edits with blocked IndexedDB surviving visits to Contact and Help.
+- A second editor tab being blocked, followed by successful handover after the first closes.
+- Content-only tabs not blocking an editor, and language switching with blocked localStorage.
+- Mobile preview, long words and multiline notes at the tested viewport widths, plus Chromium PDF creation.
+- Deletion cancellation preserving content, confirmed deletion surviving reload, and keyboard reordering preserving focus and announcing position. Print media hides the open confirmation overlay.
+- Direct content routes preserving the current plan.
+
+The selected files were `talk-workflow.spec.ts`, `data-safety.spec.ts` and `audit-regressions.spec.ts`; eleven selected cases ran in each engine. This is a Stage subset, separate from the complete local pre-deployment gate above.
+
+An additional isolated Chromium smoke session directly on Stage confirmed:
+
+- Creating a question with multiline notes, a checklist item and an HTTPS source, then recovering all of them after reload.
+- Template selection cancel/confirm and podcast reset cancel/confirm.
+- A real pointer drag updating the library's dynamic style rules without a policy violation.
+- The service worker controlling the page and a populated precache with **44 entries**.
+- No horizontal overflow at **320, 390, 768 and 1440 CSS pixels**; desktop/mobile screenshots were visually inspected.
+- **No observed JavaScript errors, CSP violations or foreign-host requests** during that normal workflow. The deliberate blocked-storage tests above intentionally exercise storage failures and are not represented as a clean-console baseline.
+
+No source fix was needed after the live checks. Production remains unchanged. Real-device touch, screenreader, actual 200% zoom, physical printing, human translation review and operator legal approval remain open; browser automation does not replace those gates.

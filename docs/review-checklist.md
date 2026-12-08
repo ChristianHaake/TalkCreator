@@ -11,7 +11,7 @@ Record release-specific results below.
 - Review date: `2026-12-08` (local correction build)
 - Reviewer: `Codex` (automated checks and code review; no operator/manual approval)
 - Standard version: `1.1.0-draft`
-- Deployment: no deployment of these corrections; the existing production record is historical.
+- Deployment: Stage Worker `interviewdesigner-stage`, version `43352970-bb2c-4432-adbb-4a1bab2a3b39`, code commit `af41057`; no production deployment of these corrections.
 - Evidence: `docs/audit-remediation-2026-12-08.md`; previous deployment evidence in `docs/redesign-verification.md`.
 
 ## Results
@@ -229,7 +229,7 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 | # | Item | Result | Evidence |
 | --- | --- | --- | --- |
 | 66 | Creator source revision and manifest adoption. | N/A | This app has not adopted the Creator source package; an unrelated green build is not source-adoption evidence. |
-| 67 | Record Stage revision, acceptance checks and compatible rollback before production. | OPEN | These corrections are local and have not been deployed. Existing Worker/version records remain historical; stage/production verification for this correction build is pending. |
+| 67 | Record Stage revision, acceptance checks and compatible rollback before production. | PARTIAL | Stage commit `af41057` and version `43352970-bb2c-4432-adbb-4a1bab2a3b39` passed 33 direct Stage tests plus a smoke session. Rollback target `543b38a9-e985-4f59-a03d-2c60c6fe22fd` recorded in redesign-verification.md. Production and manual/operator acceptance remain pending. |
 
 ## Still open
 
@@ -238,4 +238,4 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 - **Manual print check (#11).** Browser print dialog and physical printer. The generated A4 PDF was inspected for reading order and clipping; the physical output is not confirmed.
 - **Operator legal approval (#52).** The German AGB, privacy notice, and imprint, including the Cloudflare logging details, and the AI-assisted translations. Tracked in issues #21 to #24.
 - **Human translation acceptance (#53).** Technical notices and route behavior pass; this is not a linguistic or legal approval.
-- **Correction deployment (#67).** Stage/production verification and operator release gates remain pending. Older open app versions do not participate in the new lock; close or reload old tabs before rollout.
+- **Production correction deployment (#67).** Stage verification passed; production and operator release gates remain pending. Older open app versions do not participate in the new lock; close or reload old tabs when switching to the corrected build.
