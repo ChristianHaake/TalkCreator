@@ -18,21 +18,9 @@ describe("application footer", () => {
       </LocaleProvider>,
     );
 
-    const legalNav = screen.getByRole("navigation", { name: "Rechtstexte" });
-    expect(legalNav).toContainElement(screen.getByRole("link", { name: "AGB" }));
-
-    for (const [label, href] of [
-      ["Hilfe", "/hilfe"],
-      ["Kontakt", "/kontakt"],
-      ["Beispiele", "/beispiele"],
-      ["Über", "/ueber"],
-      ["AGB", "/agb"],
-      ["Datenschutz", "/datenschutz"],
-      ["Impressum", "/impressum"],
-      ["Unterstützen", "/unterstuetzung"],
-    ]) {
-      expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
-    }
+    expect(screen.queryByRole("navigation", { name: "Rechtstexte" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Unterstützen" })).toHaveAttribute("href", "/unterstuetzung");
+    expect(screen.getByText("Lokale Datenverarbeitung im Browser")).toBeInTheDocument();
 
     const moreApps = screen.getByRole("link", { name: /Weitere Apps/ });
     expect(moreApps).toHaveAttribute("href", "https://haak3.de/apps-fur-die-schule/");

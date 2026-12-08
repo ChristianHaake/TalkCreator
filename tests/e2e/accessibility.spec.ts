@@ -79,19 +79,18 @@ test("the other school apps link stays visible and reachable on small screens", 
   }
 });
 
-test("the contact link stays reachable on small screens", async ({ page }) => {
+test("the compact menu keeps contact and legal links reachable on small screens", async ({ page }) => {
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 720 });
-    await openEditor(page);
-
-    const link = page.locator("footer").getByRole("link", { name: "Kontakt", exact: true });
-    await expect(link).toBeVisible();
-    await expect(link).toHaveAttribute("href", "/kontakt");
-
-    const box = await link.boundingBox();
-    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
-    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-
+    await page.goto("/");
+    await page.locator("header summary").click();
+    for (const [name, href] of [["Kontakt", "/kontakt"], ["AGB", "/agb"], ["Datenschutz", "/datenschutz"], ["Impressum", "/impressum"]]) {
+      const link = page.locator("header nav").getByRole("link", { name, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute("href", href);
+      const box = await link.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });

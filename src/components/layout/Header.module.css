@@ -43,13 +43,6 @@
   opacity: 0.88;
 }
 
-.tagline {
-  display: none;
-  max-width: 19rem;
-  color: var(--text-muted);
-  font-size: 0.875rem;
-}
-
 .controls {
   flex-shrink: 0;
   gap: 0.75rem;
@@ -154,12 +147,6 @@
 
 .menu nav a svg {
   flex: none;
-}
-
-@media (min-width: 1100px) {
-  .tagline {
-    display: block;
-  }
 }
 
 @media (max-width: 900px) {

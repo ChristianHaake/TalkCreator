@@ -186,3 +186,9 @@ The checked-in workflow, start, accessibility, data-safety and audit-regression 
 - Automated WCAG A/AA checks on the start, editor, content and confirmation dialog, plus reduced motion and legal-route behavior.
 
 This selection excludes only `security.spec.ts`, whose raw-header checks require the local test server; the full local deployment gate covers that suite. The Stage smoke independently checks the live headers, exact bundle, CSP events, network destinations and service-worker behavior. No production deployment or `main` push occurred. No source fix was needed after the Stage checks. A separate documentation commit records these results; the deployed code remains `62c78db`.
+
+## Compact header and footer alignment
+
+The Feedbackbogen-Generator reference uses a compact header and one-line desktop footer. TalkCreator now omits the header subtitle and places its haak3 identity, local-processing notice, support action, apps link and repository icon in one footer group. Help, Contact, Examples, About and all three legal routes remain in the accessible header menu. The five-language flag selector and the existing start/editor workflows remain intact. At narrow widths the footer wraps its actions without horizontal scrolling. The old two-row footer navigation was intentionally removed to match the sibling app's information hierarchy; this is a deliberate navigation change, not a removal of content routes.
+
+The compact shell update passed typecheck, lint, 150 unit tests, production build and 139 browser tests across Chromium, Firefox and WebKit (2 planned PDF skips). Header/menu routes and offline help navigation were updated in the browser tests. Local visual checks at 1440, 390 and 320 CSS pixels found no horizontal overflow; at 320 pixels the final footer is 109px tall with a single 44px action row. Stage result is recorded in the next deployment note.

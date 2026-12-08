@@ -9,42 +9,23 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.container}>
-        <span className={styles.localNotice}>{t("footer.localData")}</span>
-        
-        <div className={styles.footerRight}>
-          <nav className={styles.nav} aria-label={t("footer.navigation")}>
-            <Link to="/hilfe">{t("footer.help")}</Link>
-            <Link to="/kontakt">{t("footer.contact")}</Link>
-            <Link to="/beispiele">{t("footer.examples")}</Link>
-            <Link to="/ueber">{t("footer.about")}</Link>
-            <a
-              className={styles.moreAppsLink}
-              href="https://haak3.de/apps-fur-die-schule/"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              <span>{t("footer.moreApps")}</span>
-              <span className="visually-hidden"> {t("footer.moreAppsContext")}</span>
-              <ExternalLink aria-hidden="true" size={14} />
-              <span className="visually-hidden"> {t("content.opensNewTab")}</span>
-            </a>
-          </nav>
-
-          <nav className={styles.legalNav} aria-label={t("footer.legalNavigation")}>
-            <Link to="/agb">{t("footer.terms")}</Link>
-            <Link to="/datenschutz">{t("footer.privacy")}</Link>
-            <Link to="/impressum">{t("footer.legal")}</Link>
-          </nav>
-
-          <div className={styles.footerActions}>
-          <Link
-            className={styles.coffeeLink}
-            to="/unterstuetzung"
-          >
+        <div className={styles.identity}>
+          <a className={styles.brand} href="https://haak3.de/" rel="noopener noreferrer" target="_blank">
+            haak3<span className="visually-hidden"> {t("content.opensNewTab")}</span>
+          </a>
+          <span className={styles.localNotice}>{t("footer.localData")}</span>
+        </div>
+        <div className={styles.actions}>
+          <Link className={styles.coffeeLink} to="/unterstuetzung">
             <Coffee aria-hidden="true" size={16} strokeWidth={2.5} />
             <span>{t("footer.support")}</span>
           </Link>
-          
+          <a className={styles.moreAppsLink} href="https://haak3.de/apps-fur-die-schule/" rel="noopener noreferrer" target="_blank">
+            <span>{t("footer.moreApps")}</span>
+            <span className="visually-hidden"> {t("footer.moreAppsContext")}</span>
+            <ExternalLink aria-hidden="true" size={14} />
+            <span className="visually-hidden"> {t("content.opensNewTab")}</span>
+          </a>
           <a
             aria-label={t("footer.repository")}
             className={styles.githubLink}
@@ -68,16 +49,8 @@ export function Footer() {
             </svg>
             <span aria-hidden="true" className={styles.githubTooltip}>{t("footer.repository")}</span>
           </a>
-          </div>
         </div>
       </div>
-      <p className={styles.attribution}>
-        {t("footer.madeBy")}{" "}
-        <a href="https://haak3.de/" rel="noopener noreferrer" target="_blank">
-          haak3
-          <span className="visually-hidden"> {t("content.opensNewTab")}</span>
-        </a>
-      </p>
     </footer>
   );
 }

@@ -31,6 +31,11 @@ describe("language selection", () => {
 
     expect(screen.getByRole("option", { name: "Français" })).toHaveAttribute("lang", "fr");
 
+    fireEvent.click(screen.getByText("Menu"));
+    for (const [label, href] of [["Help", "/hilfe"], ["Contact", "/kontakt"], ["Examples", "/beispiele"], ["About", "/ueber"], ["Terms", "/agb"], ["Privacy", "/datenschutz"], ["Legal", "/impressum"]]) {
+      expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
+    }
+
     fireEvent.change(select, { target: { value: "fr" } });
 
     expect(select).toHaveValue("fr");

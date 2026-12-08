@@ -236,7 +236,8 @@ test("direct content routes retain the plan", async ({ page }) => {
   await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor Seitenwechsel");
   await page.getByRole("button", { name: "Fertig" }).first().click();
-  await page.locator("footer").getByRole("link", { name: "Hilfe", exact: true }).click();
+  await page.locator("header summary").click();
+  await page.locator("header nav").getByRole("link", { name: "Hilfe", exact: true }).click();
   await page.getByRole("link", { name: "Zurück zum Editor" }).click();
   await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Plan vor Seitenwechsel");
   for (const route of ["hilfe", "beispiele", "ueber", "unterstuetzung", "agb", "datenschutz", "impressum"]) {
@@ -254,7 +255,8 @@ test("the contact page keeps the plan and offers safe profile links", async ({ p
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor dem Kontakt");
   await page.getByRole("button", { name: "Fertig" }).first().click();
 
-  await page.locator("footer").getByRole("link", { name: "Kontakt", exact: true }).click();
+  await page.locator("header summary").click();
+  await page.locator("header nav").getByRole("link", { name: "Kontakt", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Kontakt" })).toBeVisible();
 
   await page.getByRole("link", { name: "Zurück zum Editor" }).click();

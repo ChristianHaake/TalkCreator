@@ -23,7 +23,7 @@
 - `src/features/canvas/`: the editable and printable talk document, question movement, and canvas tests.
 - Mobile view adds a read-only preview of the same project state; print always uses the editable document's print layout.
 - `src/shared/hooks/`: persistence and import/export hooks.
-- `src/components/layout/`: app shell, header, footer, and navigation.
+- `src/components/layout/`: app shell, compact header menu (including legal routes), and compact footer identity/actions.
 - `src/pages/`: editor home page, the contact page, and the bundled Markdown content page.
 - `src/i18n/`: static UI dictionaries and locale provider.
 - `content/`: German source pages plus lazy-loaded EN, FR, ES, and NL Help/About translations.

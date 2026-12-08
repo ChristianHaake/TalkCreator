@@ -56,10 +56,10 @@ Review date: 2026-12-08.
 - The policy allows `connect-src 'self'` and `worker-src 'self'`. The service worker needs both to precache the app's own files; requests to foreign hosts stay blocked and the application itself makes no network requests.
 - The end-to-end tests run against the built artifact with the production header rules, so the policy and the service worker are covered by the test run.
 - Dependencies and the build output are not versioned. The build command installs the missing dependencies itself, so a clean checkout builds on the hosting provider's Linux container.
-- Every link in the footer has a target of at least 44 × 44 CSS pixels. External links, including the attribution link to `haak3.de`, open in a new tab with `rel="noopener noreferrer"` and announce it for screen readers.
+- Every remaining footer action has a target of at least 44 × 44 CSS pixels. External links, including `haak3.de`, open in a new tab with `rel="noopener noreferrer"` and announce it for screen readers. Help, Contact, Examples, About and legal routes remain accessible from the header menu.
 - The pre-redesign compatible rollback source is `ddaa6b40fdc952406386cdafff46f6d39f95c80b` on `stage`; it uses the same IndexedDB key and schema-v1 JSON project format.
 - The original brand images stay outside the deployment and outside the repository root. They live in the gitignored `brand-local/` folder; the deployed logo is `public/brand/talkcreator-logo-wide.png`.
-- The contact page is its own route `/kontakt`, linked from the footer. It shows the general contact address `apps@haak3.de` and the three confirmed creator profiles (LinkedIn, Instagram, Threads) as plain external links with a local icon and a visible platform name. No social embed and no third-party asset is loaded.
+- The contact page is its own route `/kontakt`, linked from the header menu. It shows the general contact address `apps@haak3.de` and the three confirmed creator profiles (LinkedIn, Instagram, Threads) as plain external links with a local icon and a visible platform name. No social embed and no third-party asset is loaded.
 - Help and support offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries. The form links open in a new tab; the mail link stays local and carries no project content.
 - The package name is `talkcreator` and the declared license is `GPL-3.0-only`, matching the `LICENSE` file and the README.
 

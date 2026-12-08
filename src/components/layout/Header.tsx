@@ -58,7 +58,6 @@ export function Header() {
               height="298"
             />
           </Link>
-          <span className={styles.tagline}>{t('app.metaDescription')}</span>
         </div>
         <div className={styles.controls}>
           <div className={styles.privacyIndicator} title={t('footer.localData')}>
@@ -101,6 +100,9 @@ export function Header() {
               <Link to="/kontakt">{t('footer.contact')}</Link>
               <Link to="/ueber">{t('footer.about')}</Link>
               <Link to="/unterstuetzung">{t('footer.support')}</Link>
+              <Link to="/agb">{t('footer.terms')}</Link>
+              <Link to="/datenschutz">{t('footer.privacy')}</Link>
+              <Link to="/impressum">{t('footer.legal')}</Link>
               <a href="https://haak3.de/apps-fur-die-schule/" target="_blank" rel="noopener noreferrer">
                 <span>{t('footer.moreApps')}</span>
                 <ExternalLink size={16} aria-hidden="true" />
