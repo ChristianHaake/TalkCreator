@@ -80,3 +80,5 @@ Temporary or permanent: Temporary; remove when Workbox itself requires a safe Gl
 Review date: 2026-12-08; recheck on the next Workbox update.
 
 Current correction evidence is recorded in `docs/audit-remediation-2026-12-08.md`. The subsequent Stage deployment of code commit `af41057` and 33 passing direct Stage tests are recorded in `docs/redesign-verification.md`. Real-device, screenreader, actual zoom, physical print, operator legal and human translation acceptance remain open. Stage's technical verification does not imply production or operator approval.
+
+The later new-start/header implementation is code commit `62c78db`. Its Stage deployment (`b40c4c42-e36e-4d24-9fe4-9286cbd0431a`), 127 passing direct Stage tests with 2 PDF skips, clean smoke check and compatible rollback to `43352970-bb2c-4432-adbb-4a1bab2a3b39` are recorded in `docs/redesign-verification.md`. The flags exception above is deliberate; no broader claim of full manual/operator acceptance is made.

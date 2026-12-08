@@ -229,7 +229,7 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 | # | Item | Result | Evidence |
 | --- | --- | --- | --- |
 | 66 | Creator source revision and manifest adoption. | N/A | This app has not adopted the Creator source package; an unrelated green build is not source-adoption evidence. |
-| 67 | Record Stage revision, acceptance checks and compatible rollback before production. | PARTIAL | Stage commit `af41057` and version `43352970-bb2c-4432-adbb-4a1bab2a3b39` passed 33 direct Stage tests plus a smoke session. Rollback target `543b38a9-e985-4f59-a03d-2c60c6fe22fd` recorded in redesign-verification.md. Production and manual/operator acceptance remain pending. |
+| 67 | Record Stage revision, acceptance checks and compatible rollback before production. | PARTIAL | Latest Stage code commit `62c78db`, version `b40c4c42-e36e-4d24-9fe4-9286cbd0431a`: 127 direct Stage tests passed, 2 PDF skips, plus a clean smoke session. Immediate rollback `43352970-bb2c-4432-adbb-4a1bab2a3b39`; complete evidence in redesign-verification.md. Production and manual/operator acceptance remain pending. |
 
 ## Still open
 

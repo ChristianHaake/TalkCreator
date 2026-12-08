@@ -164,3 +164,25 @@ The implementation uses the existing stack, tokens, logo, editor, import validat
 ### Local verification
 
 Typecheck and lint pass. The final unit run passes **150 tests** across 12 files, including blank format creation, no first-visit autosave, explicit first save and temporary recovery. Production build passes; existing bundle-size and Browserslist age notices remain. Complete browser and deployment evidence follows below.
+
+### Stage deployment
+
+- Code commit: `62c78dbe9506be9fe3eb2a4ecda627730dad7a7b` (`feat: add guided start, header menu and flag selection`), committed locally without pushing `main`.
+- `npm run deploy:stage` passed typecheck, lint, **150 unit tests**, build, and the complete **139 passing browser tests plus 2 Chromium-only PDF skips** (141 cases, 7 workers, Chromium/Firefox/WebKit). Earlier testing found Safari's null-target menu blur; the committed handler preserves pointer link activation and the complete deployment gate passes with that fix.
+- Worker: `interviewdesigner-stage`; domain: `https://stage.talkcreator.haak3.de`. Active version: **`b40c4c42-e36e-4d24-9fe4-9286cbd0431a`**, created `2026-12-08T21:13:44.891Z` (22:13 CET), confirmed at **100% traffic**. Immediate compatible Stage rollback: **`43352970-bb2c-4432-adbb-4a1bab2a3b39`**. Rollback was recorded, not performed.
+- Live bundle `/assets/index-Bjd_8ICo.js` SHA-256: **`5a4eeea46ef5160ff3663e7fd5f315f66b15fdc564fdcbb20763c1be1c1304df`**, matching the tested local artifact. HTTP 200, exactly one CSP and `X-Frame-Options: DENY` were verified directly.
+
+### Direct Stage verification
+
+A fresh isolated Chromium smoke session completed the new blank-format entry, title and question editing with multiline notes, checklist/source creation, autosave and reload, sample replacement and podcast reset cancellation/confirmation. A real pointer drag updated the library styles. Reflow was checked after the drop animation settled, at 320/390/768/1440 CSS pixels. The service worker controlled the page with **44 precache entries**. No JavaScript error, CSP violation or foreign-host request was observed in this normal flow. Desktop and mobile start/menu/editor screenshots were inspected; the screenshots of the start wait for logo decoding.
+
+The checked-in workflow, start, accessibility, data-safety and audit-regression suites then ran directly against Stage with a temporary configuration (`baseURL` Stage, no local server, two workers, fresh contexts). Result: **127 passed, 2 expected PDF skips, no failures or retries**, in **2.2 minutes** across Chromium, Firefox and WebKit. Covered flows include:
+
+- Fresh `/plan` redirect, language changes without creating a project, all four blank formats, title focus, resume/reload and replacement cancellation/confirmation.
+- File opening from the start, safe import of valid files, rejection of invalid files and JSON/Markdown roundtrips with all planning fields.
+- Pointer menu navigation including Safari, Escape/focus return, outside-click dismissal and accessible flag choices in all five languages.
+- Editor and start reflow, mobile preview, long and multiline content, print layout/PDF, deletion confirmation and keyboard reordering.
+- Temporary work with blocked IndexedDB, blocked locale storage, content navigation and exclusive-tab handover.
+- Automated WCAG A/AA checks on the start, editor, content and confirmation dialog, plus reduced motion and legal-route behavior.
+
+This selection excludes only `security.spec.ts`, whose raw-header checks require the local test server; the full local deployment gate covers that suite. The Stage smoke independently checks the live headers, exact bundle, CSP events, network destinations and service-worker behavior. No production deployment or `main` push occurred. No source fix was needed after the Stage checks. A separate documentation commit records these results; the deployed code remains `62c78db`.
