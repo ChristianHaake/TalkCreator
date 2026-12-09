@@ -273,3 +273,10 @@ A 200 percent zoom halves the CSS viewport of the physical screen. Measured on a
 The automated part of the review is passed and now covered by the test suite: the verification gate passes with 154 unit tests, the browser suite passes with 163 tests plus 2 planned PDF skips across Chromium, Firefox, and WebKit. The new checks live in `tests/e2e/action-bar.spec.ts` (200 percent zoom, smartphone, and the WCAG scan on the smartphone viewport) and `src/components/layout/Header.test.tsx`.
 
 Still open for the operator: reading the header and the action bar with a real screen reader (VoiceOver or NVDA) on a physical smartphone, and the print output on a physical printer. Both are manual checks and are not covered by the automated evidence above.
+
+### Deployment of the acceptance review
+
+- Code commit: `fce524e` (`fix(a11y): Sprachlabel einmal vorlesen und Abnahme von Header und Actionbar dokumentieren`).
+- Stage: Worker `interviewdesigner-stage`, version `6cb96fef-a992-4922-9635-32b8d78528e2`; the preceding compatible Stage version is `3477ab13-6cf3-473d-8c86-c187f5549650`. The GitHub CI run on `stage` passed with 163 browser tests and 2 planned PDF skips.
+- Production: the Cloudflare build for the push to `main` succeeded and serves the asset `assets/index-Bcb_MPxH.js`, identical to the Stage artifact. Production version `eab4125d-68d3-40a4-b091-d72a918660a5` carries 100 % of the traffic; the preceding compatible production version is `fa5b4ae3-927b-43b2-b8df-7fd55454e97c`. The rollback was recorded, not performed.
+- Live check on `https://talkcreator.haak3.de`: the language label is announced exactly once (no extra text nodes, combobox named „Sprache auswählen“), the header menu is exposed as the disclosure triangle „Menü“, and the action bar is exposed as the region „Projektaktionen“ with the export trigger reporting `expanded=true` while the panel is open. Escape closes the panel and returns the focus to the trigger. At the smartphone viewport of 390 by 664 CSS pixels the header is 61 pixels high, all four action bar controls measure 44 by 44, and no horizontal overflow appears. No console or page error was observed.
