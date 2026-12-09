@@ -65,7 +65,7 @@ export function Header() {
             <span>{t('footer.localDataShort')}</span>
           </div>
           <label className={styles.languageControl}>
-            <span className={styles.languageLabel}>{t('header.languageSelect')}</span>
+            <span className="visually-hidden">{t('header.languageSelect')}</span>
             <select
               className={styles.languageSelect}
               value={locale}

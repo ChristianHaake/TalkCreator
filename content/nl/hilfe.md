@@ -8,7 +8,7 @@ TalkCreator helpt je om gestructureerde gespreksleidraden te maken voor intervie
 
 1. **Kies een formaat:** Kies op de startpagina interview, podcast, debat of klassengesprek. Je nieuwe plan bevat geen voorbeeldvragen: vul eerst de titel in. Hervat een bestaand plan met de knop om verder te werken. De voorbeeldknop opent alleen op verzoek een ingevuld plan.
 2. **Elementen bewerken:** Voeg vragen of opdrachten in de drie fasen toe, met notities, duur en de markering ‘Optioneel / Reserve’. De pijlknoppen veranderen de volgorde binnen een fase. Sleep de greep, of gebruik Spatie en de pijltoetsen op de greep, om items tussen fasen te verplaatsen.
-3. **Resultaat gebruiken:** Het document toont je leidraad. De acties erboven bieden **Opslaan**, **Exporteren (MD)** en **Afdrukken / PDF**. Op smalle schermen kun je ook het alleen-lezen **Voorbeeld** openen.
+3. **Resultaat gebruiken:** Het document toont je leidraad. De projectbalk erboven bundelt **Project** met **Laden**, **Opslaan** en het bevestigde **Podcastvoorbeeld herstellen**, daarnaast **Ongedaan maken** en **Opnieuw**, en **Exporteren** met **Exporteren (MD)** en **Afdrukken / PDF**. Op smalle schermen kun je ook het alleen-lezen **Voorbeeld** openen.
 
 ## Projecten opslaan en openen
 

@@ -1,4 +1,4 @@
-import { openEditor } from "./helpers";
+import { openEditor, openExportMenu, openProjectMenu } from "./helpers";
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -25,6 +25,7 @@ test("edits a plan, restores it, switches language, and exports JSON", async ({ 
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
   const downloadPromise = page.waitForEvent("download");
+  await openProjectMenu(page);
   await page.getByRole("button", { name: "Save" }).click();
   const download = await downloadPromise;
   const stream = await download.createReadStream();
@@ -53,20 +54,26 @@ for (const language of languageCases) {
     await page.getByRole("combobox").selectOption(language.locale);
     await expect(page.locator("html")).toHaveAttribute("lang", language.locale);
     await expect(page.getByText(language.saved)).toBeVisible();
+    await openProjectMenu(page);
     await expect(page.getByRole("button", { name: language.save, exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await openExportMenu(page);
     await expect(page.getByRole("button", { name: language.markdown, exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
     await page.getByRole("button", { name: language.template }).click();
     await expect(page.getByRole("dialog", { name: language.templateTitle })).toBeVisible();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
 
     const downloadPromise = page.waitForEvent("download");
+    await openProjectMenu(page);
     await page.getByRole("button", { name: language.save, exact: true }).click();
     const download = await downloadPromise;
     const chunks: Buffer[] = [];
     for await (const chunk of await download.createReadStream()) chunks.push(Buffer.from(chunk));
     expect(JSON.parse(Buffer.concat(chunks).toString("utf8")).title).toBe("Sprachtest");
     const markdownPromise = page.waitForEvent("download");
+    await openExportMenu(page);
     await page.getByRole("button", { name: language.markdown, exact: true }).click();
     const markdown = await markdownPromise;
     expect(markdown.suggestedFilename()).toMatch(/\.md$/);
@@ -136,6 +143,7 @@ test("invalid import preserves work and valid import requires confirmation", asy
   await expect(title).toHaveText(original ?? "");
 
   const downloadPromise = page.waitForEvent("download");
+  await openProjectMenu(page);
   await page.getByRole("button", { name: "Speichern" }).click();
   const stream = await (await downloadPromise).createReadStream();
   const chunks: Buffer[] = [];
@@ -155,6 +163,7 @@ test("schema-v1 project keeps all planning fields through import, autosave, and 
   await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   const initialDownload = page.waitForEvent("download");
+  await openProjectMenu(page);
   await page.getByRole("button", { name: "Speichern" }).click();
   const initialChunks: Buffer[] = [];
   for await (const chunk of await (await initialDownload).createReadStream()) initialChunks.push(Buffer.from(chunk));
@@ -182,6 +191,7 @@ test("schema-v1 project keeps all planning fields through import, autosave, and 
   await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Vollständiger Plan");
 
   const jsonDownload = page.waitForEvent("download");
+  await openProjectMenu(page);
   await page.getByRole("button", { name: "Speichern" }).click();
   const jsonChunks: Buffer[] = [];
   for await (const chunk of await (await jsonDownload).createReadStream()) jsonChunks.push(Buffer.from(chunk));
@@ -195,6 +205,7 @@ test("schema-v1 project keeps all planning fields through import, autosave, and 
   expect(restored.total_estimated_time).toBe(12);
 
   const markdownDownload = page.waitForEvent("download");
+  await openExportMenu(page);
   await page.getByRole("button", { name: "Export (MD)" }).click();
   const markdownChunks: Buffer[] = [];
   for await (const chunk of await (await markdownDownload).createReadStream()) markdownChunks.push(Buffer.from(chunk));
@@ -224,7 +235,7 @@ test("print layout contains the document", async ({ page, browserName }) => {
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.emulateMedia({ media: "print" });
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Drucken / PDF" })).toBeHidden();
+  await expect(page.getByTestId("export-menu")).toBeHidden();
   const pdf = await page.pdf({ format: "A4", printBackground: true });
   expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
   expect(pdf.byteLength).toBeGreaterThan(1000);

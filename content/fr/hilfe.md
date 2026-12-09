@@ -8,7 +8,7 @@ TalkCreator t'aide à préparer des guides structurés pour des interviews, des 
 
 1. **Choisir un format :** Sur la page de départ, choisis interview, podcast, débat ou échange en classe. Le nouveau plan ne contient pas de questions d’exemple : commence par saisir le titre. Reprends un plan existant avec le bouton de reprise. Le bouton d’exemple ouvre un plan rempli uniquement à ta demande.
 2. **Modifier les éléments :** Ajoute des questions ou des tâches dans les trois phases, avec notes, durée et mention « Facultatif / Réserve ». Les boutons fléchés changent l’ordre dans une phase. Fais glisser la poignée, ou utilise Espace et les flèches sur celle-ci, pour déplacer les éléments entre les phases.
-3. **Utiliser le résultat :** Le document affiche ton guide. Les actions au-dessus proposent **Enregistrer**, **Exporter (MD)** et **Imprimer / PDF**. Sur un écran étroit, tu peux aussi ouvrir l’**Aperçu** en lecture seule.
+3. **Utiliser le résultat :** Le document affiche ton guide. La barre de projet au-dessus regroupe **Projet** avec **Charger**, **Enregistrer** et le **Restaurer l’exemple de podcast** confirmé, à côté de **Annuler** et **Rétablir**, ainsi que **Exporter** avec **Exporter (MD)** et **Imprimer / PDF**. Sur un écran étroit, tu peux aussi ouvrir l’**Aperçu** en lecture seule.
 
 ## Enregistrer et ouvrir des projets
 

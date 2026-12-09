@@ -8,7 +8,7 @@ TalkCreator te ayuda a preparar guías estructuradas para entrevistas, pódcast,
 
 1. **Elegir formato:** En la página de inicio, elige entrevista, pódcast, debate o conversación en clase. El nuevo plan no contiene preguntas de ejemplo: empieza por el título. Puedes retomar un plan existente con el botón para continuar. La opción de ejemplo abre un plan completo solo cuando la eliges.
 2. **Editar elementos:** Añade preguntas o tareas en las tres fases, con notas, duración y la marca «Opcional / Reserva». Los botones de flecha cambian el orden dentro de una fase. Arrastra el control, o usa Espacio y las flechas sobre él, para mover elementos entre fases.
-3. **Usar el resultado:** El documento muestra tu guía. Las acciones situadas encima ofrecen **Guardar**, **Exportar (MD)** e **Imprimir / PDF**. En pantallas estrechas también puedes abrir la **Vista previa** de solo lectura.
+3. **Usar el resultado:** El documento muestra tu guía. La barra de proyecto superior reúne **Proyecto** con **Cargar**, **Guardar** y el **Restaurar el ejemplo de pódcast** confirmado, junto a **Deshacer** y **Rehacer**, y **Exportar** con **Exportar (MD)** e **Imprimir / PDF**. En pantallas estrechas también puedes abrir la **Vista previa** de solo lectura.
 
 ## Guardar y abrir proyectos
 

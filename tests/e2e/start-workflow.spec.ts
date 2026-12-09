@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import { openEditor } from "./helpers";
+import { openEditor, openProjectMenu } from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
@@ -35,6 +35,7 @@ for (const format of ["interview", "podcast", "debate", "lesson"]) {
     await expect(page.getByRole("textbox", { name: "Projekttitel" })).toBeFocused();
     await expect(page.getByRole("dialog")).toHaveCount(0);
     const download = page.waitForEvent("download");
+    await openProjectMenu(page);
     await page.getByRole("button", { name: "Speichern", exact: true }).click();
     const chunks: Buffer[] = [];
     for await (const chunk of await (await download).createReadStream()) chunks.push(Buffer.from(chunk));

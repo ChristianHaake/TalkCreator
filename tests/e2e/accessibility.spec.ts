@@ -1,4 +1,4 @@
-import { openEditor } from "./helpers";
+import { openEditor, openProjectMenu } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -28,6 +28,7 @@ for (const route of ["/", "/plan", "/hilfe", "/kontakt", "/agb"] as const) {
 test("reset dialog traps focus and restores its trigger", async ({ page }) => {
   await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
+  await openProjectMenu(page);
   const reset = page.getByRole("button", { name: "Podcastbeispiel wiederherstellen" });
   await reset.focus();
   await page.keyboard.press("Enter");

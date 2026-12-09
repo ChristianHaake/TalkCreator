@@ -1,4 +1,4 @@
-import { openEditor } from "./helpers";
+import { openEditor, openProjectMenu } from "./helpers";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -41,7 +41,7 @@ test("long and multiline content reflows in editor, preview, and print", async (
     await expect(page.getByRole("textbox")).toHaveCount(0);
     await page.emulateMedia({ media: "print" });
     await expect(note).toHaveCSS("white-space", "pre-wrap");
-    await expect(page.getByRole("button", { name: "Drucken / PDF" })).toBeHidden();
+    await expect(page.getByTestId("export-menu")).toBeHidden();
   }
 });
 
@@ -89,5 +89,6 @@ test("content-only tabs do not block editing and blocked locale storage stays us
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   await page.getByRole("combobox").selectOption("fr");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await openProjectMenu(page);
   await expect(page.getByRole("button", { name: "Enregistrer", exact: true })).toBeVisible();
 });

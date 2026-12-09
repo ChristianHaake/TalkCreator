@@ -21,6 +21,14 @@ function Harness() {
     <button onClick={session.recoverWithFreshProject}>Start fresh</button>
     <button onClick={() => session.setState({ ...session.state!, title: "Edited project" })}>Edit</button>
     <button onClick={() => session.setState({ ...session.state!, title: "Newest project" })}>Edit newest</button>
+    <button onClick={() => session.setState({
+      ...session.state!,
+      phases: { intro: [], main: [{ id: "q1", text: "Frage", notes: "" }], outro: [] },
+    })}>Add question</button>
+    <button onClick={session.undo}>Undo</button>
+    <button onClick={session.redo}>Redo</button>
+    <output aria-label="undo state">{session.canUndo ? "can" : "cannot"}</output>
+    <output aria-label="redo state">{session.canRedo ? "can" : "cannot"}</output>
     <button onClick={session.clearSession}>Clear</button>
     <button onClick={() => session.applyProject(savedProject("Imported project"))}>Import</button>
   </>;
@@ -75,6 +83,35 @@ beforeEach(() => {
   storage.get.mockResolvedValue(undefined);
   storage.set.mockResolvedValue(undefined);
   storage.del.mockResolvedValue(undefined);
+});
+
+describe("useSessionPersistence undo history", () => {
+  it("undoes and redoes structural changes and reports a truthful state", async () => {
+    storage.get.mockResolvedValue(savedProject());
+    renderHarness();
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Saved project"));
+
+    expect(screen.getByLabelText("undo state")).toHaveTextContent("cannot");
+    expect(screen.getByLabelText("redo state")).toHaveTextContent("cannot");
+
+    await act(async () => {
+      screen.getByRole("button", { name: "Add question" }).click();
+    });
+    await waitFor(() => expect(screen.getByLabelText("undo state")).toHaveTextContent("can"));
+    expect(screen.getByLabelText("redo state")).toHaveTextContent("cannot");
+
+    await act(async () => {
+      screen.getByRole("button", { name: "Undo" }).click();
+    });
+    expect(screen.getByLabelText("state")).toHaveTextContent("Saved project");
+    expect(screen.getByLabelText("redo state")).toHaveTextContent("can");
+
+    await act(async () => {
+      screen.getByRole("button", { name: "Redo" }).click();
+    });
+    expect(screen.getByLabelText("undo state")).toHaveTextContent("can");
+    expect(screen.getByLabelText("redo state")).toHaveTextContent("cannot");
+  });
 });
 
 describe("useSessionPersistence recovery and status", () => {

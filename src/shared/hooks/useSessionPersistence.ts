@@ -29,6 +29,21 @@ function downloadRecoveryPayload(payload: unknown) {
   URL.revokeObjectURL(url);
 }
 
+/**
+ * Structural fingerprint of a project: identifiers, counts and flags.
+ * Text-only edits keep the fingerprint, so they do not fill the undo history
+ * with single characters; structural changes do.
+ */
+function structureSignature(state: InterviewState): string {
+  const phases = Object.values(state.phases)
+    .flat()
+    .map((question) => [question.id, question.is_backup ? 1 : 0, question.estimated_minutes ?? 0].join(":"))
+    .join("|");
+  const checklist = state.checklist.map((item) => [item.id, item.checked ? 1 : 0].join(":")).join("|");
+  const sources = state.sources.map((item) => item.id).join("|");
+  return [state.target_minutes ?? 0, phases, checklist, sources].join("#");
+}
+
 export function useSessionPersistence(enabled = true) {
   const [state, setStateRaw] = useState<InterviewState | null>(null);
   const [storageStatus, setStorageStatus] = useState<StorageStatus>("loading");
@@ -45,6 +60,12 @@ export function useSessionPersistence(enabled = true) {
 
   const pristineRef = useRef(false);
   const prevLocaleRef = useRef(locale);
+  // Undo/Redo: recorded project states plus the states to redo after an undo.
+  const pastRef = useRef<InterviewState[]>([]);
+  const futureRef = useRef<InterviewState[]>([]);
+  const currentRef = useRef<InterviewState | null>(null);
+  const lastChangeKindRef = useRef<"structural" | "text">("structural");
+  const [historyVersion, setHistoryVersion] = useState(0);
 
   useEffect(() => {
     if (!enabled) return;
@@ -153,14 +174,59 @@ export function useSessionPersistence(enabled = true) {
     if (pristineRef.current) setStateRaw(createDefaultInterviewState(locale));
   }, [locale]);
 
+  useEffect(() => {
+    currentRef.current = state;
+  }, [state]);
+
   const setState = useCallback((next: InterviewState) => {
     pristineRef.current = false;
+    const previous = currentRef.current;
+    if (previous && previous !== next) {
+      const structural = structureSignature(previous) !== structureSignature(next);
+      // A text edit is recorded once, before the first keystroke, so that
+      // undo restores the previous wording instead of single characters.
+      if (structural || lastChangeKindRef.current !== "text") {
+        pastRef.current = [...pastRef.current, previous].slice(-50);
+        futureRef.current = [];
+        setHistoryVersion((version) => version + 1);
+      }
+      lastChangeKindRef.current = structural ? "structural" : "text";
+    }
+    currentRef.current = next;
     setStateRaw(next);
+  }, []);
+
+  // Undo and redo move through the recorded states without recording again.
+  const undo = useCallback(() => {
+    const past = pastRef.current;
+    if (past.length === 0) return;
+    const previous = past[past.length - 1];
+    const current = currentRef.current;
+    pastRef.current = past.slice(0, -1);
+    if (current) futureRef.current = [current, ...futureRef.current].slice(0, 50);
+    currentRef.current = previous;
+    setStateRaw(previous);
+    setHistoryVersion((version) => version + 1);
+  }, []);
+
+  const redo = useCallback(() => {
+    const future = futureRef.current;
+    if (future.length === 0) return;
+    const next = future[0];
+    const current = currentRef.current;
+    futureRef.current = future.slice(1);
+    if (current) pastRef.current = [...pastRef.current, current].slice(-50);
+    currentRef.current = next;
+    setStateRaw(next);
+    setHistoryVersion((version) => version + 1);
   }, []);
 
   // A confirmed import is an explicit replacement and can clear a recovery block.
   const applyProject = useCallback((next: InterviewState) => {
     pristineRef.current = false;
+    pastRef.current = [];
+    futureRef.current = [];
+    setHistoryVersion((version) => version + 1);
     dirtyRef.current = null;
     recoveryPayloadRef.current = undefined;
     setRecovery(storageUnavailableRef.current ? { kind: "unavailable" } : null);
@@ -248,6 +314,9 @@ export function useSessionPersistence(enabled = true) {
   }, [persist]);
 
   const clearSession = useCallback(() => {
+    pastRef.current = [];
+    futureRef.current = [];
+    setHistoryVersion((version) => version + 1);
     dirtyRef.current = null;
     const version = ++saveVersionRef.current;
     setStorageStatus("pending");
@@ -270,5 +339,12 @@ export function useSessionPersistence(enabled = true) {
     setStateRaw(createDefaultInterviewState(localeRef.current));
   }, [enqueueStorageOperation]);
 
-  return { state, setState, clearSession, applyProject, storageStatus, recovery, downloadRecovery, recoverWithFreshProject };
+  const canUndo = pastRef.current.length > 0;
+  const canRedo = futureRef.current.length > 0;
+  void historyVersion;
+
+  return {
+    state, setState, clearSession, applyProject, storageStatus, recovery,
+    downloadRecovery, recoverWithFreshProject, undo, redo, canUndo, canRedo,
+  };
 }

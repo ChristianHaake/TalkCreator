@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PWA installability with an offline-capable service worker.
 
 ### Changed
+- Header aligned with the sibling haak3 apps and the shared shell reference: the header bar uses 8 by 64 CSS pixel padding without a 1200 pixel inner container, the brand logo is shown at 164 by 72 CSS pixels, the language selector measures 58 by 44 pixels with its label available to screen readers only, and the menu trigger measures exactly 44 by 44 pixels.
+- Project action bar rebuilt as a centered card below the header according to the shared standard: a project disclosure bundles load, save, and a confirmed reset, icon-only undo and redo report their state truthfully and answer to Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z, and a primary export disclosure bundles the markdown export and the print output. The bar stays out of the print output and wraps cleanly down to 320 CSS pixels.
+- Undo and redo restore structural changes to the plan, such as added, removed, or reordered entries. Text edits stay in their field and keep the browser's own undo.
 - Header aligned with the sibling haak3 apps: the brand logo is shown at 164 by 72 CSS pixels in an 89-pixel-tall header bar, the menu trigger shows only its icon instead of the word "Menu", and the language selection is more compact.
 - Deployment split into a production Worker (`talkcreator`, `talkcreator.haak3.de`, `wrangler.jsonc`) and a separate Stage Worker (`interviewdesigner-stage`, `stage.talkcreator.haak3.de`, `wrangler.stage.jsonc`).
 - Build and test pipeline: `npm run verify` bundles typecheck, lint, unit tests and the production build; `npm run test:e2e` builds first and runs the browser tests against the built artifact with the production header rules.

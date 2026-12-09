@@ -1,8 +1,9 @@
 import { DragDropContext } from "@hello-pangea/dnd";
 import type { DropResult, ResponderProvided } from "@hello-pangea/dnd";
-import { ArrowLeft, FileDown, FileUp, LayoutTemplate, Printer, RotateCcw } from "lucide-react";
+import { ArrowLeft, Download, FileText, FileUp, Folder, LayoutTemplate, Printer, Trash2, Undo2, Redo2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
+import { ActionMenu } from "../components/ui/ActionMenu";
 import { ConfirmDialog } from "../components/ui/ConfirmDialog";
 import { MAX_QUESTIONS_PER_PHASE } from "../domain/projectSchema";
 import { createBlankProject, createProjectFromTemplate, type TemplateId } from "../domain/templates";
@@ -27,7 +28,7 @@ const droppablePhase: Record<string, keyof InterviewPhases> = {
 export function Home() {
   const {
     state, setState, clearSession, applyProject, storageStatus, recovery,
-    downloadRecovery, recoverWithFreshProject,
+    downloadRecovery, recoverWithFreshProject, undo, redo, canUndo, canRedo,
   } = useSession();
   const { t, locale } = useTranslation();
   const navigate = useNavigate();
@@ -59,6 +60,21 @@ export function Home() {
     return () => cancelAnimationFrame(frame);
   }, [isEditor, ready, hasProject, canvasRevision]);
   const configInputRef = useRef<HTMLInputElement>(null);
+
+  // Ctrl/Cmd+Z und Ctrl/Cmd+Shift+Z steuern den Projektverlauf; in
+  // Texteingaben bleibt die native Rückgängig-Funktion des Browsers aktiv.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== "z") return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))) return;
+      event.preventDefault();
+      if (event.shiftKey) redo();
+      else undo();
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [undo, redo]);
   const {
     handleDownload,
     handleExportMarkdown,
@@ -186,52 +202,116 @@ export function Home() {
       </>}
       {isEditor && state && !corruptStorage && <>
       <Link to="/" className={styles.startLink}><ArrowLeft size={17} aria-hidden="true" />{t("header.start")}</Link>
-      <div className={styles.actionBar}>
-        <div className={styles.actionGroup}>
-          <span>{t("home.project")}</span>
-          <button
-            aria-describedby={importError ? "project-import-error" : undefined}
-            className={styles.actionButtonSecondary}
-            onClick={() => configInputRef.current?.click()}
-            type="button"
-          >
-            <FileUp aria-hidden="true" size={17} />
-            {t("home.load")}
-          </button>
-          <button
-            className={styles.actionButtonSecondary}
-            onClick={handleDownload}
-            type="button"
-          >
-            <FileDown aria-hidden="true" size={17} />
-            {t("home.save")}
-          </button>
-          {importError && (
-            <p className={styles.importError} id="project-import-error" role="alert">
-              {importError}
-            </p>
+      <section className={styles.actionBar} aria-label={t("home.actionBar")}>
+        <div className={styles.actionBarInner}>
+        <ActionMenu
+          align="start"
+          direction="down"
+          icon={<Folder aria-hidden="true" size={17} />}
+          label={t("home.project")}
+          testId="project-menu"
+        >
+          {(close) => (
+            <>
+              <button
+                aria-describedby={importError ? "project-import-error" : undefined}
+                onClick={() => {
+                  close();
+                  configInputRef.current?.click();
+                }}
+                type="button"
+              >
+                <FileUp aria-hidden="true" size={17} />
+                {t("home.load")}
+              </button>
+              <button
+                onClick={() => {
+                  close();
+                  handleDownload();
+                }}
+                type="button"
+              >
+                <Download aria-hidden="true" size={17} />
+                {t("home.save")}
+              </button>
+              <hr className={styles.actionSeparator} />
+              <button
+                data-danger="true"
+                onClick={() => {
+                  // Das Menü bleibt offen, damit der Bestätigungsdialog den
+                  // Fokus auf diesen Eintrag zurückgeben kann.
+                  setResetOpen(true);
+                }}
+                type="button"
+              >
+                <Trash2 aria-hidden="true" size={17} />
+                {t("home.resetProject")}
+              </button>
+            </>
           )}
-        </div>
+        </ActionMenu>
         <div className={styles.actionGroup}>
-          <span>{t("home.export")}</span>
           <button
-            className={styles.actionButtonSecondary}
-            onClick={handleExportMarkdown}
+            aria-label={t("home.undo")}
+            className={styles.iconButton}
+            disabled={!canUndo}
+            onClick={undo}
+            title={t("home.undoTitle")}
             type="button"
           >
-            <FileDown aria-hidden="true" size={17} />
-            {t("home.exportMd")}
+            <Undo2 aria-hidden="true" size={18} />
           </button>
           <button
-            className={styles.actionButtonPrimary}
-            onClick={() => window.print()}
+            aria-label={t("home.redo")}
+            className={styles.iconButton}
+            disabled={!canRedo}
+            onClick={redo}
+            title={t("home.redoTitle")}
             type="button"
           >
-            <Printer aria-hidden="true" size={17} />
-            {t("home.print")}
+            <Redo2 aria-hidden="true" size={18} />
           </button>
         </div>
-      </div>
+        <ActionMenu
+          align="end"
+          direction="down"
+          icon={<Download aria-hidden="true" size={17} />}
+          label={t("home.export")}
+          primary
+          testId="export-menu"
+        >
+          {(close) => (
+            <>
+              <button
+                onClick={() => {
+                  close();
+                  handleExportMarkdown();
+                }}
+                type="button"
+              >
+                <FileText aria-hidden="true" size={17} />
+                {t("home.exportMd")}
+              </button>
+              <button
+                onClick={() => {
+                  close();
+                  window.print();
+                }}
+                type="button"
+              >
+                <Printer aria-hidden="true" size={17} />
+                {t("home.print")}
+              </button>
+            </>
+          )}
+        </ActionMenu>
+        {importError && (
+          <p className={styles.importError} id="project-import-error" role="alert">
+            {importError}
+          </p>
+        )}
+        </div>
+      </section>
       <section className={styles.canvasPanel} aria-label={t("home.canvasTitle")}>
         <div className={styles.panelHeading}>
           <div>
@@ -247,15 +327,6 @@ export function Home() {
             >
               <LayoutTemplate aria-hidden="true" size={16} />
               {t("templates.newButton")}
-            </button>
-            <button
-              className={styles.iconButton}
-              onClick={() => setResetOpen(true)}
-              title={t("home.resetProject")}
-              type="button"
-            >
-              <RotateCcw aria-hidden="true" size={18} />
-              <span className="visually-hidden">{t("home.resetProject")}</span>
             </button>
           </div>
         </div>

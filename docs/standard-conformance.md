@@ -3,11 +3,11 @@
 Standard:
 https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
-Standard version: `1.1.0-draft`
+Standard version: `1.2.0-draft`
 
 The current adoption uses the Agent-Memory copy of the standard.
 
-Last reviewed: `2026-12-08` (correction review and Stage verification; no production deployment)
+Last reviewed: `2026-12-09` (header measurement alignment and project action bar rebuild; Stage verification pending)
 
 ## Exceptions
 
@@ -47,6 +47,11 @@ Temporary or permanent: Deliberate product exception until the operator changes 
 Review date: 2026-12-08.
 
 ## App-specific decisions
+
+- The header follows the shared shell reference: 8 by 64 CSS pixel padding without an inner maximum-width container, brand logo at 164 by 72 CSS pixels, language selector at 58 by 44 pixels with the label available to screen readers only, and menu trigger at exactly 44 by 44 pixels. WebKit ignores `min-height` on a native select, so the selector height is fixed instead of only minimized.
+- The project action bar follows the "Project action bar" section of the standard: a centered card below the header, hidden in print, with a project disclosure (load, save, separated and confirmed reset), icon-only undo and redo with truthful disabled state, and a primary export disclosure that bundles the markdown export and the print output. Menus close on Escape with focus on the trigger, on outside pointer press, and when the focus leaves.
+- Undo and redo cover structural changes to the plan. Text edits remain in their field and use the browser's own undo, which the app does not intercept.
+- The reset entry in the project menu keeps the truthful app-specific label "Podcastbeispiel wiederherstellen" ("Restore podcast example") instead of the generic "Zurücksetzen", because the confirmed action replaces the current plan with the filled podcast example. The entry still sits last, separated by a divider, and uses danger styling with the trash icon.
 
 - Editable project files use `.json` with `schemaVersion: 1`.
 - Autosave uses IndexedDB and is treated as recovery, not as a replacement for explicit export.
