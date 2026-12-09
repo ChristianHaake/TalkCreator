@@ -43,9 +43,13 @@ export function Home() {
   const hasProject = Boolean(state);
   useEffect(() => {
     if (!ready) return;
+    const before = document.activeElement;
     const frame = requestAnimationFrame(() => {
       // Content pages restore their opening header/footer link on return.
       const focused = document.activeElement;
+      // Focus moved since scheduling: the user (or a test) already aimed
+      // somewhere, so the automatic focus must not steal it back.
+      if (focused && focused !== document.body && focused !== before) return;
       if (focused && focused !== document.body && !pageRef.current?.contains(focused)) return;
       const target = pageRef.current?.querySelector<HTMLElement>(isEditor
         ? '[data-testid="talk-canvas"] input, [data-testid="talk-canvas"] h1 button'

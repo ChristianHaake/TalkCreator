@@ -108,10 +108,27 @@ describe("useSessionPersistence recovery and status", () => {
       locks: { request: vi.fn((_name, _options, callback) => callback(null)) },
     });
     renderHarness();
-    await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("locked"));
+    // The lock is retried for a moment before another open tab is reported.
+    await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("locked"), { timeout: 4000 });
     expect(storage.get).not.toHaveBeenCalled();
     expect(storage.set).not.toHaveBeenCalled();
     expect(storage.del).not.toHaveBeenCalled();
+  });
+
+  it("retries the lock before it reports another open tab", async () => {
+    let attempt = 0;
+    vi.stubGlobal("navigator", {
+      language: "en",
+      locks: { request: vi.fn(async (_name, _options, callback) => {
+        attempt += 1;
+        await callback(attempt === 1 ? null : { name: "talkcreator-project-editor" });
+      }) },
+    });
+    storage.get.mockResolvedValue(savedProject());
+    renderHarness();
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Saved project"));
+    expect(screen.getByLabelText("storage status")).not.toHaveTextContent("locked");
+    expect(navigator.locks.request).toHaveBeenCalledTimes(2);
   });
 
   it.each(["absent", "rejected"])("keeps edit, import, reset and recovery temporary when locks are %s", async (kind) => {

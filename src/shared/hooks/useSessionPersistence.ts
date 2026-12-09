@@ -101,16 +101,16 @@ export function useSessionPersistence(enabled = true) {
       }
     }
     let releaseLock: (() => void) | undefined;
+    let releaseOnPageHide: (() => void) | undefined;
     if (navigator.locks?.request) {
-      // StrictMode cleans up its probe effect before this microtask acquires a lock.
-      void Promise.resolve().then(() => {
-        if (!active) return;
-        return navigator.locks.request("talkcreator-project-editor", { ifAvailable: true }, async (lock) => {
+      // A tab that was just closed frees the lock only asynchronously, so the
+      // request retries briefly before the editor reports another open tab.
+      async function acquireLock(attemptsLeft: number): Promise<void> {
+        let granted = false;
+        await navigator.locks.request("talkcreator-project-editor", { ifAvailable: true }, async (lock) => {
           if (!active) return;
-          if (!lock) {
-            setStorageStatus("locked");
-            return;
-          }
+          if (!lock) return;
+          granted = true;
           ownsEditorLockRef.current = true;
           const released = new Promise<void>((resolve) => { releaseLock = resolve; });
           await load();
@@ -119,15 +119,30 @@ export function useSessionPersistence(enabled = true) {
           await storageQueueRef.current.catch(() => {});
           ownsEditorLockRef.current = false;
         });
+        if (granted || !active) return;
+        if (attemptsLeft > 0) {
+          await new Promise((resolve) => setTimeout(resolve, 150));
+          return acquireLock(attemptsLeft - 1);
+        }
+        setStorageStatus("locked");
+      }
+      // StrictMode cleans up its probe effect before this microtask acquires a lock.
+      void Promise.resolve().then(() => {
+        if (!active) return;
+        return acquireLock(12);
       }).catch(() => {
         if (active) void load();
       });
+      // Closing or reloading a tab must free the lock; unmount alone never runs.
+      releaseOnPageHide = () => releaseLock?.();
+      window.addEventListener("pagehide", releaseOnPageHide);
     } else {
       // Without atomic tab coordination, editing stays temporary rather than overwriting another tab.
       void load();
     }
     return () => {
       active = false;
+      if (releaseOnPageHide) window.removeEventListener("pagehide", releaseOnPageHide);
       releaseLock?.();
     };
   }, [enabled]);
