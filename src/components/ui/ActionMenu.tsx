@@ -84,7 +84,7 @@ export function ActionMenu({
         className={primary ? styles.primaryTrigger : styles.secondaryTrigger}
         data-testid={testId}
         aria-expanded={open}
-        aria-controls={open ? panelId : undefined}
+        aria-controls={panelId}
         aria-label={label}
         title={label}
         disabled={disabled}

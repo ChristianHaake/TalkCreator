@@ -65,7 +65,10 @@ export function Header() {
             <span>{t('footer.localDataShort')}</span>
           </div>
           <label className={styles.languageControl}>
-            <span className="visually-hidden">{t('header.languageSelect')}</span>
+            {/* The visible label text is hidden from the accessibility tree so
+                that screen readers announce the language once, as the name of
+                the select. */}
+            <span aria-hidden="true" className="visually-hidden">{t('header.languageSelect')}</span>
             <select
               className={styles.languageSelect}
               value={locale}

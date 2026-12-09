@@ -235,3 +235,41 @@ Compact shell Stage deployment: code commit `ae6f12e` was deployed to `interview
 - Production: the Cloudflare build "Push on main" succeeded and serves the asset `assets/index-DXNLBbTj.css`, identical to the Stage artifact. Production version `fa5b4ae3-927b-43b2-b8df-7fd55454e97c` carries 100 % of the traffic; the preceding compatible production version is `bd0c021e-f695-4fb8-9ed9-e87fd567531a`. The rollback was recorded, not performed.
 - Live measurement at 1611 CSS pixels on `https://talkcreator.haak3.de`: header padding `8px 64px`, header height 89, logo 164 by 72 at x = 64, language select 58 by 44, menu trigger 44 by 44. The project action bar carries the accessible name "Projektaktionen"; its controls measure 44 CSS pixels in height (Projekt 103 by 44, Rückgängig 44 by 44, Wiederholen 44 by 44, Exportieren 137 by 44) and undo and redo report themselves as disabled while the plan is unchanged. The project menu shows Laden, Speichern, and Podcastbeispiel wiederherstellen.
 - At 320 and 360 CSS pixels the header is 61 pixels high, every action bar control collapses to a 44 by 44 icon target, and no horizontal overflow appears. The Content Security Policy and `X-Frame-Options: DENY` are unchanged, and no console or page error was observed on either deployment.
+
+
+## Acceptance review of header and action bar (2026-12-10)
+
+Requested review of the header and the action bar for smartphone use, screen reader use, and 200 percent zoom, followed by a documented acceptance.
+
+### Smartphone (emulated iPhone 13, 390 by 664 CSS pixels, device pixel ratio 3, touch enabled)
+
+Measured on the production deployment:
+
+- Header: 61 CSS pixels high with 8 by 12 CSS pixel padding, logo 100 by 44, language selector 58 by 44, menu trigger 44 by 44. No horizontal overflow; the scroll width equals the viewport width.
+- Action bar: 366 by 58 CSS pixels, accessible name „Projektaktionen“. All four controls collapse to icon buttons of 44 by 44 CSS pixels (Projekt, Rückgängig, Wiederholen, Exportieren), so the touch targets remain at 44 pixels.
+- The project menu opens inside the viewport (panel 192 CSS pixels wide, left edge 19, right edge 211) and its three rows measure 44, 44, and 64 CSS pixels in height. Escape closes the menu and returns the focus to the trigger.
+- No page or console error was observed.
+
+### Screen reader (Chromium accessibility tree via the DevTools protocol, plus an automated WCAG scan)
+
+- The header banner exposes the brand link, the privacy note, and the language selector as a combobox named „Sprache auswählen“. Every option carries its language attribute and its full language name as accessible name (Deutsch, English, Français, Español, Nederlands).
+- The header menu trigger is exposed as a disclosure triangle named „Menü“ with the expanded state reported as false and as true when the panel is open; the open panel contains the navigation landmark „Hauptnavigation“ with all nine routes.
+- The action bar is exposed as a region named „Projektaktionen“. The project and export triggers report expanded=false when closed and expanded=true with the panel id in the controls property when open. Undo and redo are exposed as disabled buttons with their names („Rückgängig“, „Wiederholen“) and their shortcut tooltips.
+- Escape closes an open menu, the panel leaves the DOM, and the focus returns to the trigger.
+- The visible focus ring measures 3 pixels solid on the language selector and on the menu trigger, so the keyboard focus stays visible.
+- A WCAG 2.0/2.1 A and AA scan of the editor on the smartphone viewport reports no violations.
+- Correction found during this review: the language label was rendered as screen-reader-only text inside the label element, so the label was announced twice, once as plain text and once as the name of the select. The label text now carries aria-hidden=„true“; the accessible name of the combobox is unchanged, and the tree now announces the language exactly once. A unit test pins this behavior.
+
+### 200 percent zoom
+
+A 200 percent zoom halves the CSS viewport of the physical screen. Measured on a 1280 by 800 and a 1440 by 900 screen at device pixel ratio 2, giving CSS viewports of 640 by 400 and 720 by 450:
+
+- The header stays at 89 CSS pixels with a 164 by 72 logo, a 58 by 44 language selector, and a 44 by 44 menu trigger. No horizontal overflow.
+- The action bar stays at 58 CSS pixels high with all controls at 44 CSS pixels; at the narrower viewport the button labels collapse to icons. No horizontal overflow.
+- No page error was observed.
+
+### Result
+
+The automated part of the review is passed and now covered by the test suite: the verification gate passes with 154 unit tests, the browser suite passes with 163 tests plus 2 planned PDF skips across Chromium, Firefox, and WebKit. The new checks live in `tests/e2e/action-bar.spec.ts` (200 percent zoom, smartphone, and the WCAG scan on the smartphone viewport) and `src/components/layout/Header.test.tsx`.
+
+Still open for the operator: reading the header and the action bar with a real screen reader (VoiceOver or NVDA) on a physical smartphone, and the print output on a physical printer. Both are manual checks and are not covered by the automated evidence above.

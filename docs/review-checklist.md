@@ -8,7 +8,7 @@ Record release-specific results below.
 ## Release
 
 - Version: `0.1.0`
-- Review date: `2026-12-09` (header measurement alignment and project action bar rebuild)
+- Review date: `2026-12-10` (header and action bar acceptance review)
 - Reviewer: `Codex` (automated checks and code review; no operator/manual approval)
 - Standard version: `1.2.0-draft`
 - Deployment: Stage Worker `interviewdesigner-stage`, version `43352970-bb2c-4432-adbb-4a1bab2a3b39`, code commit `af41057`; no production deployment of these corrections.
@@ -146,7 +146,7 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 | 6 | Orange action/brand roles have safe foreground contrast. | PASS | Measured on the token values: `--brand` #ff9000 with `--on-brand` #24211e = 7.05:1, `--primary` #b84a00 on white = 5.23:1, on `--primary-soft` = 4.67:1, `--link` = 5.23:1, `--text-muted` = 6.57:1, `--focus` = 7.38:1, success 6.15:1, danger 6.05:1, warning 8.31:1 |
 | 7 | App logo/name lead in the header; the identity link preserves work. | PASS | `src/components/layout/Header.tsx:21-25` logo link to `/` with `id="app-home-link"`; the project state is not reset on navigation |
 | 8 | Header, footer, and content pages follow the shared patterns. | PASS | Header measured against the shared shell reference: 8 by 64 CSS pixel padding, logo 164 by 72, language selector 58 by 44, menu trigger 44 by 44, label for screen readers only. Project action bar follows the standard's project action bar section. Support uses action-orange, external source links include new-tab cues. Legal/manual acceptance is separate. |
-| 9 | Primary workflow works at 320px, 390px, tablet portrait, and desktop. | PARTIAL | Automated short/long-content tests cover 320, 390, 600, 601, 768, 900, 901 and 1440 CSS pixels. Real touch-device acceptance remains open. |
+| 9 | Primary workflow works at 320px, 390px, tablet portrait, and desktop. | PARTIAL | Automated short/long-content tests cover 320, 390, 600, 601, 768, 900, 901 and 1440 CSS pixels, the emulated iPhone 13 viewport of 390 by 664 CSS pixels with touch, and 200 percent zoom at a 640 by 400 CSS pixel viewport. Real touch-device acceptance remains open. |
 | 10 | Editor and preview remain readable without horizontal page scrolling. | PASS | Audit regression imports 200-character unbroken titles, participants, question, checklist and source fields; editor and preview reflow at the tested widths. |
 | 11 | Document canvas: shared export state, print without UI controls, keyboard reordering. | PARTIAL | Shared state retained; arrow focus/announcement and multiline output tested. Modal overlays are hidden for print. Chromium PDF generation passes; physical print/manual maximum-page acceptance remains open. |
 | 12 | Multi-column catalog picker. | N/A | The app has no catalog picker |
@@ -157,6 +157,7 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 | 17 | One labeled language menu with full names, no flags or code-only labels. | PASS | `Header.tsx:41-50` label plus `localeNames` with full names; `src/i18n/translationCompleteness.test.ts` pins all five locales |
 | 18 | Language selection has a 44×44px target, preserves content, updates document language, and works with blocked storage. | PASS | Five-locale workflows retained; audit regression blocks localStorage and verifies an in-memory French switch and localized export controls. |
 | 18a | Project action bar groups project, history, and output actions. | PASS | `src/components/ui/ActionMenu.tsx` disclosure with `aria-expanded`/`aria-controls`, Escape and outside-click dismissal with focus return; `src/pages/Home.tsx` project menu (load, save, confirmed reset), icon-only undo/redo with truthful disabled state, primary export menu. E2E `tests/e2e/action-bar.spec.ts`; bar is hidden in print and wraps at 320 CSS pixels. |
+| 18b | Header and action bar on smartphone, with a screen reader, and at 200 percent zoom. | PARTIAL | Measured on the production deployment at a 390 by 664 CSS pixel smartphone viewport: header 61 pixels high, action bar controls 44 by 44, menu inside the viewport, no horizontal overflow. Chromium accessibility tree: combobox with the localized language name and full language names per option, disclosure triangle for the header menu, region for the action bar with truthful expanded states and disabled undo/redo. At 200 percent zoom (CSS viewport 640 by 400) the header and action bar keep their measures without overflow. A WCAG A/AA scan on the smartphone viewport reports no violations. The review corrected a double announcement of the language label. Reading the app with a real screen reader on a physical device and printing on a physical printer remain open manual checks. |
 
 ### Accessibility
 

@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Documentation brought in line with the current state: README, architecture, standard conformance, review checklist, verification record and changelog.
 
 ### Fixed
+- The language label was announced twice by a screen reader, once as plain text and once as the name of the select. The label text is now hidden from the accessibility tree, so the language is announced once.
 - Editor lock after a tab was closed: the lock was only released when the app unmounted, so a closed tab kept the project blocked and the next tab reported "already open in another tab". The lock is now released when the page goes away and the request retries briefly before it reports another open tab.
 - Automatic focus after loading: the app moved the focus to the page heading shortly after rendering and could take it away from a control the user had already chosen. The focus is only moved when it did not change in the meantime.
 - Content Security Policy: the drag-and-drop library injects style elements and sets inline styles on its screen-reader helpers. The policy now uses a static nonce plus `unsafe-hashes` with two measured hashes instead of blocking the library or allowing `style-src 'unsafe-inline'`.

@@ -25,6 +25,9 @@ describe("language selection", () => {
     );
 
     const select = screen.getByRole("combobox", { name: "Select language" });
+    // The visible label text is hidden from the accessibility tree, so a
+    // screen reader announces the language once instead of twice.
+    expect(screen.getByText("Select language", { selector: "span" })).toHaveAttribute("aria-hidden", "true");
     expect(Array.from((select as HTMLSelectElement).options).map((option) => option.textContent)).toEqual([
       "🇩🇪", "🇬🇧", "🇫🇷", "🇪🇸", "🇳🇱",
     ]);

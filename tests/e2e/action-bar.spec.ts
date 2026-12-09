@@ -1,4 +1,5 @@
 import { openEditor, openExportMenu, openProjectMenu } from "./helpers";
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -118,4 +119,88 @@ test("the header matches the family shell measurements", async ({ page }) => {
   const labelBox = await label.boundingBox();
   expect(labelBox?.width ?? 0).toBeLessThanOrEqual(1);
   await expect(page.getByRole("combobox")).toHaveAccessibleName("Sprache auswählen");
+});
+test("the header and action bar survive a 200 percent zoom", async ({ browser }) => {
+  // A 200 percent zoom halves the CSS viewport of the physical screen.
+  const context = await browser.newContext({
+    viewport: { width: 640, height: 400 },
+    deviceScaleFactor: 2,
+  });
+  const page = await context.newPage();
+  await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
+  await page.goto("/");
+  await page.getByTestId("start-example").click();
+  await expect(page.getByTestId("talk-canvas")).toBeVisible();
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  const select = page.getByRole("combobox");
+  const selectBox = await select.boundingBox();
+  expect(Math.round(selectBox?.height ?? 0)).toBe(44);
+
+  const trigger = page.getByLabel("Menü");
+  const triggerBox = await trigger.boundingBox();
+  expect(Math.round(triggerBox?.height ?? 0)).toBe(44);
+
+  const controls = page.getByRole("region", { name: "Projektaktionen" }).getByRole("button");
+  const count = await controls.count();
+  expect(count).toBeGreaterThanOrEqual(4);
+  for (let index = 0; index < count; index += 1) {
+    const box = await controls.nth(index).boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+
+  await context.close();
+});
+
+test("the header and action bar keep 44 pixel targets on a phone", async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 664 },
+    deviceScaleFactor: 3,
+    isMobile: true,
+    hasTouch: true,
+  });
+  const page = await context.newPage();
+  await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
+  await page.goto("/");
+  await page.getByTestId("start-example").click();
+  await expect(page.getByTestId("talk-canvas")).toBeVisible();
+
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  for (const locator of [page.getByRole("combobox"), page.getByLabel("Menü")]) {
+    const box = await locator.boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+
+  const controls = page.getByRole("region", { name: "Projektaktionen" }).getByRole("button");
+  const count = await controls.count();
+  for (let index = 0; index < count; index += 1) {
+    const box = await controls.nth(index).boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  }
+
+  await page.getByTestId("project-menu").click();
+  await expect(page.getByTestId("project-menu")).toHaveAttribute("aria-expanded", "true");
+  const panelId = await page.getByTestId("project-menu").getAttribute("aria-controls");
+  const menu = page.locator("#" + panelId);
+  await expect(menu).toBeVisible();
+  const menuBox = await menu.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return { left: rect.left, right: rect.right, width: rect.width, height: rect.height };
+  });
+  expect(menuBox.left).toBeGreaterThanOrEqual(0);
+  expect(menuBox.right).toBeLessThanOrEqual(390);
+  const items = menu.getByRole("button");
+  const itemCount = await items.count();
+  for (let index = 0; index < itemCount; index += 1) {
+    const box = await items.nth(index).boundingBox();
+    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  }
+
+  const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(axe.violations).toEqual([]);
+
+  await context.close();
 });
