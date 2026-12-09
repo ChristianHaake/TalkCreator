@@ -1,7 +1,7 @@
 .header {
   position: relative;
   z-index: 10;
-  padding: 0.65rem 1.5rem;
+  padding: 0.5rem 1.5rem;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
@@ -35,7 +35,7 @@
 .logoImage {
   display: block;
   width: auto;
-  height: 48px;
+  height: 72px;
   object-fit: contain;
 }
 
@@ -69,15 +69,15 @@
 }
 
 .languageSelect {
-  width: 68px;
+  width: 56px;
   min-height: 44px;
-  padding: 0.4rem;
+  padding: 0.3rem 0.35rem;
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--control-border);
   border-radius: var(--radius-sm);
   font: inherit;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
 }
 
 .menu {
@@ -182,10 +182,6 @@
 
   .logoImage {
     height: 44px;
-  }
-
-  .menuLabel {
-    display: none;
   }
 }
 

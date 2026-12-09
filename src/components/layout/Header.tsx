@@ -86,7 +86,6 @@ export function Header() {
             <summary aria-label={t('header.menu')}>
               <Menu className={styles.openIcon} aria-hidden="true" size={22} />
               <X className={styles.closeIcon} aria-hidden="true" size={22} />
-              <span className={styles.menuLabel}>{t('header.menu')}</span>
             </summary>
             <nav aria-label={t('header.navigation')} onClick={(event) => {
               if ((event.target as Element).closest('a')) {

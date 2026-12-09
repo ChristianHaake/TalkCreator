@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PWA installability with an offline-capable service worker.
 
 ### Changed
+- Header aligned with the sibling haak3 apps: the brand logo is shown at 164 by 72 CSS pixels in an 89-pixel-tall header bar, the menu trigger shows only its icon instead of the word "Menu", and the language selection is more compact.
 - Deployment split into a production Worker (`talkcreator`, `talkcreator.haak3.de`, `wrangler.jsonc`) and a separate Stage Worker (`interviewdesigner-stage`, `stage.talkcreator.haak3.de`, `wrangler.stage.jsonc`).
 - Build and test pipeline: `npm run verify` bundles typecheck, lint, unit tests and the production build; `npm run test:e2e` builds first and runs the browser tests against the built artifact with the production header rules.
 - Dependencies and the build output are no longer versioned. The `prebuild` hook `scripts/ensure-deps.mjs` installs missing dependencies, so a clean checkout builds on the hosting provider's container.
