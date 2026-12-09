@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import userEvent from "@testing-library/user-event";
 import { useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ConfirmDialog } from "../../components/ui/ConfirmDialog";
 import {
   MAX_PROJECT_FILE_BYTES,
@@ -91,6 +91,43 @@ function renderHarness(project = currentProject) {
   );
 }
 
+// The locale provider prefers the stored choice over the browser language, so
+// the storage is the only deterministic way to pin the interface language.
+class MemoryStorage implements Storage {
+  private items = new Map<string, string>();
+
+  get length() {
+    return this.items.size;
+  }
+
+  clear() {
+    this.items.clear();
+  }
+
+  getItem(key: string) {
+    return this.items.get(key) ?? null;
+  }
+
+  key(index: number) {
+    return Array.from(this.items.keys())[index] ?? null;
+  }
+
+  removeItem(key: string) {
+    this.items.delete(key);
+  }
+
+  setItem(key: string, value: string) {
+    this.items.set(key, value);
+  }
+}
+
+beforeEach(() => {
+  Object.defineProperty(window, "localStorage", {
+    configurable: true,
+    value: new MemoryStorage(),
+  });
+});
+
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
@@ -132,7 +169,7 @@ describe("project exports", () => {
 
   it.each(Object.entries({ de, en, fr, es, nl }))("exports target and total time in %s", async (locale, dictionary) => {
     const download = captureDownload();
-    vi.spyOn(window.navigator, "language", "get").mockReturnValue(locale);
+    window.localStorage.setItem("interview-creator-locale", locale);
     renderHarness({
       ...currentProject,
       target_minutes: 20,
