@@ -1,6 +1,6 @@
 import { DragDropContext } from "@hello-pangea/dnd";
 import type { DropResult, ResponderProvided } from "@hello-pangea/dnd";
-import { ArrowLeft, Download, FileText, FileUp, Folder, LayoutTemplate, Printer, Trash2, Undo2, Redo2 } from "lucide-react";
+import { ArrowLeft, Download, FileText, FileUp, Folder, LayoutTemplate, Trash2, Undo2, Redo2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { CreatorActionBar, CreatorActionMenu } from "../creator/CreatorShell";
@@ -78,6 +78,9 @@ export function Home() {
   const {
     handleDownload,
     handleExportMarkdown,
+    handleExportDocument,
+    exportBusy,
+    exportError,
     handleUpload,
     pendingImport,
     importError,
@@ -255,18 +258,25 @@ export function Home() {
           direction="down"
           icon={<Download aria-hidden="true" size={17} />}
           label={t("home.export")}
+          busy={exportBusy}
           primary
           panelClassName={styles.actionPanel}
         >
-          <button onClick={handleExportMarkdown} type="button">
+          <button onClick={handleExportMarkdown} type="button" disabled={exportBusy}>
             <FileText aria-hidden="true" size={17} />
             {t("home.exportMd")}
           </button>
-          <button onClick={() => window.print()} type="button">
-            <Printer aria-hidden="true" size={17} />
-            {t("home.print")}
+          <button onClick={() => void handleExportDocument("pdf")} type="button" disabled={exportBusy}>
+            <FileText aria-hidden="true" size={17} />
+            {t("home.exportPdf")}
+          </button>
+          <button onClick={() => void handleExportDocument("docx")} type="button" disabled={exportBusy}>
+            <FileText aria-hidden="true" size={17} />
+            {t("home.exportDocx")}
           </button>
         </CreatorActionMenu>
+        {exportBusy && <p role="status">{t("export.preparing")}</p>}
+        {exportError && <p className={styles.importError} role="alert">{exportError}</p>}
         {importError && (
           <p className={styles.importError} id="project-import-error" role="alert">
             {importError}

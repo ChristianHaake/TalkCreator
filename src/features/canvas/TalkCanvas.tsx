@@ -11,7 +11,6 @@ import {
   Trash2,
 } from "lucide-react";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { flushSync } from "react-dom";
 import type { KeyboardEvent, RefCallback } from "react";
 import {
   MAX_CHECKLIST_ITEMS,
@@ -120,13 +119,7 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
     });
   }, [activeKey]);
 
-  useEffect(() => {
-    const finishBeforePrint = () => {
-      flushSync(() => setActiveKey(null));
-    };
-    window.addEventListener("beforeprint", finishBeforePrint);
-    return () => window.removeEventListener("beforeprint", finishBeforePrint);
-  }, []);
+
 
   const setEditButtonRef = (key: string): RefCallback<HTMLButtonElement> => (node) => {
     if (node) editButtonRefs.current.set(key, node);

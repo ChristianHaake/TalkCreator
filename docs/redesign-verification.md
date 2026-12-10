@@ -1,5 +1,17 @@
 # Redesign verification
 
+Operator acceptance recorded on **2026-12-10**: the user explicitly confirmed
+real-device operation, screenreader use, actual 200% zoom, all five interface
+languages and the legal texts including translations. Earlier pending manual
+or operator gates below are superseded by this confirmation; this is user
+acceptance, not a claim that automation performed those checks. The legal
+pages now show the approval date; AI provenance and German authority remain.
+
+Current export contract: [direct PDF and DOCX downloads](document-exports.md).
+The browser-print action was replaced on 2026-12-10; older dated print checks
+below describe the previous implementation. Physical printing is no longer
+an application export or an outstanding acceptance gate.
+
 Correction review on 2026-12-08: see [audit-remediation-2026-12-08.md](audit-remediation-2026-12-08.md). The subsequent Stage deployment and direct Stage checks are recorded in the final section below; earlier Worker records describe their dated builds.
 
 Scope: issue #20 and the following redesign and deployment work. Production is `https://talkcreator.haak3.de` (Worker `talkcreator`); the separate Stage Worker `interviewdesigner-stage` serves `https://stage.talkcreator.haak3.de`. The sections below are dated records; each one names the commit, Worker version, and measurement it refers to.

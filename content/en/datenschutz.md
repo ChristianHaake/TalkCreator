@@ -1,6 +1,6 @@
 # Privacy Notice
 
-**Editorial draft for operator review. Information about hosting and the retention of technical connection data must be confirmed before approval.**
+**Approved by the operator on 10 December 2026.**
 
 As of: 26 November 2026
 

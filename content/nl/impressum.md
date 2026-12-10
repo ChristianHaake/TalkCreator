@@ -1,6 +1,6 @@
 # Colofon
 
-**Redactioneel concept ter beoordelingsreview. Gegevens en juridische formuleringen moeten vóór vrijgave worden bevestigd.**
+**Goedgekeurd door de beheerder op 10 december 2026.**
 
 ## Gegevens op grond van § 5 DDG
 

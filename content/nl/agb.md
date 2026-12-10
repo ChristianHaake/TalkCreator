@@ -1,6 +1,6 @@
 # Gebruiksvoorwaarden
 
-**Concept ter beoordelingsreview. Deze versie is nog niet goedgekeurd.**
+**Goedgekeurd door de beheerder op 10 december 2026.**
 
 Stand: 26 november 2026
 

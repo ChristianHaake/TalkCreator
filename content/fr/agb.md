@@ -1,6 +1,6 @@
 # Conditions d'utilisation
 
-**Projet de texte soumis à validation de l'exploitant. Cette version n'est pas encore approuvée.**
+**Approuvé par l’exploitant le 10 décembre 2026.**
 
 En date du : 26 novembre 2026
 

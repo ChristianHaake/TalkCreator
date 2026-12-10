@@ -1,6 +1,6 @@
 # Aviso de privacidad
 
-**Borrador editorial pendiente de revisión del operador. Los datos sobre el alojamiento y la conservación de los datos técnicos de conexión deben confirmarse antes de la aprobación.**
+**Aprobado por el operador el 10 de diciembre de 2026.**
 
 Fecha: 26 de noviembre de 2026
 

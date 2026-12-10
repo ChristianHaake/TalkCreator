@@ -26,6 +26,6 @@ Plane kurze Übergänge zwischen den Themen und halte die geschätzte Dauer pro 
 
 ## 4. Leitfaden für die Aufnahme vorbereiten
 
-Lies den Ablauf laut durch. Klingt der Einstieg natürlich? Ist jede Frage in einem Satz verständlich? Sind Reservefragen wirklich verzichtbar? Im [TalkCreator-Editor](/) kannst du Titel und Gesprächspartner eintragen, den Ablauf auf Einstieg, Hauptteil und Abschluss verteilen und Fragen mit Notizen, Zeitansätzen oder einer Backup-Markierung versehen. Checkliste und Quellen bleiben Teil desselben Dokuments. Drucke den Leitfaden aus oder nutze die PDF-Ausgabe im Browser. Eine Projektdatei kannst du für die weitere Planung speichern.
+Lies den Ablauf laut durch. Klingt der Einstieg natürlich? Ist jede Frage in einem Satz verständlich? Sind Reservefragen wirklich verzichtbar? Im [TalkCreator-Editor](/) kannst du Titel und Gesprächspartner eintragen, den Ablauf auf Einstieg, Hauptteil und Abschluss verteilen und Fragen mit Notizen, Zeitansätzen oder einer Backup-Markierung versehen. Checkliste und Quellen bleiben Teil desselben Dokuments. Lade den Leitfaden direkt als PDF mit auswählbarem Text oder als bearbeitbare Word-Datei (DOCX) herunter. Eine Projektdatei kannst du für die weitere Planung speichern.
 
 Unter [Beispiele und Startvorlagen](/beispiele) findest du einen Ausgangspunkt für Podcastgespräche. Wenn dein Schwerpunkt auf einer einzelnen Person und vertiefenden Nachfragen liegt, passt auch die Anleitung [ein Interview planen](/interview-planen).

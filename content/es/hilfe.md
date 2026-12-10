@@ -2,13 +2,13 @@
 
 ## ¿Qué hace TalkCreator?
 
-TalkCreator te ayuda a preparar guías estructuradas para entrevistas, pódcast, debates o conversaciones en clase. Organizas la conversación en tres fases (introducción, parte principal y conclusión), añades una lista de preparación y fuentes, y al final imprimes una guía clara.
+TalkCreator te ayuda a preparar guías estructuradas para entrevistas, pódcast, debates o conversaciones en clase. Organizas la conversación en tres fases (introducción, parte principal y conclusión), añades una lista de preparación y fuentes, y al final descargas una guía clara en PDF o Word.
 
 ## Inicio rápido
 
 1. **Elegir formato:** En la página de inicio, elige entrevista, pódcast, debate o conversación en clase. El nuevo plan no contiene preguntas de ejemplo: empieza por el título. Puedes retomar un plan existente con el botón para continuar. La opción de ejemplo abre un plan completo solo cuando la eliges.
 2. **Editar elementos:** Añade preguntas o tareas en las tres fases, con notas, duración y la marca «Opcional / Reserva». Los botones de flecha cambian el orden dentro de una fase. Arrastra el control, o usa Espacio y las flechas sobre él, para mover elementos entre fases.
-3. **Usar el resultado:** El documento muestra tu guía. La barra de proyecto superior reúne **Proyecto** con **Cargar**, **Guardar** y el **Restaurar el ejemplo de pódcast** confirmado, junto a **Deshacer** y **Rehacer**, y **Exportar** con **Exportar (MD)** e **Imprimir / PDF**. En pantallas estrechas también puedes abrir la **Vista previa** de solo lectura.
+3. **Usar el resultado:** El documento muestra tu guía. La barra de proyecto superior reúne **Proyecto** con **Cargar**, **Guardar** y el **Restaurar el ejemplo de pódcast** confirmado, junto a **Deshacer** y **Rehacer**, y **Exportar** con **Exportar (MD)**, **Descargar PDF** y **Descargar Word (DOCX)**. En pantallas estrechas también puedes abrir la **Vista previa** de solo lectura.
 
 ## Guardar y abrir proyectos
 
@@ -26,7 +26,7 @@ Eliminar una pregunta, un punto de la lista o una fuente requiere confirmación.
 ## Dispositivos y archivos compatibles
 
 - **Navegadores:** Versiones actuales de Firefox, Chrome, Edge y Safari en equipos de escritorio y dispositivos móviles. En pantallas estrechas, usa el selector superior para cambiar entre el editor y la vista previa.
-- **Archivos:** Archivos de proyecto `.json` (máximo 40 MiB), exportación Markdown (`.md`) o impresión/PDF mediante el diálogo de impresión del navegador.
+- **Archivos:** Archivos de proyecto `.json` (máximo 40 MiB), descarga directa en Markdown (`.md`), PDF con texto seleccionable o Word editable (`.docx`). PDF y Word incluyen preguntas, notas, duraciones, elementos opcionales, lista de preparación y fuentes; los textos largos se distribuyen en varias páginas. No se abre un diálogo de impresión. El archivo de proyecto sigue siendo el formato para volver a abrir el plan en la aplicación.
 - **Sin conexión:** Después de la primera visita, la aplicación también funciona sin conexión a Internet.
 
 ## Comentarios

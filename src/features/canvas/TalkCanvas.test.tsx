@@ -439,20 +439,6 @@ describe("TalkCanvas", () => {
     expect(screen.getByText("javascript:alert(1)")).toBeInTheDocument();
   });
 
-  it("returns to the clean document state before printing", async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-
-    await user.click(screen.getByRole("button", { name: /^Edit item 1:/ }));
-    expect(screen.getByRole("textbox", { name: "Item 1" })).toBeInTheDocument();
-
-    window.dispatchEvent(new Event("beforeprint"));
-
-    expect(screen.queryByRole("textbox", { name: "Item 1" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Edit item 1:/ })).toHaveTextContent(
-      "First question",
-    );
-  });
 
   it("omits aria-controls on closed question edit buttons and binds aria-expanded dynamically", async () => {
     const user = userEvent.setup();

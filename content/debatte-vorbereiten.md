@@ -20,6 +20,6 @@ Für die Frage „Soll die private Handynutzung in den Pausen eingeschränkt wer
 
 ## Leitfaden im Editor anlegen
 
-Lege im [TalkCreator-Editor](/) Titel, Zielgruppe und Zeitrahmen an. Nutze Einstieg, Hauptteil und Abschluss, um Eröffnung, Argumente, Rückfragen und Schlussworte zu ordnen. Schreibe Moderationshinweise und Gesprächsregeln in die Notizen, ergänze Zeitangaben und markiere optionale Rückfragen als Reserve. Eine Checkliste kann offene Aufgaben wie Quellenprüfung, Rollenverteilung und Technikprobe festhalten. Füge Quellen im Plan hinzu und drucke anschließend den Leitfaden oder exportiere ihn als Markdown.
+Lege im [TalkCreator-Editor](/) Titel, Zielgruppe und Zeitrahmen an. Nutze Einstieg, Hauptteil und Abschluss, um Eröffnung, Argumente, Rückfragen und Schlussworte zu ordnen. Schreibe Moderationshinweise und Gesprächsregeln in die Notizen, ergänze Zeitangaben und markiere optionale Rückfragen als Reserve. Eine Checkliste kann offene Aufgaben wie Quellenprüfung, Rollenverteilung und Technikprobe festhalten. Füge Quellen im Plan hinzu und lade anschließend den Leitfaden als PDF, Word-Datei (DOCX) oder Markdown herunter.
 
 Weitere Anregungen bietet die Seite [Beispiele](/beispiele); für eine Unterrichtsrunde mit Lernfragen passt auch [ein Plan für ein Unterrichtsgespräch](/unterrichtsgespraech-planen).

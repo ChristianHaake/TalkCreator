@@ -1,6 +1,6 @@
 # Impressum
 
-**Redaktioneller Entwurf zur Betreiberprüfung. Angaben und rechtliche Formulierungen müssen vor der Freigabe bestätigt werden.**
+**Vom Betreiber am 10. Dezember 2026 freigegeben.**
 
 ## Angaben gemäß § 5 DDG
 

@@ -6,7 +6,7 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
 });
 
-test("long and multiline content reflows in editor, preview, and print", async ({ page, browserName }) => {
+test("long and multiline content reflows in editor and preview", async ({ page }) => {
   await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
   const project = {
@@ -35,14 +35,7 @@ test("long and multiline content reflows in editor, preview, and print", async (
   await page.getByRole("button", { name: "Bearbeiten", exact: true }).click();
   await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
   await page.getByRole("textbox").first().fill("Druckprüfung");
-  if (browserName === "chromium") {
-    const pdf = await page.pdf({ format: "A4", printBackground: true });
-    expect(pdf.byteLength).toBeGreaterThan(1000);
-    await expect(page.getByRole("textbox")).toHaveCount(0);
-    await page.emulateMedia({ media: "print" });
-    await expect(note).toHaveCSS("white-space", "pre-wrap");
-    await expect(page.locator('[data-creator-action-trigger="primary"]')).toBeHidden();
-  }
+
 });
 
 test("deletion preserves work on cancel and keyboard reordering preserves focus", async ({ page }) => {

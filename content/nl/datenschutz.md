@@ -1,6 +1,6 @@
 # Privacyverklaring
 
-**Redactioneel concept ter beoordelingsreview. Gegevens over hosting en het bewaren van technische verbindingsgegevens moeten vóór vrijgave worden bevestigd.**
+**Goedgekeurd door de beheerder op 10 december 2026.**
 
 Stand: 26 november 2026
 

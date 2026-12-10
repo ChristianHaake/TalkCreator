@@ -38,10 +38,10 @@ test("edits a plan, restores it, switches language, and exports JSON", async ({ 
 
 const languageCases = [
   { locale: "de", saved: "Lokal gespeichert", save: "Speichern", markdown: "Export (MD)", template: "Neu aus Vorlage", templateTitle: "Neues Projekt aus Vorlage", invalid: "Die Datei enthält kein gültiges JSON.", notice: undefined, germanLink: undefined },
-  { locale: "en", saved: "Saved locally", save: "Save", markdown: "Export (MD)", template: "New from template", templateTitle: "New project from template", invalid: "The file does not contain valid JSON.", notice: "This text was translated with AI assistance. The German version is authoritative and has not been approved yet.", germanLink: "Go to the German version" },
-  { locale: "fr", saved: "Enregistré localement", save: "Enregistrer", markdown: "Exporter (MD)", template: "Nouveau depuis un modèle", templateTitle: "Nouveau projet depuis un modèle", invalid: "Le fichier ne contient pas de JSON valide.", notice: "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi et n’est pas encore approuvée.", germanLink: "Aller à la version allemande" },
-  { locale: "es", saved: "Guardado localmente", save: "Guardar", markdown: "Exportar (MD)", template: "Nuevo desde plantilla", templateTitle: "Nuevo proyecto desde plantilla", invalid: "El archivo no contiene JSON válido.", notice: "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia y aún no está aprobada.", germanLink: "Ir a la versión alemana" },
-  { locale: "nl", saved: "Lokaal opgeslagen", save: "Opslaan", markdown: "Exporteren (MD)", template: "Nieuw uit sjabloon", templateTitle: "Nieuw project uit sjabloon", invalid: "Het bestand bevat geen geldige JSON.", notice: "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend en is nog niet goedgekeurd.", germanLink: "Ga naar de Duitse versie" },
+  { locale: "en", saved: "Saved locally", save: "Save", markdown: "Export (MD)", template: "New from template", templateTitle: "New project from template", invalid: "The file does not contain valid JSON.", notice: "This text was translated with AI assistance. The German version is authoritative.", germanLink: "Go to the German version" },
+  { locale: "fr", saved: "Enregistré localement", save: "Enregistrer", markdown: "Exporter (MD)", template: "Nouveau depuis un modèle", templateTitle: "Nouveau projet depuis un modèle", invalid: "Le fichier ne contient pas de JSON valide.", notice: "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi.", germanLink: "Aller à la version allemande" },
+  { locale: "es", saved: "Guardado localmente", save: "Guardar", markdown: "Exportar (MD)", template: "Nuevo desde plantilla", templateTitle: "Nuevo proyecto desde plantilla", invalid: "El archivo no contiene JSON válido.", notice: "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia.", germanLink: "Ir a la versión alemana" },
+  { locale: "nl", saved: "Lokaal opgeslagen", save: "Opslaan", markdown: "Exporteren (MD)", template: "Nieuw uit sjabloon", templateTitle: "Nieuw project uit sjabloon", invalid: "Het bestand bevat geen geldige JSON.", notice: "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend.", germanLink: "Ga naar de Duitse versie" },
 ] as const;
 
 for (const language of languageCases) {
@@ -229,29 +229,6 @@ test("corrupt saved data can be downloaded and explicitly replaced", async ({ pa
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
 });
 
-test("print layout contains the document", async ({ page, browserName }) => {
-  await openEditor(page);
-  await expect(page.getByTestId("talk-canvas")).toBeVisible();
-  await page.evaluate(() => {
-    const win = window as unknown as { __printCalls?: number; print: () => void };
-    win.__printCalls = 0;
-    win.print = () => {
-      win.__printCalls = (win.__printCalls ?? 0) + 1;
-    };
-  });
-  await openExportMenu(page);
-  await page.getByRole("button", { name: "Drucken / PDF" }).click();
-  await expect.poll(() => page.evaluate(() => (window as unknown as { __printCalls?: number }).__printCalls ?? 0)).toBe(1);
-
-  await page.emulateMedia({ media: "print" });
-  await expect(page.getByTestId("talk-canvas")).toBeVisible();
-  await expect(page.locator('[data-creator-action-trigger="primary"]')).toBeHidden();
-  if (browserName === "chromium") {
-    const pdf = await page.pdf({ format: "A4", printBackground: true });
-    expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
-    expect(pdf.byteLength).toBeGreaterThan(1000);
-  }
-});
 
 test("direct content routes retain the plan", async ({ page }) => {
   await openEditor(page);
