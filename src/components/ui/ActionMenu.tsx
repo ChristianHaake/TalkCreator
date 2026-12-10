@@ -44,12 +44,15 @@ export function ActionMenu({
       if (!target || !rootRef.current?.contains(target)) {
         // A dialog above the menu keeps the menu open so that the dialog can
         // hand the focus back to its trigger.
-        if (target instanceof Element && target.closest('[role="dialog"]')) return;
+        if (target instanceof Element && target.closest('dialog, [role="dialog"]')) return;
         setOpen(false);
       }
     };
     const escape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      // A modal dialog handles Escape itself. Preventing the default here
+      // would swallow the native cancel event of the dialog.
+      if (event.target instanceof Element && event.target.closest('dialog, [role="dialog"]')) return;
       event.preventDefault();
       setOpen(false);
       triggerRef.current?.focus();
@@ -74,7 +77,7 @@ export function ActionMenu({
         if (!next || event.currentTarget.contains(next)) return;
         // A dialog that took the focus keeps the menu open so that the
         // dialog can hand the focus back to its trigger.
-        if (next instanceof Element && next.closest('[role="dialog"]')) return;
+        if (next instanceof Element && next.closest('dialog, [role="dialog"]')) return;
         setOpen(false);
       }}
     >

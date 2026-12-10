@@ -15,6 +15,12 @@ import type { InterviewState } from "../../domain/types";
 import { LocaleProvider } from "../../i18n";
 import { TalkCanvas } from "./TalkCanvas";
 
+// jsdom lacks native dialog methods; the browser suite exercises focus and Escape.
+if (!HTMLDialogElement.prototype.showModal) {
+  HTMLDialogElement.prototype.showModal = function () { this.open = true; };
+  HTMLDialogElement.prototype.close = function () { this.open = false; };
+}
+
 const baseState: InterviewState = {
   schemaVersion: 1,
   id: "project-1",
@@ -335,7 +341,7 @@ describe("TalkCanvas", () => {
     const user = userEvent.setup();
     render(<Harness />);
     await user.click(screen.getByRole("button", { name: "Delete item 1" }));
-    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.getByText("First question")).toBeInTheDocument();
     expect(screen.getByText("First note")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Delete item 1" })).toHaveFocus();
