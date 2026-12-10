@@ -25,19 +25,27 @@ describe("language selection", () => {
     );
 
     const select = screen.getByRole("combobox", { name: "Select language" });
-    // The visible label text is hidden from the accessibility tree, so a
-    // screen reader announces the language once instead of twice.
-    expect(screen.getByText("Select language", { selector: "span" })).toHaveAttribute("aria-hidden", "true");
+    // The label text is visually hidden, so a screen reader announces the
+    // language once, as the name of the select.
+    expect(screen.getByText("Select language", { selector: "span" })).toHaveAttribute("data-creator-sr-only");
     expect(Array.from((select as HTMLSelectElement).options).map((option) => option.textContent)).toEqual([
       "🇩🇪", "🇬🇧", "🇫🇷", "🇪🇸", "🇳🇱",
     ]);
 
     expect(screen.getByRole("option", { name: "Français" })).toHaveAttribute("lang", "fr");
 
-    fireEvent.click(screen.getByLabelText("Menu"));
+    const trigger = screen.getByRole("button", { name: "Menu" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
     for (const [label, href] of [["Help", "/hilfe"], ["Contact", "/kontakt"], ["Examples", "/beispiele"], ["About", "/ueber"], ["Terms", "/agb"], ["Privacy", "/datenschutz"], ["Legal", "/impressum"]]) {
       expect(screen.getByRole("link", { name: label })).toHaveAttribute("href", href);
     }
+
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(document.activeElement).toBe(trigger);
+    expect(screen.getByRole("link", { name: /talkcreator/i })).toHaveAttribute("href", "/");
 
     fireEvent.change(select, { target: { value: "fr" } });
 

@@ -13,8 +13,8 @@ test("the action bar groups project, history, and export actions", async ({ page
   const bar = page.getByRole("region", { name: "Projektaktionen" });
   await expect(bar).toBeVisible();
 
-  const projectTrigger = page.getByTestId("project-menu");
-  const exportTrigger = page.getByTestId("export-menu");
+  const projectTrigger = page.getByRole("button", { name: "Projekt", exact: true });
+  const exportTrigger = page.getByRole("button", { name: "Exportieren", exact: true });
   await expect(projectTrigger).toHaveAttribute("aria-expanded", "false");
   await expect(exportTrigger).toHaveAttribute("aria-expanded", "false");
 
@@ -60,7 +60,7 @@ test("the export menu bundles markdown and print", async ({ page }) => {
 
 test("the menus close on Escape and outside clicks", async ({ page }) => {
   await openEditor(page);
-  const projectTrigger = page.getByTestId("project-menu");
+  const projectTrigger = page.getByRole("button", { name: "Projekt", exact: true });
   await projectTrigger.click();
   await expect(projectTrigger).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
@@ -181,9 +181,10 @@ test("the header and action bar keep 44 pixel targets on a phone", async ({ brow
     expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
   }
 
-  await page.getByTestId("project-menu").click();
-  await expect(page.getByTestId("project-menu")).toHaveAttribute("aria-expanded", "true");
-  const panelId = await page.getByTestId("project-menu").getAttribute("aria-controls");
+  const projectTrigger = page.getByRole("button", { name: "Projekt", exact: true });
+  await projectTrigger.click();
+  await expect(projectTrigger).toHaveAttribute("aria-expanded", "true");
+  const panelId = await projectTrigger.getAttribute("aria-controls");
   const menu = page.locator("#" + panelId);
   await expect(menu).toBeVisible();
   const menuBox = await menu.evaluate((element) => {

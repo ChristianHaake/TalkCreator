@@ -158,7 +158,7 @@ test("registers the service worker and fills the precache", async ({ page }) => 
     await page.reload();
     await expect(page.getByTestId("talk-canvas")).toBeVisible();
     await page.getByRole("combobox").selectOption("fr");
-    await page.locator("header summary").click();
+    await page.locator("header [data-creator-menu-trigger]").click();
     await page.locator("header nav").getByRole("link", { name: "Aide", exact: true }).click();
     await expect(page).toHaveURL(/\/hilfe$/);
     await expect(page.getByRole("heading", { level: 1, name: "Aide", exact: true })).toBeVisible();

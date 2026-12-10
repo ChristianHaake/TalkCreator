@@ -3,7 +3,7 @@ import type { DropResult, ResponderProvided } from "@hello-pangea/dnd";
 import { ArrowLeft, Download, FileText, FileUp, Folder, LayoutTemplate, Printer, Trash2, Undo2, Redo2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
-import { ActionMenu } from "../components/ui/ActionMenu";
+import { CreatorActionBar, CreatorActionMenu } from "../creator/CreatorShell";
 import { ConfirmDialog } from "../components/ui/ConfirmDialog";
 import { MAX_QUESTIONS_PER_PHASE } from "../domain/projectSchema";
 import { createBlankProject, createProjectFromTemplate, type TemplateId } from "../domain/templates";
@@ -202,58 +202,36 @@ export function Home() {
       </>}
       {isEditor && state && !corruptStorage && <>
       <Link to="/" className={styles.startLink}><ArrowLeft size={17} aria-hidden="true" />{t("header.start")}</Link>
-      <section className={styles.actionBar} aria-label={t("home.actionBar")}>
-        <div className={styles.actionBarInner}>
-        <ActionMenu
-          align="start"
+      <CreatorActionBar className={styles.actionBar} label={t("home.actionBar")}>
+        <CreatorActionMenu
           direction="down"
           icon={<Folder aria-hidden="true" size={17} />}
           label={t("home.project")}
-          testId="project-menu"
+          panelClassName={`${styles.actionPanel} ${styles.actionPanelStart}`}
         >
-          {(close) => (
-            <>
-              <button
-                aria-describedby={importError ? "project-import-error" : undefined}
-                onClick={() => {
-                  close();
-                  configInputRef.current?.click();
-                }}
-                type="button"
-              >
-                <FileUp aria-hidden="true" size={17} />
-                {t("home.load")}
-              </button>
-              <button
-                onClick={() => {
-                  close();
-                  handleDownload();
-                }}
-                type="button"
-              >
-                <Download aria-hidden="true" size={17} />
-                {t("home.save")}
-              </button>
-              <hr className={styles.actionSeparator} />
-              <button
-                data-danger="true"
-                onClick={() => {
-                  // Das Menü bleibt offen, damit der Bestätigungsdialog den
-                  // Fokus auf diesen Eintrag zurückgeben kann.
-                  setResetOpen(true);
-                }}
-                type="button"
-              >
-                <Trash2 aria-hidden="true" size={17} />
-                {t("home.resetProject")}
-              </button>
-            </>
-          )}
-        </ActionMenu>
+          <button
+            aria-describedby={importError ? "project-import-error" : undefined}
+            onClick={() => configInputRef.current?.click()}
+            type="button"
+          >
+            <FileUp aria-hidden="true" size={17} />
+            {t("home.load")}
+          </button>
+          <button onClick={handleDownload} type="button">
+            <Download aria-hidden="true" size={17} />
+            {t("home.save")}
+          </button>
+          <hr className={styles.actionSeparator} />
+          <button data-danger="true" onClick={() => setResetOpen(true)} type="button">
+            <Trash2 aria-hidden="true" size={17} />
+            {t("home.resetProject")}
+          </button>
+        </CreatorActionMenu>
         <div className={styles.actionGroup}>
           <button
             aria-label={t("home.undo")}
             className={styles.iconButton}
+            data-creator-icon-button=""
             disabled={!canUndo}
             onClick={undo}
             title={t("home.undoTitle")}
@@ -264,6 +242,7 @@ export function Home() {
           <button
             aria-label={t("home.redo")}
             className={styles.iconButton}
+            data-creator-icon-button=""
             disabled={!canRedo}
             onClick={redo}
             title={t("home.redoTitle")}
@@ -272,46 +251,28 @@ export function Home() {
             <Redo2 aria-hidden="true" size={18} />
           </button>
         </div>
-        <ActionMenu
-          align="end"
+        <CreatorActionMenu
           direction="down"
           icon={<Download aria-hidden="true" size={17} />}
           label={t("home.export")}
           primary
-          testId="export-menu"
+          panelClassName={styles.actionPanel}
         >
-          {(close) => (
-            <>
-              <button
-                onClick={() => {
-                  close();
-                  handleExportMarkdown();
-                }}
-                type="button"
-              >
-                <FileText aria-hidden="true" size={17} />
-                {t("home.exportMd")}
-              </button>
-              <button
-                onClick={() => {
-                  close();
-                  window.print();
-                }}
-                type="button"
-              >
-                <Printer aria-hidden="true" size={17} />
-                {t("home.print")}
-              </button>
-            </>
-          )}
-        </ActionMenu>
+          <button onClick={handleExportMarkdown} type="button">
+            <FileText aria-hidden="true" size={17} />
+            {t("home.exportMd")}
+          </button>
+          <button onClick={() => window.print()} type="button">
+            <Printer aria-hidden="true" size={17} />
+            {t("home.print")}
+          </button>
+        </CreatorActionMenu>
         {importError && (
           <p className={styles.importError} id="project-import-error" role="alert">
             {importError}
           </p>
         )}
-        </div>
-      </section>
+      </CreatorActionBar>
       <section className={styles.canvasPanel} aria-label={t("home.canvasTitle")}>
         <div className={styles.panelHeading}>
           <div>
