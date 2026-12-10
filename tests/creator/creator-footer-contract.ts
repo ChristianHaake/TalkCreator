@@ -6,6 +6,12 @@ export async function expectCreatorFooter(page: Page, localizedDirectoryLabel: s
   await expect(footer.getByRole('navigation')).toHaveAccessibleName(/\S/);
   await expect(directory).toBeVisible();
   await expect(directory).toHaveAccessibleDescription(/\S/);
+  // The new-tab hint must not rely on aria-description; support for it is
+  // uneven, so the contract pins the aria-describedby route.
+  await expect(directory).not.toHaveAttribute('aria-description', /.+/);
+  const hintId = await directory.getAttribute('aria-describedby');
+  expect(hintId).toBeTruthy();
+  await expect(page.locator(`[id="${hintId}"]`)).toHaveText(/\S/);
   await expect(directory).toHaveAttribute('href', 'https://haak3.de/apps-fur-die-schule/');
   await expect(directory).toHaveAttribute('target', '_blank');
   await expect(directory).toHaveAttribute('rel', /\bnoopener\b/);
