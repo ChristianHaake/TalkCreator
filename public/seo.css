@@ -1,6 +1,7 @@
 .seo-site, .seo-fallback { color: #24211f; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
 .seo-site { margin: 0; background: #faf8f4; }
 .seo-main a, .seo-fallback a { color: #9c3e00; text-underline-offset: .15em; }
+.seo-main article a { text-decoration: underline; }
 .seo-main a:hover, .seo-fallback a:hover { color: #6f2d00; }
 .seo-site a:focus-visible, .seo-fallback a:focus-visible { outline: 3px solid #b84a00; outline-offset: 3px; }
 .seo-skip { position: absolute; left: -9999px; top: .5rem; background: white; padding: .5rem; }
