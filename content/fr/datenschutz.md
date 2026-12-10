@@ -36,7 +36,7 @@ Tu peux supprimer toi-même tes données à tout moment :
 
 ## 3. Cookies et analyse
 
-L'application elle-même ne dépose aucun cookie et n'intègre aucun outil d'analyse web. Le fait que le fournisseur d'hébergement utilise éventuellement, dans certains cas, des cookies techniques ou des mécanismes de sécurité doit être vérifié par l'exploitant au regard de la configuration Cloudflare active.
+L'application elle-même ne dépose aucun cookie à des fins de profilage ou de publicité. Pour la mesure technique d'audience et de performance, ce site utilise Cloudflare Web Analytics. Le script intégré est chargé depuis `static.cloudflareinsights.com` et envoie des données de mesure sans cookies publicitaires ni de suivi vers `cloudflareinsights.com/cdn-cgi/rum`. Le chemin de la page, le référent ainsi que des données relatives au navigateur et aux performances peuvent être traités. Le fait que le fournisseur d'hébergement utilise éventuellement d'autres mécanismes techniques de sécurité doit être vérifié par l'exploitant au regard de la configuration Cloudflare active. Informations complémentaires : [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) et [politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
 ## 4. Fichiers de projet (enregistrer / charger / exporter)
 

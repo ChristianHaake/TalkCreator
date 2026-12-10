@@ -412,8 +412,8 @@ export const TalkCanvas = memo(function TalkCanvas({ state, onChange }: Props) {
                 className={styles.editableQuestion}
                 type="button"
                 onClick={() => setActiveKey(key)}
-                aria-expanded="false"
-                aria-controls={`canvas-question-editor-${phase}-${question.id}`}
+                aria-expanded={isEditing}
+                aria-controls={isEditing ? `canvas-question-editor-${phase}-${question.id}` : undefined}
               >
                 <span className="visually-hidden">
                   {t("editor.editQuestion", { number: index + 1 })}:{" "}

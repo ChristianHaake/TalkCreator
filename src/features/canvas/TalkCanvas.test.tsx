@@ -453,4 +453,24 @@ describe("TalkCanvas", () => {
       "First question",
     );
   });
+
+  it("omits aria-controls on closed question edit buttons and binds aria-expanded dynamically", async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+
+    const editButton = screen.getByRole("button", { name: /^Edit item 1:/ });
+    expect(editButton).toHaveAttribute("aria-expanded", "false");
+    expect(editButton).not.toHaveAttribute("aria-controls");
+
+    await user.click(editButton);
+    expect(screen.getByRole("group", { name: "Item 1" })).toHaveAttribute(
+      "id",
+      "canvas-question-editor-main-question-1",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Done" }));
+    const restoredButton = screen.getByRole("button", { name: /^Edit item 1:/ });
+    expect(restoredButton).toHaveAttribute("aria-expanded", "false");
+    expect(restoredButton).not.toHaveAttribute("aria-controls");
+  });
 });

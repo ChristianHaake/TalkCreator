@@ -36,7 +36,7 @@ Je kunt je gegevens te allen tijde zelf verwijderen:
 
 ## 3. Cookies en analyse
 
-De applicatie zelf plaatst geen cookies en gebruikt geen webanalysetools. Of de hostingprovider in individuele gevallen technische cookies of beveiligingsmechanismen inzet, moet de beheerder controleren aan de hand van de actieve Cloudflare-configuratie.
+De applicatie zelf plaatst geen cookies voor gebruikersprofielen of reclame. Voor technische bereik- en prestatiemeting gebruikt deze website Cloudflare Web Analytics. Het opgenomen script wordt geladen vanaf `static.cloudflareinsights.com` en stuurt meetgegevens zonder advertentie- of trackingcookies naar `cloudflareinsights.com/cdn-cgi/rum`. Het paginapad, de verwijzende pagina en browser- en prestatiegegevens kunnen worden verwerkt. Of de hostingprovider in individuele gevallen aanvullende technische beveiligingsmechanismen inzet, moet de beheerder controleren aan de hand van de actieve Cloudflare-configuratie. Meer informatie: [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) en [Privacyverklaring van Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
 ## 4. Projectbestanden (opslaan / laden / exporteren)
 

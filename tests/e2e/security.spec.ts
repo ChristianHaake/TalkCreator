@@ -30,7 +30,8 @@ test.beforeEach(async ({ page }) => {
 test("serves the production security headers", async ({ page }) => {
   const response = await page.goto("/");
   const csp = response?.headers()["content-security-policy"] ?? "";
-  expect(csp).toContain("connect-src 'self'");
+  expect(csp).toContain("connect-src 'self' https://cloudflareinsights.com");
+  expect(csp).toContain("script-src 'self' https://static.cloudflareinsights.com/beacon.min.js");
   expect(csp).toContain("worker-src 'self'");
   expect(csp).not.toContain("'unsafe-inline'");
   expect(response?.headers()["x-frame-options"]).toBe("DENY");
@@ -40,21 +41,33 @@ test("serves the production security headers", async ({ page }) => {
 
   const worker = await page.request.get("/sw.js");
   const workerCsp = worker.headers()["content-security-policy"] ?? "";
-  expect(workerCsp).toContain("connect-src 'self'");
+  expect(workerCsp).toContain("connect-src 'self' https://cloudflareinsights.com");
   expect(workerCsp).toContain("worker-src 'self'");
   expect(worker.headers()["x-frame-options"]).toBe("DENY");
   const workerPolicies = (await rawHeaders("/sw.js"))["content-security-policy"] ?? [];
   expect(workerPolicies).toHaveLength(1);
 });
 
-test("loads without CSP violations and without third-party requests", async ({ page }) => {
+test("loads without CSP violations and restricts third-party requests to Cloudflare Web Analytics", async ({ page }) => {
   const violations: string[] = [];
   const foreign: string[] = [];
+  const allowedAnalyticsUrls = new Set([
+    "https://static.cloudflareinsights.com/beacon.min.js",
+  ]);
+  await page.route("https://static.cloudflareinsights.com/**", (route) =>
+    route.fulfill({ contentType: "text/javascript", body: "" }),
+  );
+  await page.route("https://cloudflareinsights.com/**", (route) =>
+    route.abort("blockedbyclient"),
+  );
   page.on("console", (message) => {
     if (/Content Security Policy/i.test(message.text())) violations.push(message.text());
   });
   page.on("request", (request) => {
-    if (!request.url().startsWith(baseUrl)) foreign.push(request.url());
+    const url = request.url();
+    if (!url.startsWith(baseUrl) && !allowedAnalyticsUrls.has(url) && !url.startsWith("https://cloudflareinsights.com/")) {
+      foreign.push(url);
+    }
   });
 
   await page.goto("/");
