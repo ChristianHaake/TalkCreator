@@ -334,16 +334,19 @@ function parseCurrentProject(input: PlainObject): ParseProjectResult {
   if (
     typeof input.schemaVersion !== "number" ||
     !Number.isInteger(input.schemaVersion) ||
-    input.schemaVersion !== PROJECT_SCHEMA_VERSION
+    input.schemaVersion < 0
   ) {
-    if (
-      typeof input.schemaVersion === "number" &&
-      Number.isInteger(input.schemaVersion) &&
-      input.schemaVersion > PROJECT_SCHEMA_VERSION
-    ) {
-      return { ok: false, reason: "future-version" };
-    }
     return { ok: false, reason: "invalid-schema-version" };
+  }
+  if (input.schemaVersion > PROJECT_SCHEMA_VERSION) {
+    return { ok: false, reason: "future-version" };
+  }
+
+  let migrated = false;
+  if (input.schemaVersion < PROJECT_SCHEMA_VERSION) {
+    const legacy = parseLegacyProject(input);
+    if (legacy.ok) return legacy;
+    migrated = true;
   }
 
   const requiredFields = ["id", "title", "partner", "phases", "checklist", "sources"];
@@ -396,7 +399,7 @@ function parseCurrentProject(input: PlainObject): ParseProjectResult {
 
   return {
     ok: true,
-    migrated: false,
+    migrated,
     state: {
       schemaVersion: PROJECT_SCHEMA_VERSION,
       id: id.value,

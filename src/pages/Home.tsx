@@ -162,7 +162,7 @@ export function Home() {
 
   return (
     <div ref={pageRef} className={isEditor || corruptStorage ? styles.container : styles.startContainer}>
-      {(state || recovery) && <div className={styles.storageStatus} role={storageStatus === "failed" ? "alert" : "status"}>
+      {(state || recovery) && <div className={styles.storageStatus} role={storageStatus === "failed" ? "alert" : "status"} aria-live={storageStatus === "failed" ? "assertive" : "polite"}>
         {recovery?.kind === "unavailable"
           ? t("storage.temporarySession")
           : corruptStorage

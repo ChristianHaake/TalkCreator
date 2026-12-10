@@ -59,8 +59,9 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  await new Promise((resolve) => setTimeout(resolve, 0));
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   storage.get.mockReset();
@@ -340,5 +341,61 @@ describe("useSessionPersistence recovery and status", () => {
     expect(createObjectURL).toHaveBeenCalledWith(expect.any(Blob));
     expect(click).toHaveBeenCalled();
     expect(revokeObjectURL).toHaveBeenCalledWith("blob:recovery");
+  });
+
+  it("restores dirty draft on failed write so pagehide/visibilitychange can retry", async () => {
+    storage.get.mockResolvedValue(savedProject());
+    storage.set
+      .mockRejectedValueOnce(new Error("transient failure"))
+      .mockResolvedValueOnce(undefined);
+    renderHarness();
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Saved project"));
+
+    await act(async () => { screen.getByRole("button", { name: "Edit" }).click(); });
+    await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("failed"), { timeout: 3000 });
+    expect(storage.set).toHaveBeenCalledTimes(1);
+
+    await act(async () => { window.dispatchEvent(new Event("pagehide")); });
+    await waitFor(() => expect(storage.set).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("saved"));
+    expect(storage.set.mock.calls[1]?.[1]).toEqual(expect.objectContaining({ title: "Edited project" }));
+  });
+
+  it("flushes pending changes immediately on visibilitychange to hidden", async () => {
+    storage.get.mockResolvedValue(savedProject());
+    storage.set.mockResolvedValue(undefined);
+    renderHarness();
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Saved project"));
+
+    await act(async () => { screen.getByRole("button", { name: "Edit" }).click(); });
+    expect(screen.getByLabelText("storage status")).toHaveTextContent("pending");
+    expect(storage.set).not.toHaveBeenCalled();
+
+    const originalVisibility = Object.getOwnPropertyDescriptor(document, "visibilityState");
+    Object.defineProperty(document, "visibilityState", { configurable: true, value: "hidden" });
+    try {
+      await act(async () => { document.dispatchEvent(new Event("visibilitychange")); });
+      await waitFor(() => expect(storage.set).toHaveBeenCalledTimes(1));
+      await waitFor(() => expect(screen.getByLabelText("storage status")).toHaveTextContent("saved"));
+    } finally {
+      if (originalVisibility) Object.defineProperty(document, "visibilityState", originalVisibility);
+    }
+  });
+
+  it("migrates an unversioned legacy localStorage project on load", async () => {
+    storage.get.mockResolvedValue(undefined);
+    vi.stubGlobal("localStorage", {
+      getItem: () => JSON.stringify({
+        title: "Unversioned legacy",
+        interviewee: "Ada",
+        questions: [{ id: "q-1", question: "First?", notes: "" }],
+      }),
+      removeItem: vi.fn(),
+      clear: vi.fn(),
+    });
+    renderHarness();
+    await waitFor(() => expect(screen.getByLabelText("state")).toHaveTextContent("Unversioned legacy"));
+    expect(screen.getByLabelText("recovery")).toHaveTextContent("none");
+    expect(screen.getByLabelText("storage status")).toHaveTextContent("saved");
   });
 });
