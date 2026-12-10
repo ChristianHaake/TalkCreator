@@ -6,7 +6,7 @@ Live-Anwendung: [https://talkcreator.haak3.de](https://talkcreator.haak3.de) (Pr
 
 ## Zweck
 
-TalkCreator ist eine React-basierte Webanwendung, mit der Schülerinnen und Schüler sowie Lehrkräfte strukturierte Gespräche vorbereiten können: Einstieg, Hauptteil und Schluss mit Zeitbudget, Checkliste und Quellen, am Ende ausgedruckt als Leitfaden.
+TalkCreator ist eine React-basierte Webanwendung, mit der Schülerinnen und Schüler sowie Lehrkräfte strukturierte Gespräche vorbereiten können: Einstieg, Hauptteil und Schluss mit Zeitbudget, Checkliste und Quellen, mit direktem Download als PDF oder bearbeitbare Word-Datei.
 
 Zielgruppen:
 
@@ -35,7 +35,8 @@ Einsatzszenarien:
 - Lokale Autospeicherung im Browser
 - JSON-Projektdateien importieren und exportieren
 - Markdown exportieren
-- Druck- und PDF-Ausgabe über die Browser-Druckfunktion
+- PDF mit auswählbarem Text und bearbeitbare DOCX-Dateien direkt herunterladen, ohne Druckdialog
+- Mehrseitige Leitfäden mit Fragen, Notizen, Zeiten, Checkliste und Quellen
 - Oberfläche in Deutsch, Englisch, Französisch, Spanisch und Niederländisch
 - Kontaktseite mit Kontaktadresse und den Profilen des Erstellers
 - Indexierbare Inhaltsseiten (Hilfe, Beispiele, Über, Unterstützung, Planungsleitfäden) mit eigenem Text je Sprache, ohne JavaScript lesbar
@@ -75,6 +76,9 @@ Standardversion: `1.1.0-draft`
 Diese App folgt dem [haak3 Web App Standard](https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps). Das private Repository erfordert eine Zugriffsberechtigung. Die lokalen Konformitätsnotizen stehen in [docs/standard-conformance.md](docs/standard-conformance.md), die Architektur in [docs/architecture.md](docs/architecture.md).
 
 ## Dokumentation
+
+- [docs/document-exports.md](docs/document-exports.md) - direkte PDF-/DOCX-Downloads, Seitenlayout und Prüfung
+
 
 - [docs/architecture.md](docs/architecture.md) - Produkt, Stack, Zustand, Datenformat und Deployment
 - [docs/standard-conformance.md](docs/standard-conformance.md) - Standardversion, Ausnahmen und app-spezifische Entscheidungen

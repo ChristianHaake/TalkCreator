@@ -51,11 +51,13 @@ test("the project menu offers load, save, and a confirmed reset", async ({ page 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("the export menu bundles markdown and print", async ({ page }) => {
+test("the export menu bundles markdown, direct PDF and Word", async ({ page }) => {
   await openEditor(page);
   await openExportMenu(page);
   await expect(page.getByRole("button", { name: "Export (MD)" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Drucken / PDF" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "PDF herunterladen", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Word herunterladen (DOCX)", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Drucken/ })).toHaveCount(0);
 });
 
 test("the menus close on Escape and outside clicks", async ({ page }) => {

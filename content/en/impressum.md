@@ -1,6 +1,6 @@
 # Legal Notice
 
-**Editorial draft for operator review. Information and legal wording must be confirmed before approval.**
+**Approved by the operator on 10 December 2026.**
 
 ## Information pursuant to § 5 DDG
 

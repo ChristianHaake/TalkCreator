@@ -1,6 +1,6 @@
 # Mentions légales
 
-**Projet de texte soumis à validation de l'exploitant. Les informations et les formulations juridiques doivent être confirmées avant la publication.**
+**Approuvé par l’exploitant le 10 décembre 2026.**
 
 ## Informations conformément au § 5 DDG
 

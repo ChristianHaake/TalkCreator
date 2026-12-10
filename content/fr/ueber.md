@@ -6,7 +6,7 @@
 
 ## Fonctionnement
 
-TalkCreator fonctionne entièrement dans ton navigateur. Il n'y a ni connexion, ni compte utilisateur, ni communication avec un serveur applicatif. Ton projet est enregistré localement dans le navigateur. Tu peux l'exporter sous forme de fichier (**Enregistrer**), l'importer à nouveau (**Charger**) ou l'imprimer comme guide de conversation.
+TalkCreator fonctionne entièrement dans ton navigateur. Il n'y a ni connexion, ni compte utilisateur, ni communication avec un serveur applicatif. Ton projet est enregistré localement dans le navigateur. Tu peux l'exporter sous forme de fichier (**Enregistrer**), l'importer à nouveau (**Charger**) ou télécharger le guide au format PDF, Word (DOCX) et Markdown.
 
 ## Open source
 

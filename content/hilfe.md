@@ -2,13 +2,13 @@
 
 ## Was macht TalkCreator?
 
-TalkCreator hilft dir, Gesprächsleitfäden zu planen — für Interviews, Podcasts, Debatten oder Unterrichtsgespräche. Du strukturierst dein Gespräch in drei Phasen (Einstieg, Hauptteil, Abschluss), ergänzt eine Vorbereitungs-Checkliste und Quellen und druckst am Ende einen übersichtlichen Leitfaden aus.
+TalkCreator hilft dir, Gesprächsleitfäden zu planen — für Interviews, Podcasts, Debatten oder Unterrichtsgespräche. Du strukturierst dein Gespräch in drei Phasen (Einstieg, Hauptteil, Abschluss), ergänzt eine Vorbereitungs-Checkliste und Quellen und lädst am Ende einen übersichtlichen Leitfaden als PDF oder Word-Datei herunter.
 
 ## Schnellstart
 
 1. **Format wählen:** Wähle auf der Startseite Interview, Podcast, Debatte oder Unterrichtsgespräch. Dein neuer Plan beginnt ohne Beispielfragen; trage zuerst den Titel ein. Ein vorhandener Plan lässt sich über **Weiterarbeiten** fortsetzen. **Beispiel ansehen** öffnet nur auf Wunsch einen ausgefüllten Plan.
 2. **Elemente bearbeiten:** Ergänze Fragen oder Aufgaben in Einstieg, Hauptteil und Abschluss sowie Notizen, Dauer und „Optional / Backup“. Die Pfeilknöpfe sortieren innerhalb einer Phase. Am Griff kannst du Elemente ziehen oder mit Leertaste und Pfeiltasten auch zwischen Phasen verschieben.
-3. **Ergebnis nutzen:** Das Dokument zeigt deinen Leitfaden. Oberhalb des Dokuments liegt die Projektleiste: Unter **Projekt** findest du **Laden**, **Speichern** und das bestätigte **Podcastbeispiel wiederherstellen**, daneben **Rückgängig** und **Wiederholen**, unter **Exportieren** den **Export (MD)** und **Drucken / PDF**. Auf schmalen Bildschirmen kannst du zusätzlich die schreibgeschützte **Vorschau** öffnen.
+3. **Ergebnis nutzen:** Das Dokument zeigt deinen Leitfaden. Oberhalb des Dokuments liegt die Projektleiste: Unter **Projekt** findest du **Laden**, **Speichern** und das bestätigte **Podcastbeispiel wiederherstellen**, daneben **Rückgängig** und **Wiederholen**, unter **Exportieren** **Export (MD)**, **PDF herunterladen** und **Word herunterladen (DOCX)**. Auf schmalen Bildschirmen kannst du zusätzlich die schreibgeschützte **Vorschau** öffnen.
 
 ## Projekte speichern und öffnen
 
@@ -26,7 +26,7 @@ Einzellöschungen von Fragen, Checklistenpunkten und Quellen verlangen eine Best
 ## Unterstützte Geräte und Dateien
 
 - **Browser:** Aktuelle Versionen von Firefox, Chrome, Edge und Safari, auf Desktop und Mobilgeräten. Auf schmalen Bildschirmen wechselst du oben zwischen Editor und Vorschau.
-- **Dateien:** Projektdateien im `.json`-Format (max. 40 MiB), Export als Markdown (`.md`) oder Druck/PDF über den Browser-Druckdialog.
+- **Dateien:** Projektdateien im `.json`-Format (max. 40 MiB). Direkter Download als Markdown (`.md`), PDF mit auswählbarem Text oder bearbeitbare Word-Datei (`.docx`). PDF und Word enthalten Fragen, Notizen, Dauer, optionale Elemente, Checkliste und Quellen; lange Texte werden auf mehrere Seiten verteilt. Es öffnet sich kein Druckdialog. Die Projektdatei bleibt das Format zum erneuten Öffnen in der App.
 - **Offline:** Nach dem ersten Besuch funktioniert die App auch ohne Internetverbindung.
 
 ## Rückmeldung

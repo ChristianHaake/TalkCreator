@@ -1,5 +1,17 @@
 # haak3 Standard Conformance
 
+Operator acceptance recorded on **2026-12-10**: the user explicitly confirmed
+real-device operation, screenreader use, actual 200% zoom, all five interface
+languages and the legal texts including translations. Earlier pending manual
+or operator gates below are superseded by this confirmation; this is user
+acceptance, not a claim that automation performed those checks. The legal
+pages now show the approval date; AI provenance and German authority remain.
+
+Current export contract: [direct PDF and DOCX downloads](document-exports.md).
+The browser-print action was replaced on 2026-12-10; older dated print checks
+below describe the previous implementation. Physical printing is no longer
+an application export or an outstanding acceptance gate.
+
 Standard:
 https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps
 
@@ -15,7 +27,7 @@ Rule: Required content pages should be available in the selected language.
 
 Reason: The operator selected German as the authoritative language for all legal pages. Non-German legal pages exist as AI-assisted translations and must not appear authoritative or legally reviewed.
 
-Scope: `/agb`, `/datenschutz`, and `/impressum` for EN, FR, ES, and NL render the translated text with a localized notice stating the translation was produced with AI assistance, that the German version is authoritative, and that the text is not yet approved. Each notice links directly to the German version of the same page (`?lang=de`).
+Scope: `/agb`, `/datenschutz`, and `/impressum` for EN, FR, ES, and NL render the translated text with a localized notice stating the translation was produced with AI assistance, that the German version is authoritative, and the German authority. Each notice links directly to the German version of the same page (`?lang=de`).
 
 Temporary or permanent: Product language policy until the operator explicitly changes it.
 Review date: 2026-12-08.
@@ -25,7 +37,7 @@ Open release content:
 - Help, Examples, About, and Support are available in DE, EN, FR, ES, and NL.
 - Contact, Help, and Support are available in DE, EN, FR, ES, and NL. The contact page is a localized route rather than a Markdown content page, because it renders local brand icons with 44 x 44 CSS pixel targets.
 - All three legal routes work in each interface language, with translated text and a localized AI-translation notice outside the German locale.
-- The German terms, privacy notice, and imprint are editorial drafts pending operator review. Stage may display these drafts; production release remains blocked until approval.
+- The German terms, privacy notice, imprint and their translations were approved by the operator on 2026-12-10.
 - A change to the German original requires the translations and their review status to be checked again.
 
 Use this format for every exception:
@@ -54,7 +66,7 @@ Review date: 2026-12-08.
 - Undo and redo cover structural changes to the plan. Text edits remain in their field and use the browser's own undo, which the app does not intercept.
 - The reset entry in the project menu keeps the truthful app-specific label "Podcastbeispiel wiederherstellen" ("Restore podcast example") instead of the generic "Zurücksetzen", because the confirmed action replaces the current plan with the filled podcast example. The entry still sits last, separated by a divider, and uses danger styling with the trash icon.
 
-- The public content pages are also rendered statically at build time, so they are readable without JavaScript and can be indexed. The editor keeps its client routes for the same pages, and the static pages are served for direct requests. Legal drafts are not rendered statically and stay marked noindex.
+- The public content pages are also rendered statically at build time, so they are readable without JavaScript and can be indexed. The editor keeps its client routes for the same pages, and the static pages are served for direct requests. Legal pages stay client routes and remain marked noindex.
 - Editable project files use `.json` with `schemaVersion: 1`.
 - Autosave uses IndexedDB and is treated as recovery, not as a replacement for explicit export.
 - Markdown export is one-way and intended for handout/print workflows.
@@ -88,7 +100,7 @@ Scope: `package.json` overrides only `workbox-build` → `glob` to `14.0.6`. Wor
 Temporary or permanent: Temporary; remove when Workbox itself requires a safe Glob version.
 Review date: 2026-12-08; recheck on the next Workbox update.
 
-Current correction evidence is recorded in `docs/audit-remediation-2026-12-08.md`. The subsequent Stage deployment of code commit `af41057` and 33 passing direct Stage tests are recorded in `docs/redesign-verification.md`. Real-device, screenreader, actual zoom, physical print, operator legal and human translation acceptance remain open. Stage's technical verification does not imply production or operator approval.
+Current correction evidence is recorded in `docs/audit-remediation-2026-12-08.md`. The subsequent Stage deployment of code commit `af41057` and 33 passing direct Stage tests are recorded in `docs/redesign-verification.md`. The earlier real-device, screenreader, actual zoom, operator legal and human translation gates were accepted by the user on 2026-12-10; direct PDF/DOCX downloads replace physical printing.
 
 The later new-start/header implementation is code commit `62c78db`. Its Stage deployment (`b40c4c42-e36e-4d24-9fe4-9286cbd0431a`), 127 passing direct Stage tests with 2 PDF skips, clean smoke check and compatible rollback to `43352970-bb2c-4432-adbb-4a1bab2a3b39` are recorded in `docs/redesign-verification.md`. The flags exception above is deliberate; no broader claim of full manual/operator acceptance is made.
 

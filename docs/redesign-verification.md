@@ -1,5 +1,17 @@
 # Redesign verification
 
+Operator acceptance recorded on **2026-12-10**: the user explicitly confirmed
+real-device operation, screenreader use, actual 200% zoom, all five interface
+languages and the legal texts including translations. Earlier pending manual
+or operator gates below are superseded by this confirmation; this is user
+acceptance, not a claim that automation performed those checks. The legal
+pages now show the approval date; AI provenance and German authority remain.
+
+Current export contract: [direct PDF and DOCX downloads](document-exports.md).
+The browser-print action was replaced on 2026-12-10; older dated print checks
+below describe the previous implementation. Physical printing is no longer
+an application export or an outstanding acceptance gate.
+
 Correction review on 2026-12-08: see [audit-remediation-2026-12-08.md](audit-remediation-2026-12-08.md). The subsequent Stage deployment and direct Stage checks are recorded in the final section below; earlier Worker records describe their dated builds.
 
 Scope: issue #20 and the following redesign and deployment work. Production is `https://talkcreator.haak3.de` (Worker `talkcreator`); the separate Stage Worker `interviewdesigner-stage` serves `https://stage.talkcreator.haak3.de`. The sections below are dated records; each one names the commit, Worker version, and measurement it refers to.
@@ -16,29 +28,31 @@ Current verification status (2026-12-07): `npm run verify` passes with 113 unit 
 - Chromium print test checks that the document is visible, UI actions are hidden, and A4 PDF generation succeeds. Playwright does not generate PDF in Firefox or WebKit; those two PDF assertions are skipped.
 - A generated two-page A4 PDF was inspected for reading order and clipping. Browser print dialogs and physical printers still need manual checks.
 
-## Remaining acceptance
+## Operator acceptance — 2026-12-10
 
-These gates apply to the production deployment as well; they are not Stage-only.
-
-- Use one real smartphone or tablet to repeat create, edit, language change, preview, and export. Record device, browser, and result.
-- Manually check one screenreader, visible focus throughout the core workflow, and actual 200% browser zoom. Automated keyboard dialog focus, contrast/WCAG rules, and reduced-motion checks passed; they do not replace the manual checks. Record browser and result.
-- Have the operator review and approve the German AGB, privacy notice, and imprint, including Cloudflare logging details, and review the AI-assisted EN/FR/ES/NL translations against the German original. Each legal text is visibly marked as an editorial draft on Stage and in production. German remains the operator-selected authoritative language; the EN/FR/ES/NL legal routes show AI-assisted translations with a localized notice that names the AI assistance, states the German version as authoritative, and links to it.
-- Track the incomplete EN/FR/ES/NL legal and language acceptance separately in TalkCreator issues #21, #22, #23, and #24. Automated language paths pass in all three browser engines; operator legal approval and real-device acceptance are pending.
-- PR #19 has a documented independent Cavecrew subagent review of the `main...stage` diff: one high finding (AGB placeholder) and one low finding (40 px repository link). A product-specific AGB draft replaces the placeholder; the link is now 44 px. CI and CodeQL passed for commit `14ddcc8`. Final release still requires operator approval of the legal draft.
+- The user explicitly confirmed actual smartphone/tablet operation, screenreader
+  use and actual 200% zoom, together with all five interface languages.
+- The operator approved the German AGB, privacy notice and imprint, including
+  their EN/FR/ES/NL translations. Visible approval dates now reflect that
+  confirmation; the AI translation provenance and German authority remain.
+- Direct PDF and DOCX downloads replace browser printing. Their file-content,
+  pagination and offline checks are documented in `document-exports.md`.
+- These are operator confirmations, not results inferred from browser emulation.
+  The earlier manual and legal acceptance gates are closed.
 
 ### Language acceptance record
 
-Automated checks passed in Chromium, Firefox, and WebKit for language switching without lost input; localized Help, Examples, Support, template dialog, save status, import error, and export labels; JSON/Markdown download; and direct legal routes in the selected language with a localized AI-translation notice and a link to the German version. Human review of translation quality and operator approval of legal content remain pending.
+Automated checks passed in Chromium, Firefox, and WebKit for language switching without lost input; localized Help, Examples, Support, template dialog, save status, import error, and export labels; JSON/Markdown download; and direct legal routes in the selected language with a localized AI-translation notice and a link to the German version. The user confirmed translation quality, legal content and real-device acceptance on 2026-12-10.
 
 | Interface language | Technical Stage result | Legal policy | Fully accepted |
 | --- | --- | --- | --- |
-| Deutsch (`de`) | Passed | German drafts pending operator approval | No |
-| English (`en`) | Passed | AI-assisted translation with English AI notice and link to the German version; approval pending | No |
-| Français (`fr`) | Passed | AI-assisted translation with French AI notice and link to the German version; approval pending | No |
-| Español (`es`) | Passed | AI-assisted translation with Spanish AI notice and link to the German version; approval pending | No |
-| Nederlands (`nl`) | Passed | AI-assisted translation with Dutch AI notice and link to the German version; approval pending | No |
+| Deutsch (`de`) | Passed | German originals approved 2026-12-10 | Yes |
+| English (`en`) | Passed | AI-assisted translation with English AI notice and link to the German version; operator approval 2026-12-10 | Yes |
+| Français (`fr`) | Passed | AI-assisted translation with French AI notice and link to the German version; operator approval 2026-12-10 | Yes |
+| Español (`es`) | Passed | AI-assisted translation with Spanish AI notice and link to the German version; operator approval 2026-12-10 | Yes |
+| Nederlands (`nl`) | Passed | AI-assisted translation with Dutch AI notice and link to the German version; operator approval 2026-12-10 | Yes |
 
-Fully accepted languages: **0 of 5** until the operator and manual-device gates are complete.
+Operator-accepted language versions: **5 of 5** as confirmed on 2026-12-10.
 
 ## Stage deployment and smoke test
 

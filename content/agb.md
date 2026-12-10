@@ -1,6 +1,6 @@
 # Nutzungsbedingungen
 
-**Entwurf zur Betreiberprüfung. Diese Fassung ist noch nicht freigegeben.**
+**Vom Betreiber am 10. Dezember 2026 freigegeben.**
 
 Stand: 26. November 2026
 

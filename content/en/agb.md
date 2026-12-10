@@ -1,6 +1,6 @@
 # Terms of Use
 
-**Draft for operator review. This version has not been approved yet.**
+**Approved by the operator on 10 December 2026.**
 
 As of: 26 November 2026
 

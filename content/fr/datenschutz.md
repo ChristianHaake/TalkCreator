@@ -1,6 +1,6 @@
 # Informations sur la protection des données
 
-**Projet de texte soumis à validation de l'exploitant. Les informations relatives à l'hébergement et à la conservation des données techniques de connexion doivent être confirmées avant la publication.**
+**Approuvé par l’exploitant le 10 décembre 2026.**
 
 En date du : 26 novembre 2026
 

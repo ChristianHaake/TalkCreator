@@ -1,6 +1,6 @@
 # Datenschutzhinweise
 
-**Redaktioneller Entwurf zur Betreiberprüfung. Angaben zu Hosting und Aufbewahrung technischer Verbindungsdaten müssen vor der Freigabe bestätigt werden.**
+**Vom Betreiber am 10. Dezember 2026 freigegeben.**
 
 Stand: 26. November 2026
 

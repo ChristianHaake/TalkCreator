@@ -18,6 +18,6 @@ Lernziel: Die Klasse kann eine Aussage über den Alltag der abgebildeten Mensche
 
 ## Plan im TalkCreator strukturieren
 
-Im [TalkCreator-Editor](/) trägst du Titel, Lerngruppe und Dauer ein. Ordne Impuls, Leitfrage und Nachfragen den Phasen Einstieg, Hauptteil und Abschluss zu. Schreibe erwartbare Antworten, mögliche Missverständnisse oder Hinweise zur Moderation in die Notizen; setze Zeitangaben, damit der Abschluss nicht entfällt. Mit einer Vorbereitungs-Checkliste hältst du Material, Sitzordnung und benötigte Quellen fest. Quellen und Referenzen kannst du im selben Dokument sammeln. Danach lässt sich der Gesprächsplan drucken oder als Markdown exportieren.
+Im [TalkCreator-Editor](/) trägst du Titel, Lerngruppe und Dauer ein. Ordne Impuls, Leitfrage und Nachfragen den Phasen Einstieg, Hauptteil und Abschluss zu. Schreibe erwartbare Antworten, mögliche Missverständnisse oder Hinweise zur Moderation in die Notizen; setze Zeitangaben, damit der Abschluss nicht entfällt. Mit einer Vorbereitungs-Checkliste hältst du Material, Sitzordnung und benötigte Quellen fest. Quellen und Referenzen kannst du im selben Dokument sammeln. Danach lässt sich der Gesprächsplan direkt als PDF, Word-Datei (DOCX) oder Markdown herunterladen.
 
 Unter [Beispiele](/beispiele) findest du weitere Startpunkte. Für eine strukturierte Positionenrunde eignet sich außerdem [Debatte vorbereiten](/debatte-vorbereiten).

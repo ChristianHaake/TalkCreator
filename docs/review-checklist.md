@@ -1,5 +1,17 @@
 # Release Review
 
+Operator acceptance recorded on **2026-12-10**: the user explicitly confirmed
+real-device operation, screenreader use, actual 200% zoom, all five interface
+languages and the legal texts including translations. Earlier pending manual
+or operator gates below are superseded by this confirmation; this is user
+acceptance, not a claim that automation performed those checks. The legal
+pages now show the approval date; AI provenance and German authority remain.
+
+Current export contract: [direct PDF and DOCX downloads](document-exports.md).
+The browser-print action was replaced on 2026-12-10; older dated print checks
+below describe the previous implementation. Physical printing is no longer
+an application export or an outstanding acceptance gate.
+
 Copy the current checklist from:
 https://git.2p4.org/Christian/Agent-Memory/src/branch/main/25_Development/standards/haak3-webapps/docs/review-checklist.md
 
@@ -233,14 +245,14 @@ Legend: **PASS** = verified in the repository, **PARTIAL** = partly met, **FAIL*
 | 66 | Creator source revision and manifest adoption. | N/A | This app has not adopted the Creator source package; an unrelated green build is not source-adoption evidence. |
 | 67 | Record Stage revision, acceptance checks and compatible rollback before production. | PARTIAL | Latest Stage code commit `62c78db`, version `b40c4c42-e36e-4d24-9fe4-9286cbd0431a`: 127 direct Stage tests passed, 2 PDF skips, plus a clean smoke session. Immediate rollback `43352970-bb2c-4432-adbb-4a1bab2a3b39`; complete evidence in redesign-verification.md. Production and manual/operator acceptance remain pending. |
 
-## Still open
+## Operator acceptance — 2026-12-10
 
-- **Manual device check (#9, #40).** One real smartphone or tablet has to repeat create, edit, language change, preview, and export. Not done.
-- **Manual assistive-technology check (#20, #23, #24).** One screen reader, visible focus through the core workflow, and actual 200% browser zoom. The automated keyboard, contrast, and reduced-motion checks do not replace this.
-- **Manual print check (#11).** Browser print dialog and physical printer. The generated A4 PDF was inspected for reading order and clipping; the physical output is not confirmed.
-- **Operator legal approval (#52).** The German AGB, privacy notice, and imprint, including the Cloudflare logging details, and the AI-assisted translations. Tracked in issues #21 to #24.
-- **Human translation acceptance (#53).** Technical notices and route behavior pass; this is not a linguistic or legal approval.
-- **Production correction deployment (#67).** Stage verification passed; production and operator release gates remain pending. Older open app versions do not participate in the new lock; close or reload old tabs when switching to the corrected build.
+The user confirmed real smartphone/tablet use, screenreader operation, actual
+200% zoom, all five interface languages and the German legal texts with their
+translations. These former manual/operator gates are closed by that explicit
+confirmation. No unrecorded device model or separate automated certification
+is claimed. Direct PDF/DOCX downloads replace the former physical-print gate;
+see [document export evidence](document-exports.md).
 
 ## New start/header review (2026-12-08)
 

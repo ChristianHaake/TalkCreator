@@ -91,7 +91,7 @@ export function ContentPage() {
     if (!loading) (headingRef.current ?? articleRef.current)?.focus();
   }, [loading, pageId]);
 
-  // The legal drafts await approval and must stay out of the index.
+  // Legal pages stay outside the public search index.
   useEffect(() => {
     if (!isLegalPage) return;
     const meta = document.createElement("meta");

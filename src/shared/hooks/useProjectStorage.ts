@@ -2,6 +2,7 @@ import { MAX_PROJECT_FILE_BYTES, parseProjectJson, PROJECT_SCHEMA_VERSION } from
 import type { InterviewState } from "../../domain/types";
 import { useTranslation } from "../../i18n";
 import { useRef, useState } from "react";
+import { buildPlanDocument, safeFilename } from "../../features/export/planDocument";
 
 function downloadTextFile(contents: string, filename: string, type: string) {
   const blob = new Blob([contents], { type });
@@ -13,10 +14,6 @@ function downloadTextFile(contents: string, filename: string, type: string) {
   downloadAnchorNode.click();
   downloadAnchorNode.remove();
   URL.revokeObjectURL(url);
-}
-
-function safeFilename(title: string) {
-  return title.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, "_").replace(/^_+|_+$/g, "") || "talkcreator";
 }
 
 // Character references stay literal text in Markdown, including HTML-looking
@@ -46,10 +43,42 @@ function markdownSourceUrl(value: string) {
 }
 
 export function useProjectStorage(state: InterviewState | null, setState: (state: InterviewState) => void) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [pendingImport, setPendingImport] = useState<InterviewState | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
   const importSelectionRef = useRef(0);
+  const exportLock = useRef(false);
+  const [exportBusy, setExportBusy] = useState(false);
+  const [exportErrorKey, setExportErrorKey] = useState<"export.failed" | "export.unsupportedCharacters" | null>(null);
+  const exportError = exportErrorKey ? t(exportErrorKey) : null;
+
+  async function handleExportDocument(format: "pdf" | "docx") {
+    if (!state || exportLock.current) return;
+    exportLock.current = true;
+    setExportBusy(true);
+    setExportErrorKey(null);
+    const document = buildPlanDocument(state, locale, t);
+    try {
+      const blob = format === "pdf"
+        ? await (await import("../../features/export/pdf")).exportPdf(document)
+        : await (await import("../../features/export/docx")).exportDocx(document);
+      const url = URL.createObjectURL(blob);
+      const anchor = window.document.createElement("a");
+      anchor.href = url;
+      anchor.download = `${safeFilename(document.title)}.${format}`;
+      window.document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      // Give browsers time to start consuming the Blob before releasing it.
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (error) {
+      setExportErrorKey(error instanceof Error && "code" in error && error.code === "unsupported-pdf-characters"
+        ? "export.unsupportedCharacters" : "export.failed");
+    } finally {
+      exportLock.current = false;
+      setExportBusy(false);
+    }
+  }
 
   function handleDownload() {
     if (!state) return;
@@ -189,6 +218,9 @@ export function useProjectStorage(state: InterviewState | null, setState: (state
   return {
     handleDownload,
     handleExportMarkdown,
+    handleExportDocument,
+    exportBusy,
+    exportError,
     handleUpload,
     pendingImport,
     importError,

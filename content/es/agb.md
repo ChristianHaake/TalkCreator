@@ -1,6 +1,6 @@
 # Condiciones de uso
 
-**Borrador pendiente de revisión del operador. Esta versión todavía no está aprobada.**
+**Aprobado por el operador el 10 de diciembre de 2026.**
 
 Fecha: 26 de noviembre de 2026
 
