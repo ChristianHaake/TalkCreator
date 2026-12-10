@@ -30,7 +30,17 @@ Scope: the port of `codex/seo-indexable-pages` onto the current `main` structure
 
 ## Live evidence
 
-Filled in after the stage deployment; see the release notes in `CHANGELOG.md`.
+Stage worker `interviewdesigner-stage`, version `294d3840-4140-4eab-b406-9afdfbea74c6`:
+
+- `/`, `/plan`, `/plan/`, `/kontakt` and `/agb` answer 200 with the app shell.
+- `/hilfe`, `/en/hilfe` and `/interview-planen` answer 200 with the static page, the page title and the canonical URL of the production host.
+- An unknown path answers 404 with the 404 page.
+- `/robots.txt` answers 200 with `Allow: /` and without a sitemap entry, `/sitemap.xml` answers 200 as XML.
+- Every response carries `X-Robots-Tag: noindex, nofollow`.
+- `SEO_LIVE_ORIGIN=https://stage.talkcreator.haak3.de npx playwright test tests/e2e/seo.spec.ts` passes 12 tests in Chromium, Firefox and WebKit against the deployed stage.
+- Browser check on stage: the editor starts and works, the in-app content route renders the page in the app, a direct request for `/hilfe` returns the static page, and after the service worker took control the public page still comes from the server.
+
+Deviation: a browser with the installed service worker still receives the app shell for unknown paths, so the editor stays usable offline. Crawlers and first-time visitors receive the 404 page.
 
 ## Still open
 

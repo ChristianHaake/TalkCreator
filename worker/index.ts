@@ -36,9 +36,13 @@ export default {
       });
     }
 
-    if (CLIENT_ROUTES.has(url.pathname)) {
-      const shell = await env.ASSETS.fetch(new Request(new URL('/index.html', url), request));
-      return withHeaders(shell, isStage, LEGAL_ROUTES.has(url.pathname));
+    // The trailing slash does not change the route.
+    const route = url.pathname.replace(/\/+$/, '') || '/';
+    if (CLIENT_ROUTES.has(route)) {
+      // The root serves the app shell; asking for "/index.html" directly would
+      // be redirected by the asset handling.
+      const shell = await env.ASSETS.fetch(new Request(new URL('/', url), request));
+      return withHeaders(shell, isStage, LEGAL_ROUTES.has(route));
     }
 
     const asset = await env.ASSETS.fetch(request);
