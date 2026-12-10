@@ -190,15 +190,6 @@
   border-radius: var(--radius-lg);
 }
 
-.actionBarInner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 0.75rem;
-  min-height: 44px;
-}
-
 .actionGroup {
   display: flex;
   flex-wrap: wrap;
@@ -406,5 +397,113 @@
     background: #fff;
     border: 0;
     border-radius: 0;
+  }
+}
+
+/* Action menus: structure comes from the shared Creator components. */
+.actionBar [data-creator-action-trigger] {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.actionBar [data-creator-action-trigger='secondary'] {
+  color: var(--text);
+  background: var(--app-bg);
+  border: 1px solid var(--border);
+}
+
+.actionBar [data-creator-action-trigger='secondary']:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--text-muted);
+}
+
+.actionBar [data-creator-action-trigger='primary'] {
+  color: #fff;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.actionBar [data-creator-action-trigger='primary']:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.actionBar [data-creator-action-trigger]:disabled {
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  border-color: var(--border);
+  cursor: not-allowed;
+}
+
+.actionBar [data-creator-action-trigger]:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.actionPanel {
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+  max-block-size: min(70dvh, 37.5rem);
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-medium);
+}
+
+.actionPanelStart {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}
+
+.actionPanel button {
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.actionPanel button:hover {
+  background: var(--primary-soft);
+}
+
+.actionPanel button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -2px;
+}
+
+.actionPanel button[data-danger="true"] {
+  color: var(--danger);
+}
+
+.actionPanel button[data-danger="true"]:hover {
+  background: var(--danger-soft);
+}
+
+.actionPanel svg {
+  flex: none;
+}
+
+@media (max-width: 640px) {
+  .actionBar [data-creator-action-trigger] > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .actionBar [data-creator-action-trigger] {
+    padding: 0.5rem;
   }
 }

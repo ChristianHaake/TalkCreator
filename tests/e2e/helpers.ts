@@ -2,14 +2,14 @@ import { expect, type Page } from "@playwright/test";
 
 /** Open the project disclosure of the workspace action bar. */
 export async function openProjectMenu(page: Page) {
-  const trigger = page.getByTestId("project-menu");
+  const trigger = page.locator('[data-creator-action-trigger="secondary"]');
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
 }
 
 /** Open the export disclosure of the workspace action bar. */
 export async function openExportMenu(page: Page) {
-  const trigger = page.getByTestId("export-menu");
+  const trigger = page.locator('[data-creator-action-trigger="primary"]');
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
 }
@@ -27,7 +27,7 @@ export async function openEditor(page: Page) {
 
 /** Open a content route inside the app, so that the client route is exercised. */
 export async function openContentRoute(page: Page, route: string) {
-  await page.locator("header summary").click();
+  await page.locator("header [data-creator-menu-trigger]").click();
   await page.locator('header nav a[href="/' + route + '"]').click();
   await page.waitForURL("**/" + route);
   await expect(page.locator("article[lang] h1")).toBeVisible();

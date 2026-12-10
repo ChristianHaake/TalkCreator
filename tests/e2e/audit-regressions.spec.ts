@@ -41,7 +41,7 @@ test("long and multiline content reflows in editor, preview, and print", async (
     await expect(page.getByRole("textbox")).toHaveCount(0);
     await page.emulateMedia({ media: "print" });
     await expect(note).toHaveCSS("white-space", "pre-wrap");
-    await expect(page.getByTestId("export-menu")).toBeHidden();
+    await expect(page.locator('[data-creator-action-trigger="primary"]')).toBeHidden();
   }
 });
 
