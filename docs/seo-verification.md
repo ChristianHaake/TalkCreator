@@ -42,6 +42,17 @@ Stage worker `interviewdesigner-stage`, version `294d3840-4140-4eab-b406-9afdfbe
 
 Deviation: a browser with the installed service worker still receives the app shell for unknown paths, so the editor stays usable offline. Crawlers and first-time visitors receive the 404 page.
 
+Production worker `talkcreator`, version `e706f3c2-65ce-430d-823b-d21f000bd520`, asset `assets/index-zLwKJmp9.js`:
+
+- `/`, `/plan` and `/kontakt` answer 200 with the app shell and without a robots header, so the production pages stay indexable.
+- `/hilfe`, `/en/hilfe`, `/fr/beispiele`, `/interview-planen` and `/unterrichtsgespraech-planen` answer 200 with the static page, its title and the canonical URL of the production host.
+- `/agb` answers 200 with the app shell and `X-Robots-Tag: noindex, follow`.
+- An unknown path answers 404 with the 404 page.
+- `robots.txt` answers 200 with `Allow: /` and the production sitemap, `sitemap.xml` answers 200 as XML, `seo.css` answers 200.
+- The Content-Security-Policy of the production host is unchanged.
+- `SEO_LIVE_ORIGIN=https://talkcreator.haak3.de npx playwright test tests/e2e/seo.spec.ts` passes 12 tests in Chromium, Firefox and WebKit against production.
+- Browser check on production: the editor starts and works, the in-app content route renders the page in the app, a direct request for `/hilfe` returns the static page, and after the service worker took control the public page still comes from the server.
+
 ## Still open
 
 - The German legal drafts still require operator approval (issues 21 to 24).

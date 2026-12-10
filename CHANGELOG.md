@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Released
+- The three open branches (`codex/creator-shared-source`, `codex/support-page`, `codex/seo-indexable-pages`) are merged into `main`. Stage carried commit `13125a8`, the production worker `talkcreator` runs version `e706f3c2-65ce-430d-823b-d21f000bd520`, and the live checks on stage and production are recorded in `docs/seo-verification.md`.
+
 ### Added
 - Contact page on the route `/kontakt`, linked from the footer. It shows the general contact address `apps@haak3.de` and the confirmed creator profiles (LinkedIn, Instagram, Threads) as plain external links with a local icon, a visible platform name, and a target of at least 44 by 44 CSS pixels. No social embed and no third-party asset is loaded.
 - Help and Support offer the assigned creator error form and creator feature form as two separate actions, in all five interface languages. The general contact address stays available for questions and privacy enquiries.
