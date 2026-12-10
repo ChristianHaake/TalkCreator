@@ -78,7 +78,15 @@ test("PDF and DOCX generation work offline before either renderer has been used"
   await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
   await page.route("https://static.cloudflareinsights.com/**", route => route.fulfill({ contentType: "application/javascript", body: "" }));
   await openEditor(page);
+  await expect(page.getByText("Lokal gespeichert", { exact: true })).toBeVisible();
+  await expect.poll(() => page.evaluate(async () => {
+    const urls = (await Promise.all((await caches.keys()).map(async key => (await (await caches.open(key)).keys()).map(request => request.url)))).flat();
+    return urls.some(url => /\/assets\/pdf-[^/]+\.js/.test(url)) && urls.some(url => /\/assets\/docx-[^/]+\.js/.test(url));
+  }), { timeout: 30_000 }).toBe(true);
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 30_000 }).toBe(true);
+  // Playwright routing can bypass Firefox's service-worker navigation while
+  // offline. No routing is needed once the existing beacon has been isolated.
+  await page.unroute("https://static.cloudflareinsights.com/**");
   await context.setOffline(true);
   try {
     await page.reload();
