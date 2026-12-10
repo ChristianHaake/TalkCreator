@@ -103,3 +103,22 @@ test('direct support uses the family shell and working localized navigation', as
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   await expect(page.locator('footer a[href="/fr/unterstuetzung"]')).toBeVisible();
 });
+
+
+test('reading-language navigation ignores unimplemented DOM values and paths', async ({ page }) => {
+  await page.goto('/hilfe');
+  await page.evaluate(() => {
+    const select = document.querySelector<HTMLSelectElement>('[data-creator-language] select')!;
+    select.add(new Option('Unknown', 'unknown'));
+    select.value = 'unknown';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page).toHaveURL(/\/hilfe$/);
+  await page.evaluate(() => {
+    history.replaceState(null, '', '/unimplemented-reading-page');
+    const select = document.querySelector<HTMLSelectElement>('[data-creator-language] select')!;
+    select.value = 'fr';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page).toHaveURL(/\/unimplemented-reading-page$/);
+});
