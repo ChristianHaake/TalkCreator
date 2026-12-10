@@ -16,9 +16,11 @@
 }
 
 [data-creator-footer] a,
-[data-creator-language] select {
+[data-creator-language] select,
+[data-creator-menu-trigger] {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-inline-size: 44px;
   min-block-size: 44px;
 }
@@ -26,9 +28,24 @@
 [data-creator-footer] a:focus-visible,
 [data-creator-language] select:focus-visible,
 [data-creator-header] a:focus-visible,
+[data-creator-menu-trigger]:focus-visible,
+[data-creator-menu-panel] a:focus-visible,
+[data-creator-menu-panel] button:focus-visible,
 [data-creator-dialog] button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
+}
+
+[data-creator-sr-only] {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 [data-creator-language] {
@@ -36,6 +53,36 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
+}
+
+[data-creator-menu] {
+  position: relative;
+}
+
+[data-creator-menu-panel] {
+  position: absolute;
+  z-index: 80;
+  inset-block-start: calc(100% + 0.375rem);
+  inset-inline-end: 0;
+  inline-size: min(17rem, calc(100vw - 1.5rem));
+  max-block-size: min(70dvh, 37.5rem);
+  overflow-y: auto;
+  padding: 0.375rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+[data-creator-menu-panel] a,
+[data-creator-menu-panel] button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
 }
 
 [data-creator-dialog] {
@@ -63,8 +110,70 @@
   min-inline-size: 44px;
 }
 
+[data-creator-action-bar] {
+  position: relative;
+  z-index: 20;
+  max-inline-size: calc(100% - 1rem);
+  margin: 0.75rem auto 1.25rem;
+  padding: 0.375rem;
+}
+
+[data-creator-action-bar-inner] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  min-block-size: 44px;
+}
+
+[data-creator-icon-button],
+[data-creator-action-trigger] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+
+[data-creator-action-menu] {
+  position: relative;
+}
+
+[data-creator-action-panel] {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 50;
+  min-inline-size: 12rem;
+  max-inline-size: calc(100vw - 1.5rem);
+  padding: 0.375rem;
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  background: Canvas;
+  color: CanvasText;
+}
+
+[data-creator-action-menu='up'] [data-creator-action-panel] {
+  inset-block-end: calc(100% + 0.5rem);
+}
+
+[data-creator-action-menu='down'] [data-creator-action-panel] {
+  inset-block-start: calc(100% + 0.5rem);
+}
+
+[data-creator-action-panel] button,
+[data-creator-action-panel] a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+}
+
 @media print {
-  [data-creator-header], [data-creator-footer], [data-creator-dialog] {
+  [data-creator-header], [data-creator-footer], [data-creator-dialog], [data-creator-action-bar] {
     display: none;
   }
 }

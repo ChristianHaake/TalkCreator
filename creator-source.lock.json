@@ -1,14 +1,14 @@
 {
   "version": 1,
-  "commit": "d6d65ec5191edf233e68509419dbc42289eadfc2",
+  "commit": "8d47b65451add4734e8a6e5a119232ad3ee82b36",
   "files": {
-    "docs/creator/abnahme.md": "25091dfa421d11a0021d04ba1e5f1b1892348962edcf34f1b83abdc47a715a86",
+    "docs/creator/abnahme.md": "0b1bcff53d469d867ad1b9bb01ede00148e97ca51c2fd99beeea7dc7bd96dae2",
     "scripts/sync-creator.mjs": "da12f492a5307ceeff9a601c6f26d42e454aa1454bb1d65c844df3a3e81c7923",
-    "src/creator/CreatorFooter.tsx": "94b09a13798aaac667c52e1f9218c3201a8cc1a7639da604c3b2b878cb5e4967",
-    "src/creator/CreatorShell.tsx": "f28cb5b933f47958fc09cdf82e3a7a72e6e568ef158428b8e1b218808227c997",
-    "src/creator/creator-copy.ts": "abd9dabd0336d6e1d3dcf50eb3fa604f8a2100dae958552f202a3995d2a79e13",
-    "src/creator/creator.css": "f7dffceb85948e158a9ad253ede174b4169ea9e9a047a489b505dd163032d02d",
+    "src/creator/CreatorFooter.tsx": "ce6313b4ea76fb04803183bc0cfd9e4bc27d4a078085c374cfceccedc6cd8b92",
+    "src/creator/CreatorShell.tsx": "bd7a6b6ea3c6a66e2e5dc598f7a0f3ee01fa809adcaff3b7e876da0da554ea88",
+    "src/creator/creator-copy.ts": "f45914f95864e2d8c7f56e1a90fa36ba0a2a70e49825612ee02dfd342e190f4a",
+    "src/creator/creator.css": "cfc83f1309d7b32a46dd87973ccbe8449235cda4d76c591b08fa1178f78bbc36",
     "tests/creator/creator-dialog-contract.ts": "0adfa8b1828297ef1aee2fa016d1be4b62f689aedf98c867c8a0fdb87ce39b96",
-    "tests/creator/creator-footer-contract.ts": "04af2b2cec653145f1c640e0dde61572a60e28bbb9b4f016ebecad0a85374904"
+    "tests/creator/creator-footer-contract.ts": "d02b37f00fe9241c0e7e84fca378a3c676e1d36547fa90974924de349f976b5b"
   }
 }
