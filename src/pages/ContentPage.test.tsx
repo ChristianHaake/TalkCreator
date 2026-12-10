@@ -86,6 +86,11 @@ describe("localized content pages", () => {
     ["fr", "ueber", "À propos de TalkCreator"],
     ["es", "ueber", "Acerca de TalkCreator"],
     ["nl", "ueber", "Over TalkCreator"],
+    ["de", "unterstuetzung", "TalkCreator unterstützen"],
+    ["en", "unterstuetzung", "Support TalkCreator"],
+    ["fr", "unterstuetzung", "Soutenir TalkCreator"],
+    ["es", "unterstuetzung", "Apoyar TalkCreator"],
+    ["nl", "unterstuetzung", "TalkCreator ondersteunen"],
   ] satisfies Array<[Locale, string, string]>)(
     "renders %s /%s content in the selected language",
     async (locale, pageId, heading) => {
