@@ -1,0 +1,186 @@
+.container {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+}
+
+.backLink {
+  margin-bottom: 2rem;
+}
+
+.backLink a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.backLink a:hover {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.article {
+  background-color: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.hero {
+  padding: clamp(28px, 5vw, 52px);
+  background: #fff8ef;
+}
+
+.icon {
+  display: block;
+  margin-bottom: 24px;
+  color: #a4430a;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  color: #8d3907;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.hero h2 {
+  max-width: 650px;
+  margin: 0 0 20px;
+  color: var(--text);
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero > p {
+  max-width: 650px;
+  margin: 0;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.action {
+  display: inline-flex;
+  min-height: 52px;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  background: #9a3c05;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.action:hover {
+  background: #7f2f03;
+  color: #fff;
+  text-decoration: none;
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.external {
+  max-width: 620px;
+  margin-top: 16px;
+  color: #63584d;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.hero > .external + p {
+  margin-top: 16px;
+}
+
+.other {
+  padding: 32px clamp(28px, 5vw, 52px) 40px;
+}
+
+.other h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  text-wrap: balance;
+}
+
+.other > p {
+  margin: 0;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.links a {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.links a:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.other > .contact {
+  margin-top: 20px;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .icon {
+    margin-bottom: 20px;
+  }
+
+  .hero h2 {
+    font-size: clamp(1.75rem, 8vw, 2.2rem);
+  }
+
+  .action {
+    width: 100%;
+  }
+
+  .links {
+    flex-direction: column;
+  }
+}

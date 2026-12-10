@@ -3,6 +3,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { Link, MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import type { Locale } from "../domain/types";
 import { SessionProvider } from "../shared/SessionProvider";
 import { LocaleProvider } from "../i18n";
 import { ContactPage } from "./ContactPage";
@@ -81,6 +82,53 @@ describe("contact page", () => {
       expect(profile.querySelector("svg")).toBeInTheDocument();
     }
   });
+
+  it.each([
+    ["de", "Kontakt", "Rückmeldung", "Fehler melden", "Funktion vorschlagen", /lokal im Browser/i],
+    ["en", "Contact", "Feedback", "Report an error", "Suggest a feature", /locally in the browser/i],
+    ["fr", "Contact", "Retours", "Signaler un bug", "Proposer une fonctionnalité", /localement dans le navigateur/i],
+    ["es", "Contacto", "Comentarios", "Informar de un error", "Proponer una función", /localmente en el navegador/i],
+    ["nl", "Contact", "Feedback", "Een fout melden", "Een functie voorstellen", /lokaal in de browser/i],
+  ] satisfies Array<[Locale, string, string, string, string, RegExp]>)(
+    "renders %s intro, local-processing reminder, and feedback pill links",
+    async (locale, title, feedbackHeading, reportLabel, suggestLabel, reminderPattern) => {
+      window.localStorage.setItem("interview-creator-locale", locale);
+
+      render(
+        <LocaleProvider>
+          <MemoryRouter initialEntries={["/kontakt"]}>
+            <SessionProvider>
+              <Routes>
+                <Route path="/kontakt" element={<ContactPage />} />
+              </Routes>
+            </SessionProvider>
+          </MemoryRouter>
+        </LocaleProvider>,
+      );
+
+      expect(await screen.findByRole("heading", { level: 1, name: title })).toBeInTheDocument();
+      expect(screen.getByRole("article")).toHaveAttribute("lang", locale);
+      expect(screen.getByText(/TalkCreator.*haak3/i)).toBeInTheDocument();
+      expect(screen.getByText(reminderPattern)).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 2, name: feedbackHeading })).toBeInTheDocument();
+
+      const report = screen.getByRole("link", { name: new RegExp(reportLabel) });
+      expect(report).toHaveAttribute(
+        "href",
+        "https://haak3.atlassian.net/jira/software/form/69a50efc-0474-445e-8f01-66eb6b747cc1",
+      );
+      expect(report).toHaveAttribute("target", "_blank");
+      expect(report).toHaveAttribute("rel", "noopener noreferrer");
+
+      const suggest = screen.getByRole("link", { name: new RegExp(suggestLabel) });
+      expect(suggest).toHaveAttribute(
+        "href",
+        "https://haak3.atlassian.net/jira/software/form/50d4fc51-bff4-4e21-b46e-8fd987b90d24",
+      );
+      expect(suggest).toHaveAttribute("target", "_blank");
+      expect(suggest).toHaveAttribute("rel", "noopener noreferrer");
+    },
+  );
 
   it("moves focus to the heading and restores the opening link on return", async () => {
     render(
