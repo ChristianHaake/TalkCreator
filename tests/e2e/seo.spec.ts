@@ -76,3 +76,49 @@ test('live deployment answers the public pages, the sitemap and the 404 page', a
   const unknown = await request.get(liveOrigin + '/does-not-exist-seo-check');
   expect(unknown.status()).toBe(404);
 });
+
+test('direct support uses the family shell and working localized navigation', async ({ page }) => {
+  for (const width of [1440, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/unterstuetzung');
+    const article = page.locator('article');
+    const coffee = article.getByRole('link', { name: /Kaffee spendieren/ });
+    await expect(coffee).toBeVisible();
+    await expect(coffee).toHaveCSS('color', 'rgb(255, 255, 255)');
+    const card = await article.boundingBox();
+    expect(card?.width).toBeCloseTo(width === 1440 ? 800 : 288, 0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    const menu = page.locator('details[data-creator-menu]');
+    const trigger = menu.locator('summary');
+    await trigger.click();
+    await expect(menu.locator('nav a')).toHaveText([
+      'Hilfe', 'Beispiele', 'Über', 'Kontakt', 'Unterstützen', 'AGB', 'Datenschutz', 'Impressum',
+    ]);
+    await page.keyboard.press('Escape');
+    await expect(menu).not.toHaveAttribute('open', '');
+    await expect(trigger).toBeFocused();
+  }
+  await page.locator('[data-creator-language] select').selectOption('fr');
+  await expect(page).toHaveURL(/\/fr\/unterstuetzung$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
+  await expect(page.locator('footer a[href="/fr/unterstuetzung"]')).toBeVisible();
+});
+
+
+test('reading-language navigation ignores unimplemented DOM values and paths', async ({ page }) => {
+  await page.goto('/hilfe');
+  await page.evaluate(() => {
+    const select = document.querySelector<HTMLSelectElement>('[data-creator-language] select')!;
+    select.add(new Option('Unknown', 'unknown'));
+    select.value = 'unknown';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page).toHaveURL(/\/hilfe$/);
+  await page.evaluate(() => {
+    history.replaceState(null, '', '/unimplemented-reading-page');
+    const select = document.querySelector<HTMLSelectElement>('[data-creator-language] select')!;
+    select.value = 'fr';
+    select.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  await expect(page).toHaveURL(/\/unimplemented-reading-page$/);
+});

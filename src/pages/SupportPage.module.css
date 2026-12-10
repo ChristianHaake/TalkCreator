@@ -2,14 +2,14 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  max-width: 800px;
+  max-width: 848px;
   margin: 0 auto;
-  padding: 2rem 1.5rem;
+  padding: 40px 24px 56px;
   width: 100%;
 }
 
 .backLink {
-  margin-bottom: 2rem;
+  margin-bottom: 20px;
 }
 
 .backLink a {
@@ -28,8 +28,7 @@
 
 .article {
   background-color: var(--surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-soft);
+  border-radius: 16px;
   border: 1px solid var(--border);
   overflow: hidden;
 }
@@ -48,10 +47,10 @@
 .hero h1 {
   margin: 0 0 12px;
   color: #8d3907;
-  font-size: 1rem;
+  font-size: 2rem;
   font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.4;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
 .hero h2 {
@@ -99,7 +98,7 @@
   outline-offset: 3px;
 }
 
-.external {
+.hero > .external {
   max-width: 620px;
   margin-top: 16px;
   color: #63584d;
@@ -117,7 +116,7 @@
 
 .other h2 {
   margin: 0 0 8px;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   text-wrap: balance;
 }
 
@@ -184,3 +183,8 @@
     flex-direction: column;
   }
 }
+
+@media (max-width: 640px) { .container { padding: 24px 16px 40px; } }
+
+.action svg { flex-shrink: 0; }
+.links a { color: var(--link); font-weight: 700; }
