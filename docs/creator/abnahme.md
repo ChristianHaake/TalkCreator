@@ -4,15 +4,17 @@ title: Abnahme der gemeinsamen Creator-Oberfläche
 description: Freigabeprüfung und Textmuster für die fünf Creator-Webapps.
 status: active
 created: 2026-11-27
+updated: 2026-12-10
 ---
 
 # Abnahme der gemeinsamen Creator-Oberfläche
 
 Der Quellcommit der verwendeten Referenz steht in `creator-source.lock.json`. Für einen Release gehören App-Commit, Stage-Adresse und rücksetzbares Produktionsartefakt in die Abnahme der jeweiligen App.
 
-- In jeder angebotenen Sprache die Sprachwahl, den Link „Weitere Apps“ und die Rückkehr vom Dialog zum Auslöser mit der Tastatur prüfen.
-- Den Editor bei 320, 360, 390, 768 und 1440 CSS-Pixeln sowie bei 200 % Browserzoom bedienen. Ein vorhandenes Projekt während eines Sprachwechsels geöffnet lassen und den Zustand anschließend vergleichen.
+- In jeder angebotenen Sprache die Sprachwahl (inklusive zugänglichem Sprachnamen bei Flaggen-Auswahl), das Kopfmenü (`Escape`-Schließen und Fokusrückkehr auf den Auslöser), den Link „Weitere Apps“ und die Rückkehr vom Dialog zum Auslöser mit der Tastatur prüfen.
+- Den Editor bei 320, 360, 390, 768 und 1440 CSS-Pixeln sowie bei 200 % Browserzoom bedienen; sicherstellen, dass Kopfmenü-Panel, „Unterstützen“ und „Weitere Apps“ ohne horizontalen Seitenüberlauf erreichbar bleiben. Ein vorhandenes Projekt während eines Sprachwechsels geöffnet lassen und den Zustand anschließend vergleichen.
 - Eine unter dem Kandidaten gespeicherte Datei im vorgesehenen Rückkehr-Build öffnen. Nutzereingaben und Medien mit dem Ausgangsprojekt vergleichen.
+- Der Hinweis auf den neuen Tab am Link „Weitere Apps“ ist ein visuell verborgener Text, der über `aria-describedby` verknüpft wird. `aria-description` wird nicht verwendet, weil die Unterstützung bei Screenreadern uneinheitlich ist; der zugängliche Name des Links bleibt exakt die sichtbare Beschriftung.
 - Für jede App bestätigt der Betreiber die Angaben zu Hosting, Analytics und Datenschutz. Bei einem KI-übersetzten Rechtstext mit verbindlicher deutscher Ausgangsfassung steht der Hinweis direkt unter dem Seitentitel.
 
 ## Textmuster für KI-übersetzte Rechtstexte

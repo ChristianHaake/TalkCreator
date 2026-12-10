@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
 import { copyFor, creatorCopy } from './creator-copy';
 import type { CreatorLocale } from './creator-copy';
@@ -30,24 +30,145 @@ interface LanguageMenuProps<L extends CreatorLocale> {
   id?: string;
   selectClassName?: string;
   label?: string;
+  display?: 'name' | 'flag';
+  hideLabel?: boolean;
 }
 
 export function CreatorLanguageMenu<L extends CreatorLocale>({
-  value, languages, onChange, disabled, className, id, selectClassName, label,
+  value,
+  languages,
+  onChange,
+  disabled,
+  className,
+  id,
+  selectClassName,
+  label,
+  display = 'name',
+  hideLabel = false,
 }: LanguageMenuProps<L>) {
   if (languages.length < 2) return null;
+  const resolvedLabel = label ?? copyFor(value).language;
+  const srOnlyLabel = hideLabel || display === 'flag';
   return (
     <label data-creator-language="" className={className}>
-      <span>{label ?? copyFor(value).language}</span>
-      <select id={id} className={selectClassName} disabled={disabled} value={value} onChange={event => {
-        const selected = languages.find(language => language === event.currentTarget.value);
-        if (selected) onChange(selected);
-      }}>
+      <span data-creator-sr-only={srOnlyLabel ? '' : undefined}>{resolvedLabel}</span>
+      <select
+        id={id}
+        className={selectClassName}
+        disabled={disabled}
+        aria-label={resolvedLabel}
+        value={value}
+        onChange={event => {
+          const selected = languages.find(language => language === event.currentTarget.value);
+          if (selected) onChange(selected);
+        }}
+      >
         {languages.map(language => (
-          <option key={language} value={language} lang={language}>{creatorCopy[language].name}</option>
+          <option
+            key={language}
+            value={language}
+            lang={language}
+            aria-label={creatorCopy[language].name}
+          >
+            {display === 'flag' ? creatorCopy[language].flag : creatorCopy[language].name}
+          </option>
         ))}
       </select>
     </label>
+  );
+}
+
+interface InfoMenuProps {
+  locale?: string;
+  label?: string;
+  navigationLabel?: string;
+  triggerContent?: ReactNode;
+  links?: ReactNode;
+  children?: ReactNode;
+  className?: string;
+  panelClassName?: string;
+}
+
+export function CreatorInfoMenu({
+  locale = 'de',
+  label,
+  navigationLabel,
+  triggerContent,
+  links,
+  children,
+  className,
+  panelClassName,
+}: InfoMenuProps) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const copy = copyFor(locale);
+  const resolvedLabel = label ?? copy.menu;
+  const resolvedNavLabel = navigationLabel ?? copy.infoNavigation;
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={rootRef}
+      data-creator-menu=""
+      className={className}
+      onBlur={event => {
+        // Safari pointer activation can blur without moving DOM focus.
+        if (event.relatedTarget && !rootRef.current?.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        data-creator-menu-trigger=""
+        aria-label={resolvedLabel}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        onClick={() => setOpen(current => !current)}
+      >
+        {triggerContent ?? (
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        )}
+      </button>
+      {open && (
+        <div
+          id={panelId}
+          data-creator-menu-panel=""
+          className={panelClassName}
+          onClick={event => {
+            if ((event.target as Element).closest('a')) setOpen(false);
+          }}
+        >
+          {links && <nav aria-label={resolvedNavLabel}>{links}</nav>}
+          {children}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -139,6 +260,114 @@ export function CreatorStatus({ children, urgent = false, className, id }: {
   return (
     <div id={id} className={className} role={urgent ? 'alert' : 'status'} aria-atomic="true">
       {children}
+    </div>
+  );
+}
+
+export function CreatorActionBar({
+  label,
+  children,
+  className,
+}: {
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section data-creator-action-bar="" className={className} aria-label={label}>
+      <div data-creator-action-bar-inner="">{children}</div>
+    </section>
+  );
+}
+
+interface ActionMenuProps {
+  label: string;
+  icon?: ReactNode;
+  primary?: boolean;
+  disabled?: boolean;
+  busy?: boolean;
+  direction?: 'up' | 'down';
+  children: ReactNode;
+  className?: string;
+  panelClassName?: string;
+}
+
+export function CreatorActionMenu({
+  label,
+  icon,
+  primary = false,
+  disabled = false,
+  busy = false,
+  direction = 'up',
+  children,
+  className,
+  panelClassName,
+}: ActionMenuProps) {
+  const [open, setOpen] = useState(false);
+  const panelId = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={rootRef}
+      data-creator-action-menu={direction}
+      className={className}
+      onBlur={event => {
+        if (event.relatedTarget && !rootRef.current?.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        disabled={disabled}
+        aria-busy={busy || undefined}
+        aria-expanded={open}
+        aria-controls={open ? panelId : undefined}
+        aria-label={label}
+        title={label}
+        data-creator-action-trigger={primary ? 'primary' : 'secondary'}
+        onClick={() => setOpen(current => !current)}
+      >
+        {icon}
+        <span>{label}</span>
+      </button>
+      {open && (
+        <div
+          id={panelId}
+          data-creator-action-panel=""
+          className={panelClassName}
+          onClick={event => {
+            if ((event.target as Element).closest('button, a')) {
+              setOpen(false);
+              triggerRef.current?.focus({ preventScroll: true });
+            }
+          }}
+        >
+          {children}
+        </div>
+      )}
     </div>
   );
 }
