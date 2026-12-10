@@ -49,13 +49,14 @@ export function useProjectStorage(state: InterviewState | null, setState: (state
   const importSelectionRef = useRef(0);
   const exportLock = useRef(false);
   const [exportBusy, setExportBusy] = useState(false);
-  const [exportError, setExportError] = useState<string | null>(null);
+  const [exportErrorKey, setExportErrorKey] = useState<"export.failed" | "export.unsupportedCharacters" | null>(null);
+  const exportError = exportErrorKey ? t(exportErrorKey) : null;
 
   async function handleExportDocument(format: "pdf" | "docx") {
     if (!state || exportLock.current) return;
     exportLock.current = true;
     setExportBusy(true);
-    setExportError(null);
+    setExportErrorKey(null);
     const document = buildPlanDocument(state, locale, t);
     try {
       const blob = format === "pdf"
@@ -70,8 +71,9 @@ export function useProjectStorage(state: InterviewState | null, setState: (state
       anchor.remove();
       // Give browsers time to start consuming the Blob before releasing it.
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    } catch {
-      setExportError(t("export.failed"));
+    } catch (error) {
+      setExportErrorKey(error instanceof Error && "code" in error && error.code === "unsupported-pdf-characters"
+        ? "export.unsupportedCharacters" : "export.failed");
     } finally {
       exportLock.current = false;
       setExportBusy(false);

@@ -68,3 +68,18 @@ rendered by LibreOffice to PDF for a separate visual check; both first-page
 layouts were inspected. Both files contained the final-page/source markers.
 The canonical PDF's extracted text stayed inside the page margins. Word uses
 the recipient's installed fonts and may paginate differently.
+
+## Glyph preflight and test XML parsing
+
+Unsupported PDF characters abort generation with localized feedback and a DOCX
+alternative rather than silently becoming missing glyphs. `pdfFontCoverage.json`
+contains compact cmap ranges and SHA-256 hashes for the exact Roboto normal/bold
+VFS files. After updating pdfmake, regenerate with
+`node scripts/generate-pdf-font-coverage.mjs`. Unit tests independently parse the
+VFS font bytes with Fontkit and require matching hashes and complete glyph sets.
+Fontkit is development-only; browser preflight uses Sets built from the small
+generated ranges, preserving the existing same-origin precached PDF chunk.
+
+Document tests parse DOCX XML with JSDOM in XML mode, preserving literal
+entity-looking text without a manual entity-decoding chain. CJK/emoji remain
+unchanged in the DOCX alternative.

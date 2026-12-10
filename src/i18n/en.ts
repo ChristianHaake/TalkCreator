@@ -47,6 +47,7 @@ export const en = {
   "home.exportDocx": "Download Word (DOCX)",
   "export.preparing": "Preparing your file…",
   "export.failed": "The file could not be created. Please try again.",
+  "export.unsupportedCharacters": "This PDF contains characters not supported by its embedded font. Use Word (DOCX) to keep the full text, or replace these characters and export again.",
   "home.resetConfirm": "The current project will be replaced by the filled podcast example. Unexported changes will be lost.",
   "home.loadingProject": "Loading project...",
   "home.actionBar": "Project actions",

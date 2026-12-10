@@ -47,6 +47,7 @@ export const fr = {
   "home.exportDocx": "Télécharger Word (DOCX)",
   "export.preparing": "Création du fichier…",
   "export.failed": "Le fichier n’a pas pu être créé. Réessaie.",
+  "export.unsupportedCharacters": "Ce PDF contient des caractères non pris en charge par sa police intégrée. Utilise Word (DOCX) pour conserver tout le texte, ou remplace ces caractères et réexporte.",
   "home.resetConfirm": "Le projet actuel sera remplacé par l’exemple de podcast rempli. Les modifications non exportées seront perdues.",
   "home.loadingProject": "Chargement du projet...",
   "home.actionBar": "Actions du projet",

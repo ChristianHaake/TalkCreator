@@ -47,6 +47,7 @@ export const nl = {
   "home.exportDocx": "Word downloaden (DOCX)",
   "export.preparing": "Bestand wordt gemaakt…",
   "export.failed": "Het bestand kon niet worden gemaakt. Probeer het opnieuw.",
+  "export.unsupportedCharacters": "Deze PDF bevat tekens die het ingesloten lettertype niet ondersteunt. Gebruik Word (DOCX) om alle tekst te behouden, of vervang deze tekens en exporteer opnieuw.",
   "home.resetConfirm": "Het huidige project wordt vervangen door het ingevulde podcastvoorbeeld. Niet-geëxporteerde wijzigingen gaan verloren.",
   "home.loadingProject": "Project wordt geladen...",
   "home.actionBar": "Projectacties",

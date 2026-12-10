@@ -47,6 +47,7 @@ export const de = {
   "home.exportDocx": "Word herunterladen (DOCX)",
   "export.preparing": "Datei wird erstellt…",
   "export.failed": "Die Datei konnte nicht erstellt werden. Bitte versuche es erneut.",
+  "export.unsupportedCharacters": "Dieses PDF enthält Zeichen, die die eingebettete Schrift nicht unterstützt. Nutze Word (DOCX), um den vollständigen Text zu erhalten, oder ersetze diese Zeichen und exportiere erneut.",
   "home.resetConfirm": "Das aktuelle Projekt wird durch das ausgefüllte Podcastbeispiel ersetzt. Nicht exportierte Änderungen gehen verloren.",
   "home.loadingProject": "Projekt wird geladen...",
   "home.actionBar": "Projektaktionen",

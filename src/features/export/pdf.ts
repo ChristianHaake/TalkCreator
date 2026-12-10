@@ -2,9 +2,32 @@ import pdfMake from "pdfmake/build/pdfmake";
 import fonts from "pdfmake/build/vfs_fonts";
 import type { TDocumentDefinitions } from "pdfmake/interfaces";
 import type { PlanDocument } from "./planDocument";
+import coverage from "./pdfFontCoverage.json";
 
 // Font data ships in the same-origin, precached bundle; exports never fetch a font.
 pdfMake.addVirtualFileSystem(fonts);
+pdfMake.addFonts({ Roboto: {
+  normal: "Roboto-Regular.ttf", bold: "Roboto-Medium.ttf",
+  italics: "Roboto-Italic.ttf", bolditalics: "Roboto-MediumItalic.ttf",
+} });
+
+const supportedCharacters = Object.fromEntries(Object.entries(coverage).map(([name, { ranges }]) => [
+  name, new Set(ranges.flatMap(([from, to]) => Array.from({ length: to - from + 1 }, (_, index) => from + index))),
+]));
+
+export function assertPdfCharacters(document: PlanDocument) {
+  for (const paragraph of document.paragraphs) {
+    const bold = ["title", "heading", "question"].includes(paragraph.role);
+    const characters = supportedCharacters[bold ? "Roboto-Medium.ttf" : "Roboto-Regular.ttf"];
+    for (const character of paragraph.text) {
+      if (character === "\n" || character === "\r" || character === "\t") continue;
+      const point = character.codePointAt(0)!;
+      if (point < 0x20 || point === 0x7f || !characters.has(point)) {
+        throw Object.assign(new Error("PDF font does not cover this character"), { code: "unsupported-pdf-characters" });
+      }
+    }
+  }
+}
 
 export function pdfDefinition(document: PlanDocument): TDocumentDefinitions {
   return {
@@ -35,5 +58,6 @@ export function pdfDefinition(document: PlanDocument): TDocumentDefinitions {
 }
 
 export async function exportPdf(document: PlanDocument): Promise<Blob> {
+  assertPdfCharacters(document);
   return pdfMake.createPdf(pdfDefinition(document)).getBlob();
 }

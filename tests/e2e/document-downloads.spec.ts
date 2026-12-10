@@ -101,3 +101,23 @@ test("PDF and DOCX generation work offline before either renderer has been used"
     expect(unzipSync(new Uint8Array(await bytes(await docxDownload)))["word/document.xml"]).toBeDefined();
   } finally { await context.setOffline(false); }
 });
+
+test("unsupported PDF characters show a DOCX alternative without losing text", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("interview-creator-locale", "de"));
+  await openEditor(page);
+  const title = "Gespräch 王 🙂";
+  await page.getByTestId("talk-canvas").locator("h1 button").click();
+  await page.getByRole("textbox").first().fill(title);
+  const downloads: Download[] = [];
+  page.on("download", download => downloads.push(download));
+  await openExportMenu(page);
+  await page.getByRole("button", { name: "PDF herunterladen", exact: true }).click();
+  await expect(page.getByRole("alert")).toContainText("Word (DOCX)");
+  expect(downloads).toHaveLength(0);
+  await expect(page.getByRole("textbox").first()).toHaveValue(title);
+  await openExportMenu(page);
+  const word = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Word herunterladen (DOCX)", exact: true }).click();
+  const zip = unzipSync(new Uint8Array(await bytes(await word)));
+  expect(strFromU8(zip["word/document.xml"])).toContain(title);
+});

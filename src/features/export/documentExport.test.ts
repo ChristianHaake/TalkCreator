@@ -2,6 +2,12 @@
 import { describe, expect, it } from "vitest";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { strFromU8, unzipSync } from "fflate";
+import { JSDOM } from "jsdom";
+import { createHash } from "node:crypto";
+import { Buffer } from "node:buffer";
+import { create } from "fontkit";
+import fonts from "pdfmake/build/vfs_fonts";
+import coverage from "./pdfFontCoverage.json";
 import { exportFixture } from "../../../tests/fixtures/exportProject";
 import { de, type TranslationKey } from "../../i18n/de";
 import { en } from "../../i18n/en";
@@ -51,8 +57,10 @@ describe("direct document downloads", () => {
 
     const zip = unzipSync(new Uint8Array(await (await exportDocx(model)).arrayBuffer()));
     const xml = strFromU8(zip["word/document.xml"]);
-    for (const value of markers) expect(xml.replaceAll("&amp;", "&")).toContain(value);
-    const documentText = xml.replace(/<[^>]+>/g, " ").replaceAll("&amp;", "&").replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&quot;", '"').replaceAll("&apos;", "'");
+    const parsedXml = new JSDOM(xml, { contentType: "text/xml" });
+    const documentText = parsedXml.window.document.documentElement.textContent ?? "";
+    parsedXml.window.close();
+    for (const value of markers) expect(documentText).toContain(value);
     for (const paragraph of model.paragraphs) expect(compact(documentText)).toContain(compact(paragraph.text));
     expect(xml).toContain("&lt;Plan&gt; &amp; Team");
     expect(xml).toContain("w:keepNext");
@@ -63,6 +71,44 @@ describe("direct document downloads", () => {
     expect(relationships).not.toContain("javascript:");
     expect(strFromU8(zip["word/styles.xml"])).toContain(`w:val="${locale}"`);
   }, 30_000);
+
+  it("matches the preflight ranges to the exact embedded normal/bold font bytes", () => {
+    for (const name of ["Roboto-Regular.ttf", "Roboto-Medium.ttf"] as const) {
+      const encoded = fonts[name];
+      if (typeof encoded !== "string") throw new Error("Expected base64 VFS font bytes");
+      const bytes = Buffer.from(encoded, "base64");
+      expect(createHash("sha256").update(bytes).digest("hex")).toBe(coverage[name].sha256);
+      const face = create(bytes);
+      if (!("characterSet" in face)) throw new Error("Expected a single TrueType font");
+      const actual = face.characterSet.filter(point => face.hasGlyphForCodePoint(point)).sort((a, b) => a - b);
+      const stored = coverage[name].ranges.flatMap(([from, to]) => Array.from({ length: to - from + 1 }, (_, index) => from + index));
+      expect(stored).toEqual(actual);
+    }
+  });
+
+  it.each(["王", "🙂", "\u0000"])("rejects unsupported PDF characters instead of emitting missing glyphs: %s", async text => {
+    const document = { title: "Unsupported", locale: "en" as const, paragraphs: [{ role: "body" as const, text }] };
+    await expect(exportPdf(document)).rejects.toMatchObject({ code: "unsupported-pdf-characters" });
+  });
+
+  it("preserves CJK and emoji in the editable DOCX alternative", async () => {
+    const text = "王 🙂 العربية";
+    const blob = await exportDocx({ title: "Unicode", locale: "en", paragraphs: [{ role: "body", text }] });
+    const zip = unzipSync(new Uint8Array(await blob.arrayBuffer()));
+    const parsed = new JSDOM(strFromU8(zip["word/document.xml"]), { contentType: "text/xml" });
+    expect(parsed.window.document.documentElement.textContent).toBe(text);
+    parsed.window.close();
+  });
+
+  it("round-trips literal XML/entity-looking content without decoding it twice", async () => {
+    const literal = 'Literal &amp; &lt; &#65; &#x41; <Plan attr="x"> & \'quoted\'';
+    const blob = await exportDocx({ title: "XML literals", locale: "en", paragraphs: [{ role: "body", text: literal }] });
+    const zip = unzipSync(new Uint8Array(await blob.arrayBuffer()));
+    const parsed = new JSDOM(strFromU8(zip["word/document.xml"]), { contentType: "text/xml" });
+    expect(parsed.window.document.documentElement.textContent).toBe(literal);
+    expect(parsed.window.document.getElementsByTagName("Plan")).toHaveLength(0);
+    parsed.window.close();
+  });
 
   it("keeps Unicode filenames and supplies a name for an empty title", () => {
     expect(safeFilename("Änderung für Zoë / 2026")).toBe("änderung_für_zoë_2026");

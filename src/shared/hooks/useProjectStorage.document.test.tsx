@@ -37,3 +37,18 @@ it("reports failed generation, unlocks retry, prevents duplicate exports and kee
   expect(create).toHaveBeenCalledOnce();
   expect(change).not.toHaveBeenCalled();
 });
+
+it("explains unsupported PDF characters and offers DOCX without downloading a broken PDF", async () => {
+  vi.mocked(exportPdf).mockRejectedValueOnce(Object.assign(new Error("missing glyph"), { code: "unsupported-pdf-characters" }));
+  const create = vi.fn();
+  vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() }));
+  function Harness() {
+    const { handleExportDocument, exportBusy, exportError } = useProjectStorage(createDefaultInterviewState("de"), vi.fn());
+    return <><button onClick={() => void handleExportDocument("pdf")}>PDF</button><output>{exportBusy ? "busy" : "ready"}</output>{exportError && <p role="alert">{exportError}</p>}</>;
+  }
+  render(<LocaleProvider initialLocale="de"><Harness /></LocaleProvider>);
+  fireEvent.click(screen.getByText("PDF"));
+  expect(await screen.findByRole("alert")).toHaveTextContent("Word (DOCX)");
+  expect(screen.getByText("ready")).toBeInTheDocument();
+  expect(create).not.toHaveBeenCalled();
+});
