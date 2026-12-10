@@ -1,7 +1,7 @@
 .seo-site, .seo-fallback { color: #24211f; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.65; }
 .seo-site { margin: 0; background: #faf8f4; }
-.seo-site a, .seo-fallback a { color: #9c3e00; text-underline-offset: .15em; }
-.seo-site a:hover, .seo-fallback a:hover { color: #6f2d00; }
+.seo-main a, .seo-fallback a { color: #9c3e00; text-underline-offset: .15em; }
+.seo-main a:hover, .seo-fallback a:hover { color: #6f2d00; }
 .seo-site a:focus-visible, .seo-fallback a:focus-visible { outline: 3px solid #b84a00; outline-offset: 3px; }
 .seo-skip { position: absolute; left: -9999px; top: .5rem; background: white; padding: .5rem; }
 .seo-skip:focus { left: .5rem; z-index: 5; }
@@ -24,3 +24,18 @@
 .seo-footer nav { display: flex; flex-direction: column; align-items: flex-start; }
 .seo-fallback nav { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; }
 @media (max-width: 600px) { .seo-header { align-items: flex-start; flex-direction: column; } .seo-main { padding-top: 1.25rem; } }
+
+/* Direct reading routes use the same app header, footer and support component. */
+.seo-site { min-height: 100dvh; display: flex; flex-direction: column; background: var(--app-bg); }
+.seo-main, .static-support { flex: 1; width: 100%; }
+.static-support { display: flex; }
+[data-creator-menu] summary { cursor: pointer; list-style: none; width: 44px; padding: 0; border: 1px solid var(--control-border); border-radius: var(--radius-sm); }
+[data-creator-menu] summary::-webkit-details-marker { display: none; }
+[data-creator-menu-panel] { border-color: var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow-medium); }
+[data-creator-menu-panel] a { color: var(--text); border-radius: var(--radius-sm); }
+[data-creator-menu-panel] a:hover { background: var(--primary-soft); }
+[data-creator-menu-panel] hr { border: 0; border-top: 1px solid var(--border); margin: 6px 0; }
+.seo-site [data-creator-footer] a { text-decoration: none; }
+.seo-site [data-creator-footer] a[href*="unterstuetzung"] { color: #fff; }
+
+.seo-site > noscript nav { display: flex; flex-wrap: wrap; gap: 12px; padding-inline: 16px; }

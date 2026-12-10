@@ -46,21 +46,33 @@ export function Header() {
             label={t('header.menu')}
             navigationLabel={t('header.navigation')}
             links={
-              <>
-                <Link to="/">{t('header.start')}</Link>
-                <Link to="/hilfe">{t('footer.help')}</Link>
-                <Link to="/beispiele">{t('footer.examples')}</Link>
-                <Link to="/kontakt">{t('footer.contact')}</Link>
-                <Link to="/ueber">{t('footer.about')}</Link>
-                <Link to="/unterstuetzung">{t('footer.support')}</Link>
-                <Link to="/agb">{t('footer.terms')}</Link>
-                <Link to="/datenschutz">{t('footer.privacy')}</Link>
-                <Link to="/impressum">{t('footer.legal')}</Link>
-              </>
+              <HeaderNavigation />
             }
           />
         </>
       }
     />
+  );
+}
+
+// Used by both the app and build-time reading pages so ordering cannot drift.
+export function HeaderNavigation({ readingLocale }: { readingLocale?: Locale }) {
+  const { t } = useTranslation();
+  const translated = ['hilfe', 'beispiele', 'ueber', 'unterstuetzung'];
+  const href = (path: string) => readingLocale && readingLocale !== 'de' && translated.includes(path.slice(1))
+    ? `/${readingLocale}${path}` : path;
+  return (
+    <>
+      <Link to={href('/hilfe')}>{t('footer.help')}</Link>
+      <Link to={href('/beispiele')}>{t('footer.examples')}</Link>
+      <Link to={href('/ueber')}>{t('footer.about')}</Link>
+      <Link to={href('/kontakt')}>{t('footer.contact')}</Link>
+      <Link to={href('/unterstuetzung')}>{t('footer.support')}</Link>
+      <div className={styles.legal}>
+        <Link to={href('/agb')}>{t('footer.terms')}</Link>
+        <Link to={href('/datenschutz')}>{t('footer.privacy')}</Link>
+        <Link to={href('/impressum')}>{t('footer.legal')}</Link>
+      </div>
+    </>
   );
 }

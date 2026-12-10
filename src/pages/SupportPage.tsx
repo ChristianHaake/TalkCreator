@@ -109,7 +109,7 @@ export function SupportPage() {
   const c = copy[locale];
   const headingRef = useRef<HTMLHeadingElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(
-    document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+    typeof document !== "undefined" && document.activeElement instanceof HTMLElement && document.activeElement !== document.body
       ? document.activeElement
       : null,
   );

@@ -2,7 +2,7 @@
   justify-content: space-between;
   position: relative;
   z-index: 10;
-  padding: 0.5rem 4rem;
+  padding: 8px clamp(16px, 4vw, 64px);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 44px;
+  min-height: 32px;
   padding: 0.25rem 0.65rem;
   color: var(--success);
   background: var(--success-soft);
@@ -108,6 +108,7 @@
   }
 
   .privacyIndicator {
+    display: none;
     justify-content: center;
     width: 44px;
     padding: 0.25rem;
@@ -141,3 +142,9 @@
   }
 }
 
+
+.legal { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 6px; }
+@media (max-width: 600px) { .header { flex-wrap: nowrap; gap: 12px; } .header [data-creator-identity] { min-width: 0; } .logoImage { max-width: 100%; height: auto; max-height: 48px; } }
+
+.header { height: 92px; min-height: 92px; }
+@media (max-width: 640px) { .header { height: 65px; min-height: 65px; padding: 8px 16px; } .logoImage { max-height: 48px; } .privacyIndicator { display: none; } }
