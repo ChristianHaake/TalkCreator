@@ -8,6 +8,14 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        // The public content pages are served by the server, not by the app
+        // shell, so that crawlers and readers without JavaScript see them.
+        navigateFallbackDenylist: [
+          /\/(?:en|fr|es|nl)\/(?:hilfe|beispiele|ueber|unterstuetzung)(?:[?#]|$)/,
+          /\/(?:hilfe|beispiele|ueber|unterstuetzung|interview-planen|podcast-planen|debatte-vorbereiten|unterrichtsgespraech-planen)(?:[?#]|$)/,
+        ],
+      },
       manifest: {
         name: 'TalkCreator',
         short_name: 'TalkCreator',

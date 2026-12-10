@@ -38,6 +38,8 @@ Einsatzszenarien:
 - Druck- und PDF-Ausgabe über die Browser-Druckfunktion
 - Oberfläche in Deutsch, Englisch, Französisch, Spanisch und Niederländisch
 - Kontaktseite mit Kontaktadresse und den Profilen des Erstellers
+- Indexierbare Inhaltsseiten (Hilfe, Beispiele, Über, Unterstützung, Planungsleitfäden) mit eigenem Text je Sprache, ohne JavaScript lesbar
+- Sitemap und robots.txt für die Indexierung; die Rechtstexte bleiben davon ausgenommen
 
 ## Entwicklung
 

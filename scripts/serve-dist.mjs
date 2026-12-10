@@ -19,6 +19,7 @@ const MIME = {
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".txt": "text/plain; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".md": "text/markdown; charset=utf-8",
 };
 
@@ -72,22 +73,54 @@ function headersFor(pathname) {
   return merged;
 }
 
+// Routes that the editor renders in the browser; the Worker sends the app
+// shell for them. Everything else is a static file or the 404 page.
+const CLIENT_ROUTES = new Set(["/plan", "/kontakt", "/agb", "/datenschutz", "/impressum"]);
+
+async function readFileAt(pathname) {
+  const file = join(root, normalize(pathname).replace(/^(\.\.[/\\])+/, ""));
+  try {
+    return await readFile(file);
+  } catch {
+    return undefined;
+  }
+}
+
 const server = createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", "http://" + host);
   const pathname = decodeURIComponent(url.pathname);
-  const candidates = pathname === "/" ? ["/index.html"] : [pathname, "/index.html"];
+  const send = async (body, file, status) => {
+    const headers = headersFor(pathname);
+    headers.set("Content-Type", MIME[extname(file)] ?? "application/octet-stream");
+    response.writeHead(status, Object.fromEntries(headers));
+    response.end(body);
+  };
+
+  // Cloudflare serves "html_handling: auto-trailing-slash" pages by name.
+  const candidates = [pathname];
+  if (!extname(pathname)) candidates.push(pathname + ".html");
+  if (pathname === "/") candidates.push("/index.html");
+
   for (const candidate of candidates) {
-    const file = join(root, normalize(candidate).replace(/^(\.\.[/\\])+/, ""));
-    try {
-      const body = await readFile(file);
-      const headers = headersFor(pathname);
-      headers.set("Content-Type", MIME[extname(file)] ?? "application/octet-stream");
-      response.writeHead(200, Object.fromEntries(headers));
-      response.end(body);
+    const body = await readFileAt(candidate);
+    if (body) {
+      await send(body, candidate, 200);
       return;
-    } catch {
-      // SPA fallback: unknown routes serve the document like Cloudflare does.
     }
+  }
+
+  if (CLIENT_ROUTES.has(pathname)) {
+    const shell = await readFileAt("/index.html");
+    if (shell) {
+      await send(shell, "/index.html", 200);
+      return;
+    }
+  }
+
+  const notFound = await readFileAt("/404.html");
+  if (notFound) {
+    await send(notFound, "/404.html", 404);
+    return;
   }
   response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
   response.end("not found");

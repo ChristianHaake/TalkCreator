@@ -24,3 +24,11 @@ export async function openEditor(page: Page) {
   await action.click();
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
 }
+
+/** Open a content route inside the app, so that the client route is exercised. */
+export async function openContentRoute(page: Page, route: string) {
+  await page.locator("header summary").click();
+  await page.locator('header nav a[href="/' + route + '"]').click();
+  await page.waitForURL("**/" + route);
+  await expect(page.locator("article[lang] h1")).toBeVisible();
+}

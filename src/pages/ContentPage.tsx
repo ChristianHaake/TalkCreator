@@ -91,6 +91,18 @@ export function ContentPage() {
     if (!loading) (headingRef.current ?? articleRef.current)?.focus();
   }, [loading, pageId]);
 
+  // The legal drafts await approval and must stay out of the index.
+  useEffect(() => {
+    if (!isLegalPage) return;
+    const meta = document.createElement("meta");
+    meta.setAttribute("name", "robots");
+    meta.setAttribute("content", "noindex, follow");
+    document.head.append(meta);
+    return () => {
+      meta.remove();
+    };
+  }, [isLegalPage]);
+
   // An explicit request for the German version applies until the reader picks
   // another interface language; then the page follows that language again.
   useEffect(() => {

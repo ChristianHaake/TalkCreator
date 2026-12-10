@@ -3,9 +3,13 @@
   "name": "interviewdesigner-stage",
   "account_id": "61b8f620d91231592cb7cded73f0dc46",
   "compatibility_date": "2026-06-25",
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
   },
   "routes": [
     { "pattern": "stage.talkcreator.haak3.de", "custom_domain": true }

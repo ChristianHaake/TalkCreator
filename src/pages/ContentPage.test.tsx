@@ -66,7 +66,7 @@ afterEach(() => {
 
 describe("localized content pages", () => {
   it.each([
-    ["de", "beispiele", "Beispiele"],
+    ["de", "beispiele", "Gesprächsbeispiele und Startpunkte"],
     ["en", "beispiele", "Examples"],
     ["fr", "beispiele", "Exemples"],
     ["es", "beispiele", "Ejemplos"],

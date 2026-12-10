@@ -1,4 +1,4 @@
-import { openEditor, openExportMenu, openProjectMenu } from "./helpers";
+import { openContentRoute, openEditor, openExportMenu, openProjectMenu } from "./helpers";
 import { expect, test } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
@@ -85,9 +85,9 @@ for (const language of languageCases) {
     await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Sprachtest");
 
     for (const route of ["hilfe", "beispiele", "unterstuetzung"]) {
-      await page.goto(`/${route}`);
-      await expect(page.getByRole("article")).toHaveAttribute("lang", language.locale);
-      await expect(page.locator("article h1")).toBeVisible();
+      await openContentRoute(page, route);
+      await expect(page.locator("article[lang]")).toHaveAttribute("lang", language.locale);
+      await expect(page.locator("article[lang] h1")).toBeVisible();
     }
     for (const route of ["agb", "datenschutz", "impressum"]) {
       await page.goto(`/${route}`);

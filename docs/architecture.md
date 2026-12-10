@@ -76,6 +76,7 @@
 - Terms, Privacy, and Imprint use the German source as the operator-selected authoritative version.
 - Non-German legal routes display the selected translation with its article language, identify the AI assistance and pending approval, and link to the authoritative German version.
 - Help and Support offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries.
+- The public content pages are additionally rendered statically at build time (scripts/generate-static-pages.mjs): Help, Examples, About and Support in five languages under the locale prefix, the four German planning guides without one, plus sitemap.xml and 404.html. The pages carry a canonical URL, reciprocal hreflang links and a description, and external links open safely in a new tab. The legal drafts stay client routes and are marked noindex.
 
 ## Deployment
 
@@ -85,7 +86,9 @@
 - Build command: `npm run build`. The `prebuild` hook installs the dependencies when the checkout has none, so the build works from a clean checkout.
 - Dependencies and the build output are not versioned; the build container installs the dependencies and writes `dist` itself.
 - Output directory: `dist`.
-- SPA fallback: configured through `wrangler.jsonc` with `not_found_handling: single-page-application`.
+- SPA fallback: the Worker worker/index.ts sends the app shell for the client routes (/plan, /kontakt and the legal pages) and lets every other path reach the static assets; unknown paths return the 404 page with HTTP 404.
+- Asset handling in wrangler.jsonc and wrangler.stage.jsonc: not_found_handling 404-page, html_handling auto-trailing-slash and run_worker_first true, so the Worker can mark the stage environment as not indexable and the legal pages as noindex.
+- The build writes the static content pages after the app build; npm run build runs scripts/generate-static-pages.mjs last.
 - Security headers are defined in `public/_headers`. The policy allows `connect-src 'self'` and `worker-src 'self'` so the service worker can precache the app's own files; requests to foreign hosts stay blocked.
 - The end-to-end tests run against the built artifact: `scripts/serve-dist.mjs` serves `dist/` with the header rules from `dist/_headers`, so the production policy is part of the test run.
 - HTML and route fallbacks revalidate. Fingerprinted assets are cached immutably for one year.

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "prebuild": "node scripts/ensure-deps.mjs",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/generate-static-pages.mjs",
     "lint": "oxlint",
     "typecheck": "tsc -b",
     "test": "vitest run --exclude 'tests/e2e/**'",

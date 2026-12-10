@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Interface in German, English, French, Spanish and Dutch, including localized help and about pages and AI-assisted translations of the legal pages with a notice that names the German version as authoritative.
 - Localized "Weitere Apps" footer link to the public school-app directory.
 - PWA installability with an offline-capable service worker.
+- Indexable public content pages: Help, Examples, About and Support are rendered statically in five languages, four German planning guides add interview, podcast, debate and classroom conversation workflows, and the examples page shows four worked scenarios. Each page has one heading, a description, a canonical URL and reciprocal language links, and stays readable without JavaScript.
+- Sitemap and robots.txt for the public pages. The legal drafts stay out of the index.
+- Four planning guides are also reachable in the app as content routes.
 
 ### Changed
 - Header aligned with the sibling haak3 apps and the shared shell reference: the header bar uses 8 by 64 CSS pixel padding without a 1200 pixel inner container, the brand logo is shown at 164 by 72 CSS pixels, the language selector measures 58 by 44 pixels with its label available to screen readers only, and the menu trigger measures exactly 44 by 44 pixels.
@@ -24,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Undo and redo restore structural changes to the plan, such as added, removed, or reordered entries. Text edits stay in their field and keep the browser's own undo.
 - Header aligned with the sibling haak3 apps: the brand logo is shown at 164 by 72 CSS pixels in an 89-pixel-tall header bar, the menu trigger shows only its icon instead of the word "Menu", and the language selection is more compact.
 - Deployment split into a production Worker (`talkcreator`, `talkcreator.haak3.de`, `wrangler.jsonc`) and a separate Stage Worker (`interviewdesigner-stage`, `stage.talkcreator.haak3.de`, `wrangler.stage.jsonc`).
+- Both Workers now run a small Worker script next to the static assets: the editor and the legal pages receive the app shell, unknown paths return the 404 page with HTTP 404, the stage environment answers every request with noindex, and the legal pages are marked noindex in production. The service worker no longer replaces the public pages with the app shell.
 - Build and test pipeline: `npm run verify` bundles typecheck, lint, unit tests and the production build; `npm run test:e2e` builds first and runs the browser tests against the built artifact with the production header rules.
 - Dependencies and the build output are no longer versioned. The `prebuild` hook `scripts/ensure-deps.mjs` installs missing dependencies, so a clean checkout builds on the hosting provider's container.
 - Node is pinned to 22.22.0 via `.nvmrc`, matching `engines.node`.

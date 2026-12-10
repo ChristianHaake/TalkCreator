@@ -54,6 +54,7 @@ Review date: 2026-12-08.
 - Undo and redo cover structural changes to the plan. Text edits remain in their field and use the browser's own undo, which the app does not intercept.
 - The reset entry in the project menu keeps the truthful app-specific label "Podcastbeispiel wiederherstellen" ("Restore podcast example") instead of the generic "Zurücksetzen", because the confirmed action replaces the current plan with the filled podcast example. The entry still sits last, separated by a divider, and uses danger styling with the trash icon.
 
+- The public content pages are also rendered statically at build time, so they are readable without JavaScript and can be indexed. The editor keeps its client routes for the same pages, and the static pages are served for direct requests. Legal drafts are not rendered statically and stay marked noindex.
 - Editable project files use `.json` with `schemaVersion: 1`.
 - Autosave uses IndexedDB and is treated as recovery, not as a replacement for explicit export.
 - Markdown export is one-way and intended for handout/print workflows.
