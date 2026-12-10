@@ -8,9 +8,7 @@
   font-size: 0.8125rem;
 }
 
-.container,
-.identity,
-.actions {
+.identity {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -40,9 +38,9 @@
 
 .localNotice { line-height: 1.35; }
 
-.actions { gap: 4px; }
+.links { gap: 4px; }
 
-.moreAppsLink,
+.footer :global(.creator-more-apps),
 .coffeeLink {
   display: inline-flex;
   align-items: center;
@@ -55,8 +53,8 @@
   white-space: nowrap;
 }
 
-.moreAppsLink { color: var(--text-muted); font-weight: 600; }
-.moreAppsLink:hover { color: var(--primary); text-decoration: underline; }
+.footer :global(.creator-more-apps) { color: var(--text-muted); font-weight: 600; }
+.footer :global(.creator-more-apps):hover { color: var(--primary); text-decoration: underline; }
 
 .coffeeLink {
   padding: 6px 10px;
@@ -99,8 +97,6 @@
 @media (max-width: 600px) {
   .container { align-items: flex-start; }
   .identity { flex-basis: 100%; }
-  .actions { position: relative; width: 100%; padding-right: 44px; }
-  .githubLink { position: absolute; top: 0; right: 0; }
 }
 
 @media print { .footer { display: none; } }

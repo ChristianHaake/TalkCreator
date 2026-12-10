@@ -56,7 +56,41 @@
 }
 
 .emailRow {
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.reminder {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+.feedbackLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.pillLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  background-color: var(--surface);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.pillLink:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  text-decoration: none;
 }
 
 .emailLink {

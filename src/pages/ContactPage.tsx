@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { AtSign, ArrowLeft, ExternalLink, Mail } from "lucide-react";
 import { useTranslation } from "../i18n";
 import { useSession } from "../shared/SessionProvider";
+import { CONTACT_EMAIL, ERROR_FORM_URL, FEATURE_FORM_URL } from "./supportLinks";
 import styles from "./ContactPage.module.css";
 
 type IconProps = { size: number };
@@ -45,7 +46,7 @@ const profiles: Profile[] = [
 
 export function ContactPage() {
   const { state } = useSession();
-  const { t } = useTranslation();
+  const { locale, t } = useTranslation();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const returnFocusRef = useRef<HTMLElement | null>(
     document.activeElement instanceof HTMLElement && document.activeElement !== document.body
@@ -74,17 +75,43 @@ export function ContactPage() {
         </Link>
       </div>
 
-      <article className={styles.article}>
+      <article className={styles.article} lang={locale}>
         <h1 ref={headingRef} tabIndex={-1}>{t("contact.title")}</h1>
         <p>{t("contact.description")}</p>
 
         <h2>{t("contact.emailHeading")}</h2>
         <p className={styles.emailRow}>
-          <a className={styles.emailLink} href="mailto:apps@haak3.de">
+          <a className={styles.emailLink} href={`mailto:${CONTACT_EMAIL}`}>
             <Mail aria-hidden="true" size={18} />
-            <span>apps@haak3.de</span>
+            <span>{CONTACT_EMAIL}</span>
           </a>
         </p>
+        <p className={styles.reminder}>{t("contact.emailReminder")}</p>
+
+        <h2>{t("contact.feedbackHeading")}</h2>
+        <p>{t("contact.feedbackDescription")}</p>
+        <div className={styles.feedbackLinks}>
+          <a
+            className={styles.pillLink}
+            href={ERROR_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{t("contact.reportError")}</span>
+            <ExternalLink aria-hidden="true" className={styles.externalIcon} size={14} />
+            <span className="visually-hidden"> {t("content.opensNewTab")}</span>
+          </a>
+          <a
+            className={styles.pillLink}
+            href={FEATURE_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{t("contact.suggestFeature")}</span>
+            <ExternalLink aria-hidden="true" className={styles.externalIcon} size={14} />
+            <span className="visually-hidden"> {t("content.opensNewTab")}</span>
+          </a>
+        </div>
 
         <h2>{t("contact.socialHeading")}</h2>
         <ul className={styles.profiles}>
