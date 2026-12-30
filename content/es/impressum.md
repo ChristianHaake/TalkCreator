@@ -1,6 +1,6 @@
 # Aviso legal
 
-**Borrador editorial pendiente de revisión del operador. Los datos y las formulaciones legales deben confirmarse antes de la aprobación.**
+**Aprobado por el operador el 10 de diciembre de 2026.**
 
 ## Datos según § 5 DDG
 

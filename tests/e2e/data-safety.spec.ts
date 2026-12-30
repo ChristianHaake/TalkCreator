@@ -17,7 +17,7 @@ test("temporary edits survive contact and help navigation when IndexedDB is bloc
   await page.getByRole("textbox").first().fill("Temporäre Vorbereitung");
   await page.getByRole("button", { name: "Fertig", exact: true }).click();
   for (const name of ["Kontakt", "Hilfe"]) {
-    await page.locator("header summary").click();
+    await page.locator("header [data-creator-menu-trigger]").click();
     await page.locator("header nav").getByRole("link", { name, exact: true }).focus();
     await page.keyboard.press("Enter");
     await expect(page.getByTestId("talk-canvas")).toHaveCount(0);

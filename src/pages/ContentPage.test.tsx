@@ -131,18 +131,18 @@ describe("localized content pages", () => {
   });
 
   it.each([
-    ["en", "agb", "Terms of Use", "This text was translated with AI assistance. The German version is authoritative and has not been approved yet.", "Go to the German version"],
-    ["en", "datenschutz", "Privacy Notice", "This text was translated with AI assistance. The German version is authoritative and has not been approved yet.", "Go to the German version"],
-    ["en", "impressum", "Legal Notice", "This text was translated with AI assistance. The German version is authoritative and has not been approved yet.", "Go to the German version"],
-    ["fr", "agb", "Conditions d'utilisation", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi et n’est pas encore approuvée.", "Aller à la version allemande"],
-    ["fr", "datenschutz", "Informations sur la protection des données", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi et n’est pas encore approuvée.", "Aller à la version allemande"],
-    ["fr", "impressum", "Mentions légales", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi et n’est pas encore approuvée.", "Aller à la version allemande"],
-    ["es", "agb", "Condiciones de uso", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia y aún no está aprobada.", "Ir a la versión alemana"],
-    ["es", "datenschutz", "Aviso de privacidad", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia y aún no está aprobada.", "Ir a la versión alemana"],
-    ["es", "impressum", "Aviso legal", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia y aún no está aprobada.", "Ir a la versión alemana"],
-    ["nl", "agb", "Gebruiksvoorwaarden", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend en is nog niet goedgekeurd.", "Ga naar de Duitse versie"],
-    ["nl", "datenschutz", "Privacyverklaring", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend en is nog niet goedgekeurd.", "Ga naar de Duitse versie"],
-    ["nl", "impressum", "Colofon", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend en is nog niet goedgekeurd.", "Ga naar de Duitse versie"],
+    ["en", "agb", "Terms of Use", "This text was translated with AI assistance. The German version is authoritative.", "Go to the German version"],
+    ["en", "datenschutz", "Privacy Notice", "This text was translated with AI assistance. The German version is authoritative.", "Go to the German version"],
+    ["en", "impressum", "Legal Notice", "This text was translated with AI assistance. The German version is authoritative.", "Go to the German version"],
+    ["fr", "agb", "Conditions d'utilisation", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi.", "Aller à la version allemande"],
+    ["fr", "datenschutz", "Informations sur la protection des données", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi.", "Aller à la version allemande"],
+    ["fr", "impressum", "Mentions légales", "Ce texte a été traduit à l’aide de l’IA. La version allemande fait foi.", "Aller à la version allemande"],
+    ["es", "agb", "Condiciones de uso", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia.", "Ir a la versión alemana"],
+    ["es", "datenschutz", "Aviso de privacidad", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia.", "Ir a la versión alemana"],
+    ["es", "impressum", "Aviso legal", "Este texto se ha traducido con ayuda de una IA. La versión alemana es la versión de referencia.", "Ir a la versión alemana"],
+    ["nl", "agb", "Gebruiksvoorwaarden", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend.", "Ga naar de Duitse versie"],
+    ["nl", "datenschutz", "Privacyverklaring", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend.", "Ga naar de Duitse versie"],
+    ["nl", "impressum", "Colofon", "Deze tekst is met AI-hulp vertaald. De Duitse versie is leidend.", "Ga naar de Duitse versie"],
   ] satisfies Array<[Locale, string, string, string, string]>)(
     "marks %s /%s as an AI-assisted translation with a link to the German version",
     async (locale, pageId, heading, notice, link) => {
@@ -150,6 +150,7 @@ describe("localized content pages", () => {
 
       expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
       expect(screen.getByRole("article")).toHaveAttribute("lang", locale);
+      expect(screen.getByRole("article")).toHaveTextContent(/10.*2026/);
       expect(screen.getByText(notice, { exact: false })).toHaveAttribute("lang", locale);
       expect(screen.getByRole("link", { name: link })).toHaveAttribute("href", `/${pageId}?lang=de`);
     },

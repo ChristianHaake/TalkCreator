@@ -26,6 +26,6 @@ Schätze die Dauer pro Frage und addiere sie. Antworten und Nachfragen brauchen 
 
 ## 4. Leitfaden prüfen und verwenden
 
-Lies die Fragen laut vor: Sind sie kurz, neutral und ohne Fachbegriffe verständlich? Streiche Wiederholungen und prüfe, ob die geplante Gesamtdauer passt. Im [TalkCreator-Editor](/) kannst du Titel und Beteiligte eintragen, Fragen den drei Gesprächsphasen zuordnen und Notizen, Dauer sowie optionale Backup-Fragen ergänzen. Checkliste und Quellen erscheinen im selben Leitfaden. Speichere bei Bedarf eine Projektdatei oder drucke den Leitfaden als PDF, um ihn zum Gespräch mitzunehmen.
+Lies die Fragen laut vor: Sind sie kurz, neutral und ohne Fachbegriffe verständlich? Streiche Wiederholungen und prüfe, ob die geplante Gesamtdauer passt. Im [TalkCreator-Editor](/) kannst du Titel und Beteiligte eintragen, Fragen den drei Gesprächsphasen zuordnen und Notizen, Dauer sowie optionale Backup-Fragen ergänzen. Checkliste und Quellen erscheinen im selben Leitfaden. Speichere bei Bedarf eine Projektdatei oder lade den Leitfaden als PDF oder Word-Datei (DOCX) herunter, um ihn zum Gespräch mitzunehmen.
 
 Für einen ersten Aufbau gibt es [Beispiele und Startvorlagen](/beispiele); die Seite [einen Podcast planen](/podcast-planen) behandelt zusätzlich die Vorbereitung einer Audioaufnahme.

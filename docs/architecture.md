@@ -21,8 +21,9 @@
 
 - `src/domain/`: project data types, schema constants, runtime validation, and legacy migration.
 - `src/features/canvas/`: the editable and printable talk document, question movement, and canvas tests.
-- Mobile view adds a read-only preview of the same project state; print always uses the editable document's print layout.
+- Mobile view adds a read-only preview of the same project state; document downloads use a literal-text snapshot of that state.
 - `src/shared/hooks/`: persistence and import/export hooks.
+- `src/features/export/`: one shared plan-document model plus lazy PDF (`pdfmake`, embedded Roboto) and DOCX (`docx`) renderers. They run locally without a print dialog, remote fonts or editor DOM capture. See `document-exports.md`.
 - `src/components/layout/`: app shell, compact header menu (including legal routes), and compact footer identity/actions.
 - `src/pages/`: editor home page, the contact page, and the bundled Markdown content page.
 - `src/i18n/`: static UI dictionaries and locale provider.
@@ -74,9 +75,9 @@
 - Contact is a localized route (`/kontakt`) with the general contact address `apps@haak3.de` and the confirmed creator profiles. The page renders local icons and loads no third-party asset.
 - Help and About are bundled in DE, EN, FR, ES, and NL and loaded lazily for the selected locale.
 - Terms, Privacy, and Imprint use the German source as the operator-selected authoritative version.
-- Non-German legal routes display the selected translation with its article language, identify the AI assistance and pending approval, and link to the authoritative German version.
+- Non-German legal routes display the selected translation with its article language, identify the AI assistance and the operator approval date, and link to the authoritative German version.
 - Help and Support offer the assigned creator error form and creator feature form as two separate actions, plus `apps@haak3.de` for general and privacy enquiries.
-- The public content pages are additionally rendered statically at build time (scripts/generate-static-pages.mjs): Help, Examples, About and Support in five languages under the locale prefix, the four German planning guides without one, plus sitemap.xml and 404.html. The pages carry a canonical URL, reciprocal hreflang links and a description, and external links open safely in a new tab. The legal drafts stay client routes and are marked noindex.
+- The public content pages are additionally rendered statically at build time (scripts/generate-static-pages.mjs): Help, Examples, About and Support in five languages under the locale prefix, the four German planning guides without one, plus sitemap.xml and 404.html. The pages carry a canonical URL, reciprocal hreflang links and a description, and external links open safely in a new tab. The legal pages stay client routes and are marked noindex.
 
 ## Deployment
 

@@ -6,7 +6,7 @@
 
 ## Funcionamiento
 
-TalkCreator funciona completamente en tu navegador. No hay inicio de sesión, cuentas de usuario ni comunicación con un servidor de la aplicación. Tu proyecto se guarda localmente en el navegador. Puedes exportarlo como archivo (**Guardar**), importarlo de nuevo (**Cargar**) o imprimirlo como guía de conversación.
+TalkCreator funciona completamente en tu navegador. No hay inicio de sesión, cuentas de usuario ni comunicación con un servidor de la aplicación. Tu proyecto se guarda localmente en el navegador. Puedes exportarlo como archivo (**Guardar**), importarlo de nuevo (**Cargar**) o descargar la guía en PDF, Word (DOCX) y Markdown.
 
 ## Código abierto
 

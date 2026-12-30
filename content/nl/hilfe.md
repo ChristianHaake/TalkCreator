@@ -2,13 +2,13 @@
 
 ## Wat doet TalkCreator?
 
-TalkCreator helpt je om gestructureerde gespreksleidraden te maken voor interviews, podcasts, debatten of klassengesprekken. Je verdeelt het gesprek in drie fasen (inleiding, hoofddeel en afsluiting), voegt een voorbereidingschecklist en bronnen toe en drukt tot slot een overzichtelijke leidraad af.
+TalkCreator helpt je om gestructureerde gespreksleidraden te maken voor interviews, podcasts, debatten of klassengesprekken. Je verdeelt het gesprek in drie fasen (inleiding, hoofddeel en afsluiting), voegt een voorbereidingschecklist en bronnen toe en downloadt tot slot een overzichtelijke leidraad als PDF of Word-bestand.
 
 ## Snel starten
 
 1. **Kies een formaat:** Kies op de startpagina interview, podcast, debat of klassengesprek. Je nieuwe plan bevat geen voorbeeldvragen: vul eerst de titel in. Hervat een bestaand plan met de knop om verder te werken. De voorbeeldknop opent alleen op verzoek een ingevuld plan.
 2. **Elementen bewerken:** Voeg vragen of opdrachten in de drie fasen toe, met notities, duur en de markering ‘Optioneel / Reserve’. De pijlknoppen veranderen de volgorde binnen een fase. Sleep de greep, of gebruik Spatie en de pijltoetsen op de greep, om items tussen fasen te verplaatsen.
-3. **Resultaat gebruiken:** Het document toont je leidraad. De projectbalk erboven bundelt **Project** met **Laden**, **Opslaan** en het bevestigde **Podcastvoorbeeld herstellen**, daarnaast **Ongedaan maken** en **Opnieuw**, en **Exporteren** met **Exporteren (MD)** en **Afdrukken / PDF**. Op smalle schermen kun je ook het alleen-lezen **Voorbeeld** openen.
+3. **Resultaat gebruiken:** Het document toont je leidraad. De projectbalk erboven bundelt **Project** met **Laden**, **Opslaan** en het bevestigde **Podcastvoorbeeld herstellen**, daarnaast **Ongedaan maken** en **Opnieuw**, en **Exporteren** met **Exporteren (MD)**, **PDF downloaden** en **Word downloaden (DOCX)**. Op smalle schermen kun je ook het alleen-lezen **Voorbeeld** openen.
 
 ## Projecten opslaan en openen
 
@@ -26,7 +26,7 @@ Voor het verwijderen van een vraag, checklistpunt of bron is bevestiging nodig. 
 ## Ondersteunde apparaten en bestanden
 
 - **Browsers:** Recente versies van Firefox, Chrome, Edge en Safari op desktop en mobiele apparaten. Op smalle schermen gebruik je de schakelaar bovenaan om tussen de editor en het voorbeeld te wisselen.
-- **Bestanden:** Projectbestanden in `.json`-formaat (maximaal 40 MiB), export als Markdown (`.md`) of afdrukken/PDF via het afdrukvenster van de browser.
+- **Bestanden:** Projectbestanden in `.json`-formaat (maximaal 40 MiB), direct downloaden als Markdown (`.md`), PDF met selecteerbare tekst of bewerkbaar Word-bestand (`.docx`). PDF en Word bevatten vragen, notities, tijdsduren, optionele onderdelen, checklist en bronnen; lange tekst loopt door over meerdere pagina’s. Er opent geen afdrukvenster. Het projectbestand blijft het formaat om het plan opnieuw in de app te openen.
 - **Offline:** Na het eerste bezoek werkt de app ook zonder internetverbinding.
 
 ## Terugkoppeling

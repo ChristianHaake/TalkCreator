@@ -439,18 +439,24 @@ describe("TalkCanvas", () => {
     expect(screen.getByText("javascript:alert(1)")).toBeInTheDocument();
   });
 
-  it("returns to the clean document state before printing", async () => {
+
+  it("omits aria-controls on closed question edit buttons and binds aria-expanded dynamically", async () => {
     const user = userEvent.setup();
     render(<Harness />);
 
-    await user.click(screen.getByRole("button", { name: /^Edit item 1:/ }));
-    expect(screen.getByRole("textbox", { name: "Item 1" })).toBeInTheDocument();
+    const editButton = screen.getByRole("button", { name: /^Edit item 1:/ });
+    expect(editButton).toHaveAttribute("aria-expanded", "false");
+    expect(editButton).not.toHaveAttribute("aria-controls");
 
-    window.dispatchEvent(new Event("beforeprint"));
-
-    expect(screen.queryByRole("textbox", { name: "Item 1" })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /^Edit item 1:/ })).toHaveTextContent(
-      "First question",
+    await user.click(editButton);
+    expect(screen.getByRole("group", { name: "Item 1" })).toHaveAttribute(
+      "id",
+      "canvas-question-editor-main-question-1",
     );
+
+    await user.click(screen.getByRole("button", { name: "Done" }));
+    const restoredButton = screen.getByRole("button", { name: /^Edit item 1:/ });
+    expect(restoredButton).toHaveAttribute("aria-expanded", "false");
+    expect(restoredButton).not.toHaveAttribute("aria-controls");
   });
 });

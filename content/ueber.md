@@ -6,7 +6,7 @@
 
 ## Funktionsweise
 
-TalkCreator läuft vollständig lokal in deinem Browser. Es gibt keine Anmeldung, keine Benutzerkonten und keine Server-Kommunikation. Dein Projekt wird lokal in deinem Browser gespeichert. Du kannst es jederzeit als Datei exportieren (Speichern), wieder importieren (Laden) oder als Leitfaden drucken.
+TalkCreator läuft vollständig lokal in deinem Browser. Es gibt keine Anmeldung, keine Benutzerkonten und keine Server-Kommunikation. Dein Projekt wird lokal in deinem Browser gespeichert. Du kannst es jederzeit als Datei exportieren (Speichern), wieder importieren (Laden) oder als PDF, Word-Datei (DOCX) und Markdown-Leitfaden herunterladen.
 
 ## Open Source
 

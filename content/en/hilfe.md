@@ -2,13 +2,13 @@
 
 ## What does TalkCreator do?
 
-TalkCreator helps you plan structured conversation guides for interviews, podcasts, debates, or classroom discussions. You organize the conversation into three phases (introduction, main section, and conclusion), add a preparation checklist and sources, and print a clear guide when you are finished.
+TalkCreator helps you plan structured conversation guides for interviews, podcasts, debates, or classroom discussions. You organize the conversation into three phases (introduction, main section, and conclusion), add a preparation checklist and sources, and download a clear guide as a PDF or Word file when you are finished.
 
 ## Quick start
 
 1. **Choose a format:** Select interview, podcast, debate or classroom discussion on the start page. Your new plan has no example questions; enter its title first. Resume an existing plan with **Continue working**. **View example** opens a filled plan only when selected.
 2. **Edit items:** Add questions or tasks to the introduction, main section and conclusion, with notes, duration and an “Optional / Backup” marker. The arrow buttons reorder within a phase. Drag the handle, or use Space and arrow keys on it, to move items between phases.
-3. **Use the result:** The document shows your guide. The project bar above it holds **Project** with **Load**, **Save** and the confirmed **Restore podcast example**, next to **Undo** and **Redo**, and **Export** with **Export (MD)** and **Print / PDF**. On narrow screens, you can also open the read-only **Preview**.
+3. **Use the result:** The document shows your guide. The project bar above it holds **Project** with **Load**, **Save** and the confirmed **Restore podcast example**, next to **Undo** and **Redo**, and **Export** with **Export (MD)**, **Download PDF** and **Download Word (DOCX)**. On narrow screens, you can also open the read-only **Preview**.
 
 ## Saving and opening projects
 
@@ -26,7 +26,7 @@ Deleting a question, checklist item or source requires confirmation. Once confir
 ## Supported devices and files
 
 - **Browsers:** Current versions of Firefox, Chrome, Edge, and Safari on desktop and mobile. On narrow screens, use the switch at the top to move between the editor and preview.
-- **Files:** Project files use `.json` (maximum 40 MiB). You can export Markdown (`.md`) or print/save a PDF through the browser's print dialog.
+- **Files:** Project files use `.json` (maximum 40 MiB). Download Markdown (`.md`), a PDF with selectable text or an editable Word file (`.docx`) directly. PDF and Word include questions, notes, durations, optional items, the checklist and sources; long text flows across pages. No print dialog opens. The project file remains the format for reopening in the app.
 - **Offline:** After the first visit, the app also works without an internet connection.
 
 ## Feedback

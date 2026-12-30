@@ -6,7 +6,7 @@
 
 ## How it works
 
-TalkCreator runs entirely in your browser. There is no sign-in, no user account, and no application server communication. Your project is stored locally in your browser. You can export it as a file (**Save**), import it again (**Load**), or print it as a conversation guide.
+TalkCreator runs entirely in your browser. There is no sign-in, no user account, and no application server communication. Your project is stored locally in your browser. You can export it as a file (**Save**), import it again (**Load**), or download the conversation guide as PDF, Word (DOCX) and Markdown.
 
 ## Open source
 

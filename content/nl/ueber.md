@@ -6,7 +6,7 @@
 
 ## Werkwijze
 
-TalkCreator werkt volledig in je browser. Er is geen aanmelding, geen gebruikersaccount en geen communicatie met een applicatieserver. Je project wordt lokaal in de browser opgeslagen. Je kunt het als bestand exporteren (**Opslaan**), opnieuw importeren (**Laden**) of als gespreksleidraad afdrukken.
+TalkCreator werkt volledig in je browser. Er is geen aanmelding, geen gebruikersaccount en geen communicatie met een applicatieserver. Je project wordt lokaal in de browser opgeslagen. Je kunt het als bestand exporteren (**Opslaan**), opnieuw importeren (**Laden**) of de gespreksleidraad downloaden als PDF, Word (DOCX) en Markdown.
 
 ## Open source
 

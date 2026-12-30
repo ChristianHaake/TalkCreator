@@ -2,13 +2,13 @@
 
 ## À quoi sert TalkCreator ?
 
-TalkCreator t'aide à préparer des guides structurés pour des interviews, des podcasts, des débats ou des échanges en classe. Tu organises la conversation en trois phases (introduction, partie principale et conclusion), ajoutes une checklist de préparation et des sources, puis imprimes un guide clair.
+TalkCreator t'aide à préparer des guides structurés pour des interviews, des podcasts, des débats ou des échanges en classe. Tu organises la conversation en trois phases (introduction, partie principale et conclusion), ajoutes une checklist de préparation et des sources, puis télécharges un guide clair au format PDF ou Word.
 
 ## Démarrage rapide
 
 1. **Choisir un format :** Sur la page de départ, choisis interview, podcast, débat ou échange en classe. Le nouveau plan ne contient pas de questions d’exemple : commence par saisir le titre. Reprends un plan existant avec le bouton de reprise. Le bouton d’exemple ouvre un plan rempli uniquement à ta demande.
 2. **Modifier les éléments :** Ajoute des questions ou des tâches dans les trois phases, avec notes, durée et mention « Facultatif / Réserve ». Les boutons fléchés changent l’ordre dans une phase. Fais glisser la poignée, ou utilise Espace et les flèches sur celle-ci, pour déplacer les éléments entre les phases.
-3. **Utiliser le résultat :** Le document affiche ton guide. La barre de projet au-dessus regroupe **Projet** avec **Charger**, **Enregistrer** et le **Restaurer l’exemple de podcast** confirmé, à côté de **Annuler** et **Rétablir**, ainsi que **Exporter** avec **Exporter (MD)** et **Imprimer / PDF**. Sur un écran étroit, tu peux aussi ouvrir l’**Aperçu** en lecture seule.
+3. **Utiliser le résultat :** Le document affiche ton guide. La barre de projet au-dessus regroupe **Projet** avec **Charger**, **Enregistrer** et le **Restaurer l’exemple de podcast** confirmé, à côté de **Annuler** et **Rétablir**, ainsi que **Exporter** avec **Exporter (MD)**, **Télécharger le PDF** et **Télécharger Word (DOCX)**. Sur un écran étroit, tu peux aussi ouvrir l’**Aperçu** en lecture seule.
 
 ## Enregistrer et ouvrir des projets
 
@@ -26,7 +26,7 @@ La suppression d’une question, d’un point de checklist ou d’une source exi
 ## Appareils et fichiers pris en charge
 
 - **Navigateurs :** Versions actuelles de Firefox, Chrome, Edge et Safari sur ordinateur et mobile. Sur un écran étroit, utilise le sélecteur en haut pour passer de l'éditeur à l'aperçu.
-- **Fichiers :** Fichiers de projet `.json` (40 MiB maximum), export Markdown (`.md`) ou impression/PDF via la boîte de dialogue d'impression du navigateur.
+- **Fichiers :** Fichiers de projet `.json` (40 MiB maximum), téléchargement direct en Markdown (`.md`), PDF avec texte sélectionnable ou Word modifiable (`.docx`). PDF et Word contiennent questions, notes, durées, éléments facultatifs, checklist et sources ; les textes longs se répartissent sur plusieurs pages. Aucune boîte de dialogue d’impression ne s’ouvre. Le fichier de projet reste le format pour rouvrir le plan dans l’application.
 - **Hors ligne :** Après la première visite, l'application fonctionne également sans connexion Internet.
 
 ## Retours
