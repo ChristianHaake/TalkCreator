@@ -36,7 +36,7 @@ Du kannst deine Daten jederzeit selbst löschen:
 
 ## 3. Cookies und Analyse
 
-Die Anwendung selbst setzt keine Cookies und bindet keine Web-Analyse-Tools ein. Ob der Hosting-Anbieter im Einzelfall technische Cookies oder Sicherheitsmechanismen einsetzt, muss der Betreiber anhand der aktiven Cloudflare-Konfiguration prüfen.
+Die Anwendung selbst setzt keine eigenen Cookies für Nutzerprofile oder Werbung. Zur technischen Reichweiten- und Leistungsmessung verwendet diese Website Cloudflare Web Analytics. Das eingebundene Skript wird von `static.cloudflareinsights.com` geladen und sendet Messdaten ohne Werbe- oder Tracking-Cookies an `cloudflareinsights.com/cdn-cgi/rum`. Dabei können Seitenpfad, Referrer sowie Browser- und Leistungsdaten verarbeitet werden. Ob der Hosting-Anbieter darüber hinaus im Einzelfall technische Sicherheitsmechanismen einsetzt, muss der Betreiber anhand der aktiven Cloudflare-Konfiguration prüfen. Weitere Informationen: [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) und [Datenschutzhinweise von Cloudflare](https://www.cloudflare.com/privacypolicy/).
 
 ## 4. Projektdateien (Speichern / Laden / Export)
 

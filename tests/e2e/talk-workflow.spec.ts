@@ -230,15 +230,27 @@ test("corrupt saved data can be downloaded and explicitly replaced", async ({ pa
 });
 
 test("print layout contains the document", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "PDF output is available in Playwright Chromium");
   await openEditor(page);
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
+  await page.evaluate(() => {
+    const win = window as unknown as { __printCalls?: number; print: () => void };
+    win.__printCalls = 0;
+    win.print = () => {
+      win.__printCalls = (win.__printCalls ?? 0) + 1;
+    };
+  });
+  await openExportMenu(page);
+  await page.getByRole("button", { name: "Drucken / PDF" }).click();
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __printCalls?: number }).__printCalls ?? 0)).toBe(1);
+
   await page.emulateMedia({ media: "print" });
   await expect(page.getByTestId("talk-canvas")).toBeVisible();
-  await expect(page.getByTestId("export-menu")).toBeHidden();
-  const pdf = await page.pdf({ format: "A4", printBackground: true });
-  expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
-  expect(pdf.byteLength).toBeGreaterThan(1000);
+  await expect(page.locator('[data-creator-action-trigger="primary"]')).toBeHidden();
+  if (browserName === "chromium") {
+    const pdf = await page.pdf({ format: "A4", printBackground: true });
+    expect(pdf.subarray(0, 4).toString()).toBe("%PDF");
+    expect(pdf.byteLength).toBeGreaterThan(1000);
+  }
 });
 
 test("direct content routes retain the plan", async ({ page }) => {
@@ -247,7 +259,7 @@ test("direct content routes retain the plan", async ({ page }) => {
   await page.getByRole("button", { name: /Projekttitel bearbeiten/ }).click();
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor Seitenwechsel");
   await page.getByRole("button", { name: "Fertig" }).first().click();
-  await page.locator("header summary").click();
+  await page.locator("header [data-creator-menu-trigger]").click();
   await page.locator("header nav").getByRole("link", { name: "Hilfe", exact: true }).click();
   await page.getByRole("link", { name: "Zurück zum Editor" }).click();
   await expect(page.getByTestId("talk-canvas").locator("h1").first()).toHaveAttribute("aria-label", "Plan vor Seitenwechsel");
@@ -266,7 +278,7 @@ test("the contact page keeps the plan and offers safe profile links", async ({ p
   await page.getByRole("textbox", { name: "Projekttitel" }).fill("Plan vor dem Kontakt");
   await page.getByRole("button", { name: "Fertig" }).first().click();
 
-  await page.locator("header summary").click();
+  await page.locator("header [data-creator-menu-trigger]").click();
   await page.locator("header nav").getByRole("link", { name: "Kontakt", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Kontakt" })).toBeVisible();
 

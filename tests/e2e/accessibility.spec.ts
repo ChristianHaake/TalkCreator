@@ -41,7 +41,7 @@ test("reset dialog traps focus and restores its trigger", async ({ page }) => {
   }
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
-  await expect(reset).toBeFocused();
+  await expect(page.getByRole("button", { name: "Projekt", exact: true })).toBeFocused();
 });
 
 test("reduced motion shortens interface transitions", async ({ page }) => {
@@ -84,7 +84,7 @@ test("the compact menu keeps contact and legal links reachable on small screens"
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 720 });
     await page.goto("/");
-    await page.locator("header summary").click();
+    await page.locator("header [data-creator-menu-trigger]").click();
     for (const [name, href] of [["Kontakt", "/kontakt"], ["AGB", "/agb"], ["Datenschutz", "/datenschutz"], ["Impressum", "/impressum"]]) {
       const link = page.locator("header nav").getByRole("link", { name, exact: true });
       await expect(link).toBeVisible();
@@ -102,7 +102,7 @@ test("the other school apps link is localized in every offered language", async 
   for (const [locale, label] of [
     ["de", "Weitere Apps"],
     ["en", "More apps"],
-    ["fr", "Plus d’applications"],
+    ["fr", "Autres applications"],
     ["es", "Más aplicaciones"],
     ["nl", "Meer apps"],
   ] as const) {

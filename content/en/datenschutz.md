@@ -36,7 +36,7 @@ You can delete your data yourself at any time:
 
 ## 3. Cookies and Analytics
 
-The application itself sets no cookies and embeds no web analytics tools. Whether the hosting provider uses technical cookies or security mechanisms in individual cases must be checked by the operator based on the active Cloudflare configuration.
+The application itself does not set cookies for user profiles or advertising. For technical reach and performance measurement, this website uses Cloudflare Web Analytics. The embedded script is loaded from `static.cloudflareinsights.com` and sends measurement data without advertising or tracking cookies to `cloudflareinsights.com/cdn-cgi/rum`. The page path, referrer, and browser and performance data may be processed. Whether the hosting provider uses additional technical security mechanisms in individual cases must be checked by the operator based on the active Cloudflare configuration. Further information: [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) and [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 ## 4. Project Files (Save / Load / Export)
 

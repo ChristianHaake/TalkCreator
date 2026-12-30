@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 const names = {
   de: 'Weitere Apps',
   en: 'More apps',
-  fr: 'Plus d\u2019applications',
+  fr: 'Autres applications',
   es: 'M\u00e1s aplicaciones',
   nl: 'Meer apps',
 };

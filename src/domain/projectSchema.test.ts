@@ -92,9 +92,31 @@ describe("project schema", () => {
     expect(result.state.phases.main[0]?.is_backup).toBe(true);
   });
 
+  it("migrates older schemaVersion 0 projects to the current schema version", () => {
+    const structured = parseInterviewProject(currentProject({ schemaVersion: 0 }));
+    expect(structured.ok).toBe(true);
+    if (structured.ok) {
+      expect(structured.migrated).toBe(true);
+      expect(structured.state.schemaVersion).toBe(PROJECT_SCHEMA_VERSION);
+    }
+
+    const legacy = parseInterviewProject({
+      schemaVersion: 0,
+      title: "V0 Legacy",
+      interviewee: "Grace Hopper",
+      questions: [{ id: "q-1", question: "Core?", notes: "" }],
+    });
+    expect(legacy.ok).toBe(true);
+    if (legacy.ok) {
+      expect(legacy.migrated).toBe(true);
+      expect(legacy.state.schemaVersion).toBe(PROJECT_SCHEMA_VERSION);
+      expect(legacy.state.partner).toBe("Grace Hopper");
+      expect(legacy.state.phases.main[0]?.text).toBe("Core?");
+    }
+  });
+
   it.each([
     { version: "1", reason: "invalid-schema-version" },
-    { version: 0, reason: "invalid-schema-version" },
     { version: 1.5, reason: "invalid-schema-version" },
     { version: -1, reason: "invalid-schema-version" },
     { version: PROJECT_SCHEMA_VERSION + 1, reason: "future-version" },

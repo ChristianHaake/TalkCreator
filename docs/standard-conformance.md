@@ -91,3 +91,25 @@ Review date: 2026-12-08; recheck on the next Workbox update.
 Current correction evidence is recorded in `docs/audit-remediation-2026-12-08.md`. The subsequent Stage deployment of code commit `af41057` and 33 passing direct Stage tests are recorded in `docs/redesign-verification.md`. Real-device, screenreader, actual zoom, physical print, operator legal and human translation acceptance remain open. Stage's technical verification does not imply production or operator approval.
 
 The later new-start/header implementation is code commit `62c78db`. Its Stage deployment (`b40c4c42-e36e-4d24-9fe4-9286cbd0431a`), 127 passing direct Stage tests with 2 PDF skips, clean smoke check and compatible rollback to `43352970-bb2c-4432-adbb-4a1bab2a3b39` are recorded in `docs/redesign-verification.md`. The flags exception above is deliberate; no broader claim of full manual/operator acceptance is made.
+
+
+## Shell alignment — 2026-12-10
+
+Header, footer, information-menu order, contact and support layouts now follow
+SocialMediaCreator's rendered support-page reference. The header measures 92px
+on desktop and 65px on mobile. Reading cards are 800px wide on desktop with
+16px outer gutters at 320px. Contact headings use 32px/20px; the support page
+preserves the operator-selected 32px title, large invitation, warm hero,
+coffee action and separate non-financial feedback section. This visible title
+size intentionally follows the requested live reference over the draft's
+small-title example. App logos, existing routes and product-specific text remain.
+
+Information routes are ordered Help, Examples where available, About,
+Educator guidance where applicable, Contact, Support, followed by separated
+legal routes and secondary tools. The compact footer groups haak3/local
+processing, Support, More apps, then the existing public-repository link.
+
+These are local implementation and browser-verification changes, not a
+production deployment or a claim of full accessibility conformance.
+
+Static reading pages render the app header, footer and support component at build time. Native disclosure and a small same-origin script provide menu dismissal and localized navigation without mounting the editor. German-only guides keep language selection disabled.

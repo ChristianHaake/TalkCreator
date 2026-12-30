@@ -263,7 +263,10 @@ export function useSessionPersistence(enabled = true) {
       if (version === saveVersionRef.current) setStorageStatus("saved");
     } catch (err) {
       console.error("Failed to save state", err);
-      if (version === saveVersionRef.current) setStorageStatus("failed");
+      if (version === saveVersionRef.current) {
+        if (dirtyRef.current === null) dirtyRef.current = next;
+        setStorageStatus("failed");
+      }
     }
   }, [enqueueStorageOperation]);
 
